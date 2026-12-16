@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISRAEL-MOTORS — Elite Driving Force League</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Heebo:wght@400;500;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-surface: #0e131d;
+      --bg-card: #131a27;
+      --bg-card-hover: #192234;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-gold: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-green: #22c55e;
+      --font-display: 'Chakra Petch', 'Heebo', 'Vazirmatn', sans-serif;
+      --font-body: 'Heebo', 'Vazirmatn', sans-serif;
+      --radius: 14px;
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.09), transparent 38%);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    html[lang="he"] body,
+    html[lang="fa"] body {
+      font-family: var(--font-body);
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 14, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #07090e;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+    }
+
+    .brand-motto {
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-cyan);
+      color: #05080f;
+    }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04070d;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090703;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(19, 26, 39, 0.92), rgba(14, 19, 29, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 1.35rem;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Status Bar */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 0.8rem 1.1rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.86rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      margin-inline-end: 0.45rem;
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-top: 0.35rem;
+    }
+
+    .card-meta {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Forms & Panels */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 0.6rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 9, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      inset-inline-end: 1.25rem;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      padding: 0.75rem 1.1rem;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: var(--transition);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand-box">
+        <div class="brand-emblem">IM</div>
+        <div>
+          <div class="brand-title">ISRAEL-MOTORS</div>
+          <div class="brand-motto" id="mottoText">ELITE DRIVING FORCE LEAGUE</div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="he">עב</button>
+          <button class="lang-btn" data-lang="fa">فا</button>
+        </div>
+
+        <button class="btn btn-primary" id="openAuthBtn" data-i18n="signIn">Member Sign In</button>
+        <div id="userBadge" class="hidden" style="display:flex; align-items:center; gap:0.5rem;">
+          <span id="userEmailLabel" style="font-size:0.82rem; color:var(--accent-cyan);"></span>
+          <button class="btn btn-danger" id="signOutBtn" data-i18n="signOut">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge" data-i18n="heroBadge">DeityDriver • Asphalt &amp; Performance Hub</div>
+      <h1 data-i18n="heroTitle">Precision Machines. Curated Garage.</h1>
+      <p data-i18n="heroSubtitle">
+        Trilingual automotive marketplace and member garage powered by cloud sync. Browse featured builds, manage your personal garage, and connect with drivers across Tel Aviv and beyond.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-switch-tab="marketplace" data-i18n="browseMarket">Explore Marketplace</button>
+        <button class="btn btn-gold" data-switch-tab="garage" data-i18n="openGarage">Open My Garage</button>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <div>
+        <span class="status-dot"></span>
+        <strong data-i18n="cloudStatusLabel">Backend:</strong>
+        <span id="backendStatusText" data-i18n="cloudConnected">Firebase Connected (israel-motors / me-west1)</span>
+      </div>
+      <div id="memberCountLabel" style="color:var(--text-secondary);"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="marketplace" data-i18n="tabMarketplace">Marketplace</button>
+      <button class="tab-btn" data-tab="garage" data-i18n="tabGarage">My Garage</button>
+      <button class="tab-btn" data-tab="listVehicle" data-i18n="tabListVehicle">List a Vehicle</button>
+    </div>
+
+    <!-- MARKETPLACE TAB -->
+    <section id="tab-marketplace">
+      <div class="grid" id="marketplaceGrid"></div>
+    </section>
+
+    <!-- MY GARAGE TAB -->
+    <section id="tab-garage" class="hidden">
+      <div class="panel">
+        <h2 data-i18n="addToGarageTitle">Add Vehicle to My Garage</h2>
+        <form id="garageForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="garageMake" data-i18n="labelMake">Make &amp; Model</label>
+              <input id="garageMake" type="text" placeholder="Porsche 911 Targa 4S" required />
+            </div>
+            <div class="field">
+              <label for="garageYear" data-i18n="labelYear">Year</label>
+              <input id="garageYear" type="number" min="1950" max="2027" value="2024" required />
+            </div>
+            <div class="field">
+              <label for="garageSpec" data-i18n="labelSpec">Spec / Trim / Notes</label>
+              <input id="garageSpec" type="text" placeholder="PDK, Sport Chrono, Guards Red" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold" data-i18n="saveGarageBtn">Save to My Garage</button>
+        </form>
+      </div>
+
+      <div class="grid" id="garageGrid"></div>
+    </section>
+
+    <!-- LIST VEHICLE TAB -->
+    <section id="tab-listVehicle" class="hidden">
+      <div class="panel">
+        <h2 data-i18n="listVehicleTitle">Publish Listing to Marketplace</h2>
+        <form id="listingForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="listingTitle" data-i18n="labelTitle">Vehicle Title</label>
+              <input id="listingTitle" type="text" placeholder="BMW M4 Competition xDrive" required />
+            </div>
+            <div class="field">
+              <label for="listingCategory" data-i18n="labelCategory">Category</label>
+              <select id="listingCategory">
+                <option value="Sports & GT">Sports &amp; GT</option>
+                <option value="Track & Tuned">Track &amp; Tuned</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Classic">Classic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="listingPrice" data-i18n="labelPrice">Price (USD)</label>
+              <input id="listingPrice" type="number" min="1000" step="500" placeholder="98500" required />
+            </div>
+            <div class="field">
+              <label for="listingCity" data-i18n="labelCity">Location</label>
+              <input id="listingCity" type="text" placeholder="Tel Aviv" value="Tel Aviv" required />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:1rem;">
+            <label for="listingDesc" data-i18n="labelDesc">Description</label>
+            <textarea id="listingDesc" rows="3" placeholder="Clean service history, custom exhaust, ready for inspection."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="publishListingBtn">Publish Listing</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="authModalTitle">Member Access</h3>
+        <button class="close-btn" id="closeAuthBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="field" style="margin-bottom:0.75rem;">
+        <label for="authEmail" data-i18n="emailLabel">Email</label>
+        <input id="authEmail" type="email" placeholder="driver@israel-motors.com" />
+      </div>
+      <div class="field" style="margin-bottom:1rem;">
+        <label for="authPassword" data-i18n="passwordLabel">Password</label>
+        <input id="authPassword" type="password" placeholder="••••••••" />
+      </div>
+
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+        <button class="btn btn-primary" id="emailSignInBtn" style="flex:1;" data-i18n="signInBtn">Sign In</button>
+        <button class="btn" id="emailSignUpBtn" style="flex:1;" data-i18n="signUpBtn">Create Account</button>
+      </div>
+
+      <button class="btn btn-gold" id="googleSignInBtn" style="width:100%; justify-content:center;" data-i18n="googleSignInBtn">
+        Continue with Google
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- Firebase SDK v13.5.1 Modular -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    // Initialize ISRAEL-MOTORS Firebase Project
+    const firebaseConfig = {
+      apiKey: "AIzaSy-ISRAEL-MOTORS-PLACEHOLDER-KEY",
+      authDomain: "israel-motors.firebaseapp.com",
+      projectId: "israel-motors",
+      storageBucket: "israel-motors.firebasestorage.app",
+      messagingSenderId: "66305678804",
+      appId: "1:66305678804:web:israelmotors"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const TRANSLATIONS = {
+      en: {
+        dir: "ltr",
+        heroBadge: "DeityDriver • Asphalt & Performance Hub",
+        heroTitle: "Precision Machines. Curated Garage.",
+        heroSubtitle: "Trilingual automotive marketplace and member garage powered by cloud sync. Browse featured builds, manage your personal garage, and connect with drivers across Tel Aviv and beyond.",
+        browseMarket: "Explore Marketplace",
+        openGarage: "Open My Garage",
+        signIn: "Member Sign In",
+        signOut: "Sign Out",
+        cloudStatusLabel: "Backend:",
+        cloudConnected: "Firebase Connected (israel-motors / me-west1)",
+        tabMarketplace: "Marketplace",
+        tabGarage: "My Garage",
+        tabListVehicle: "List a Vehicle",
+        addToGarageTitle: "Add Vehicle to My Garage",
+        labelMake: "Make & Model",
+        labelYear: "Year",
+        labelSpec: "Spec / Trim / Notes",
+        saveGarageBtn: "Save to My Garage",
+        listVehicleTitle: "Publish Listing to Marketplace",
+        labelTitle: "Vehicle Title",
+        labelCategory: "Category",
+        labelPrice: "Price (USD)",
+        labelCity: "Location",
+        labelDesc: "Description",
+        publishListingBtn: "Publish Listing",
+        authModalTitle: "Member Access",
+        emailLabel: "Email",
+        passwordLabel: "Password",
+        signInBtn: "Sign In",
+        signUpBtn: "Create Account",
+        googleSignInBtn: "Continue with Google",
+        deleteBtn: "Remove",
+        emptyGarage: "No vehicles in your garage yet. Add your first ride above.",
+        emptyMarket: "No active listings yet. Be the first to list a vehicle!"
+      },
+      he: {
+        dir: "rtl",
+        heroBadge: "DeityDriver • זירת ביצועים ואספלט",
+        heroTitle: "מכונות מדויקות. מוסך אישי מובחר.",
+        heroSubtitle: "זירת רכב תלת-לשונית ומוסך חברים עם סנכרון ענן. גלה רכבים נבחרים, נהל את המוסך שלך והתחבר לנהגים בתל אביב ומחוצה לה.",
+        browseMarket: "למעבר לזירת הרכב",
+        openGarage: "למוסך שלי",
+        signIn: "כניסת חברים",
+        signOut: "התנתקות",
+        cloudStatusLabel: "מערכת:",
+        cloudConnected: "מחובר ל-Firebase (israel-motors / me-west1)",
+        tabMarketplace: "זירת רכב",
+        tabGarage: "המוסך שלי",
+        tabListVehicle: "פרסום רכב",
+        addToGarageTitle: "הוספת רכב למוסך שלי",
+        labelMake: "יצרן ודגם",
+        labelYear: "שנת ייצור",
+        labelSpec: "מפרט / רמת גימור / הערות",
+        saveGarageBtn: "שמור במוסך שלי",
+        listVehicleTitle: "פרסום מודעה בזירת הרכב",
+        labelTitle: "כותרת הרכב",
+        labelCategory: "קטגוריה",
+        labelPrice: "מחיר (USD)",
+        labelCity: "מיקום",
+        labelDesc: "תיאור",
+        publishListingBtn: "פרסם מודעה",
+        authModalTitle: "כניסת חברים",
+        emailLabel: "אימייל",
+        passwordLabel: "סיסמה",
+        signInBtn: "התחברות",
+        signUpBtn: "הרשמה",
+        googleSignInBtn: "המשך עם Google",
+        deleteBtn: "הסרה",
+        emptyGarage: "אין עדיין רכבים במוסך שלך. הוסף את הרכב הראשון למעלה.",
+        emptyMarket: "אין עדיין מודעות פעילות. פרסם את הרכב הראשון!"
+      },
+      fa: {
+        dir: "rtl",
+        heroBadge: "DeityDriver • مرکز خودرو و عملکرد",
+        heroTitle: "ماشین‌های دقیق. گاراژ اختصاصی.",
+        heroSubtitle: "بازار خودروی سه‌زبانه و گاراژ اعضا با همگام‌سازی ابری. خودروهای منتخب را ببینید، گاراژ خود را مدیریت کنید و با رانندگان ارتباط بگیرید.",
+        browseMarket: "مشاهده بازار خودرو",
+        openGarage: "باز کردن گاراژ من",
+        signIn: "ورود اعضا",
+        signOut: "خروج",
+        cloudStatusLabel: "سامانه:",
+        cloudConnected: "متصل به Firebase (israel-motors / me-west1)",
+        tabMarketplace: "بازار خودرو",
+        tabGarage: "گاراژ من",
+        tabListVehicle: "ثبت آگهی خودرو",
+        addToGarageTitle: "افزودن خودرو به گاراژ من",
+        labelMake: "برند و مدل",
+        labelYear: "سال ساخت",
+        labelSpec: "مشخصات / تریم / توضیحات",
+        saveGarageBtn: "ذخیره در گاراژ من",
+        listVehicleTitle: "انتشار آگهی در بازار خودرو",
+        labelTitle: "عنوان خودرو",
+        labelCategory: "دسته‌بندی",
+        labelPrice: "قیمت (USD)",
+        labelCity: "موقعیت",
+        labelDesc: "توضیحات",
+        publishListingBtn: "انتشار آگهی",
+        authModalTitle: "ورود اعضا",
+        emailLabel: "ایمیل",
+        passwordLabel: "رمز عبور",
+        signInBtn: "ورود",
+        signUpBtn: "ایجاد حساب",
+        googleSignInBtn: "ادامه با Google",
+        deleteBtn: "حذف",
+        emptyGarage: "هنوز خودرویی در گاراژ شما ثبت نشده است.",
+        emptyMarket: "هنوز آگهی فعالی وجود ندارد. اولین آگهی را ثبت کنید!"
+      }
+    };
+
+    const DEMO_LISTINGS = [
+      {
+        id: "demo-1",
+        title: "Porsche 911 Targa 4S",
+        category: "Sports & GT",
+        price: 168000,
+        city: "Tel Aviv",
+        description: "Chrono package, sport exhaust, iconic open-top silhouette."
+      },
+      {
+        id: "demo-2",
+        title: "Mercedes-AMG GT 63 S",
+        category: "Track & Tuned",
+        price: 134000,
+        city: "Herzliya",
+        description: "Handcrafted V8 biturbo, carbon ceramic brakes, track telemetry."
+      }
+    ];
+
+    let currentLang = "en";
+    let currentUser = null;
+    let liveListings = [];
+    let garageItems = [];
+    let unsubListings = null;
+    let unsubGarage = null;
+
+    const toastBox = document.getElementById("toastBox");
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastBox.classList.remove("show"), 3200);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = TRANSLATIONS[lang] ? lang : "en";
+      const dict = TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderMarketplace();
+      renderGarage();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      ["marketplace", "garage", "listVehicle"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn, [data-switch-tab]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const target = el.dataset.tab || el.dataset.switchTab;
+        if (target) switchTab(target);
+      });
+    });
+
+    // Auth Modal Controls
+    const authModal = document.getElementById("authModal");
+    document.getElementById("openAuthBtn").addEventListener("click", () => authModal.classList.add("open"));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.remove("open"));
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) authModal.classList.remove("open");
+    });
+
+    document.getElementById("emailSignInBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        authModal.classList.remove("open");
+        showToast("Signed in successfully.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById("emailSignUpBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPassword").value;
+      try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        authModal.classList.remove("open");
+        showToast("Member account created.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        authModal.classList.remove("open");
+        showToast("Signed in with Google.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    document.getElementById("signOutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Signed out.");
+    });
+
+    function subscribeListings() {
+      if (unsubListings) unsubListings();
+      const q = query(collection(db, "listings"), orderBy("createdAt", "desc"));
+      unsubListings = onSnapshot(
+        q,
+        (snap) => {
+          liveListings = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderMarketplace();
+        },
+        () => {
+          renderMarketplace();
+        }
+      );
+    }
+
+    function subscribeGarage(uid) {
+      if (unsubGarage) unsubGarage();
+      const q = query(collection(db, "users", uid, "garage"), orderBy("createdAt", "desc"));
+      unsubGarage = onSnapshot(q, (snap) => {
+        garageItems = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderGarage();
+      });
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const openBtn = document.getElementById("openAuthBtn");
+      const badge = document.getElementById("userBadge");
+      const label = document.getElementById("userEmailLabel");
+
+      if (user) {
+        openBtn.classList.add("hidden");
+        badge.classList.remove("hidden");
+        label.textContent = user.email || user.uid.slice(0, 8);
+        subscribeGarage(user.uid);
+      } else {
+        openBtn.classList.remove("hidden");
+        badge.classList.add("hidden");
+        if (unsubGarage) unsubGarage();
+        garageItems = [];
+        renderGarage();
+      }
+    });
+
+    function renderMarketplace() {
+      const grid = document.getElementById("marketplaceGrid");
+      const dict = TRANSLATIONS[currentLang];
+      const items = liveListings.length ? liveListings : DEMO_LISTINGS;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">${dict.emptyMarket}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="tag">${escapeHtml(item.category || "Featured")}</span>
+                <span class="price">$${Number(item.price || 0).toLocaleString()}</span>
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p class="card-meta" style="margin-top:0.25rem;">${escapeHtml(item.city || "")}</p>
+              <p class="card-meta" style="margin-top:0.5rem;">${escapeHtml(item.description || "")}</p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function renderGarage() {
+      const grid = document.getElementById("garageGrid");
+      const dict = TRANSLATIONS[currentLang];
+
+      if (!garageItems.length) {
+        grid.innerHTML = `<div class="empty-state">${dict.emptyGarage}</div>`;
+        return;
+      }
+
+      grid.innerHTML = garageItems
+        .map(
+          (car) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="tag">${escapeHtml(String(car.year || ""))}</span>
+              </div>
+              <h3>${escapeHtml(car.makeModel)}</h3>
+              <p class="card-meta" style="margin-top:0.45rem;">${escapeHtml(car.spec || "")}</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-danger" data-delete-garage="${car.id}">${dict.deleteBtn}</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-delete-garage]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentUser) return;
+          await deleteDoc(doc(db, "users", currentUser.uid, "garage", btn.dataset.deleteGarage));
+          showToast("Removed from My Garage.");
+        });
+      });
+    }
+
+    document.getElementById("garageForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        authModal.classList.add("open");
+        showToast("Sign in first to save vehicles to My Garage.");
+        return;
+      }
+      const makeModel = document.getElementById("garageMake").value.trim();
+      const year = Number(document.getElementById("garageYear").value);
+      const spec = document.getElementById("garageSpec").value.trim();
+
+      await addDoc(collection(db, "users", currentUser.uid, "garage"), {
+        makeModel,
+        year,
+        spec,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showToast("Saved to My Garage.");
+    });
+
+    document.getElementById("listingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        authModal.classList.add("open");
+        showToast("Sign in first to publish a listing.");
+        return;
+      }
+      const title = document.getElementById("listingTitle").value.trim();
+      const category = document.getElementById("listingCategory").value;
+      const price = Number(document.getElementById("listingPrice").value);
+      const city = document.getElementById("listingCity").value.trim();
+      const description = document.getElementById("listingDesc").value.trim();
+
+      await addDoc(collection(db, "listings"), {
+        title,
+        category,
+        price,
+        city,
+        description,
+        ownerId: currentUser.uid,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      switchTab("marketplace");
+      showToast("Listing published.");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    applyLanguage("en");
+    subscribeListings();
+  </script>
+</body>
+</html>
