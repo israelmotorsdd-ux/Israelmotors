@@ -1,1085 +1,2317 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISRAEL-MOTORS — Elite Driving Force League</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Heebo:wght@400;500;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <title>ISRAEL-MOTORS | The Supreme Driving Force League</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Trilingual Automotive & UI Fonts:
+       EN Display: Rajdhani | EN Body: Plus Jakarta Sans | Mono/SKU: JetBrains Mono
+       Hebrew: Rubik & Heebo | Farsi/Persian: Vazirmatn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Rubik:wght@600;700&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090D',
+            surface: '#0E131B',
+            elevated: '#141B26',
+            brandGold: '#FACC15',
+            brandGoldHover: '#EAB308',
+            brandCyan: '#38BDF8',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
+    /* ==========================================================================
+       1. LANGUAGE-ADAPTIVE TYPOGRAPHY & DIRECTION TOKENS
+       ========================================================================== */
     :root {
-      --bg-dark: #07090e;
-      --bg-surface: #0e131d;
-      --bg-card: #131a27;
-      --bg-card-hover: #192234;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --accent-cyan: #38bdf8;
-      --accent-gold: #f59e0b;
-      --accent-red: #ef4444;
-      --accent-green: #22c55e;
-      --font-display: 'Chakra Petch', 'Heebo', 'Vazirmatn', sans-serif;
-      --font-body: 'Heebo', 'Vazirmatn', sans-serif;
-      --radius: 14px;
-      --transition: all 0.22s ease;
+      --font-display: 'Rajdhani', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    html[lang="he"] {
+      --font-display: 'Rubik', 'Heebo', sans-serif;
+      --font-body: 'Heebo', sans-serif;
+    }
+
+    html[lang="fa"] {
+      --font-display: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: #07090D;
+      color: #F8FAFC;
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* ==========================================================================
+       2. SUBTLE METALLIC & BLUEPRINT SURFACES
+       ========================================================================== */
+    .bg-blueprint {
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.09), transparent 38%);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      min-height: 100vh;
-      line-height: 1.55;
+        linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
     }
 
-    html[lang="he"] body,
-    html[lang="fa"] body {
-      font-family: var(--font-body);
+    .card-frame {
+      background-color: #0E131B;
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Header / Nav */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 9, 14, 0.84);
-      border-bottom: 1px solid var(--border-subtle);
+    .card-frame:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 14px 34px -14px rgba(56, 189, 248, 0.16);
     }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.85rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-emblem {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: #07090e;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
-    }
-
-    .brand-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 1.15rem;
-      text-transform: uppercase;
-    }
-
-    .brand-motto {
-      font-size: 0.75rem;
-      color: var(--accent-gold);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .lang-switcher {
-      display: inline-flex;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 3px;
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .lang-btn.active {
-      background: var(--accent-cyan);
-      color: #05080f;
-    }
-
-    .btn {
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.5rem 0.95rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .btn:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-accent);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #04070d;
-      border: none;
-      font-weight: 700;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #090703;
-      border: none;
-      font-weight: 700;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 4rem;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(19, 26, 39, 0.92), rgba(14, 19, 29, 0.96));
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 2rem;
-      margin-bottom: 1.75rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      line-height: 1.15;
-      margin-bottom: 0.65rem;
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      max-width: 680px;
-      margin-bottom: 1.35rem;
-      font-size: 1rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    /* Status Bar */
-    .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 0.8rem 1.1rem;
-      margin-bottom: 1.75rem;
-      font-size: 0.86rem;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      margin-inline-end: 0.45rem;
-      box-shadow: 0 0 8px var(--accent-green);
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 0.5rem 1rem;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .tab-btn.active {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border-color: var(--border-accent);
-    }
-
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1.15rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.9rem;
-    }
-
-    .card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .tag {
-      font-family: var(--font-display);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      padding: 0.22rem 0.55rem;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-cyan);
-      font-weight: 600;
-    }
-
-    .price {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--accent-gold);
-    }
-
-    .card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      margin-top: 0.35rem;
-    }
-
-    .card-meta {
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* Forms & Panels */
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .panel h2 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.35rem;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      border-radius: 9px;
-      padding: 0.6rem 0.75rem;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 9, 0.78);
-      backdrop-filter: blur(6px);
+    /* ==========================================================================
+       3. MULTI-VIEW TRANSITIONS & RTL-AWARE CART DRAWER
+       ========================================================================== */
+    .page-view {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 60;
+      animation: viewFade 0.22s ease-out;
+    }
+    .page-view.active-view {
+      display: block;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-accent);
-      border-radius: 18px;
-      padding: 1.5rem;
+    html[dir="ltr"] #cartDrawer {
+      right: 0; left: auto;
+      border-left: 1px solid rgba(56, 189, 248, 0.25);
+      transform: translateX(100%);
     }
+    html[dir="ltr"] #cartDrawer.drawer-open { transform: translateX(0); }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
+    html[dir="rtl"] #cartDrawer {
+      left: 0; right: auto;
+      border-right: 1px solid rgba(56, 189, 248, 0.25);
+      transform: translateX(-100%);
     }
-
-    .modal-header h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-    }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      inset-inline-end: 1.25rem;
-      background: var(--bg-card-hover);
-      border: 1px solid var(--accent-cyan);
-      color: var(--text-primary);
-      padding: 0.75rem 1.1rem;
-      border-radius: 11px;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      z-index: 80;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: var(--transition);
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--text-secondary);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius);
-    }
+    html[dir="rtl"] #cartDrawer.drawer-open { transform: translateX(0); }
   </style>
 </head>
-<body>
-  <header>
-    <div class="nav-container">
-      <div class="brand-box">
-        <div class="brand-emblem">IM</div>
-        <div>
-          <div class="brand-title">ISRAEL-MOTORS</div>
-          <div class="brand-motto" id="mottoText">ELITE DRIVING FORCE LEAGUE</div>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-brandCyan selection:text-obsidian min-h-screen flex flex-col">
+
+  <!-- ==========================================================================
+       STICKY HEADER & MULTI-PAGE NAVIGATION BAR
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-sky-400/15">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-2">
+
+        <!-- Brand Logo & Motto -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-start group min-w-0">
+          <!-- Custom Geometric Steering-Shield M+ Emblem -->
+          <div class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-surface border border-sky-400/35 group-hover:border-brandGold/80 transition-colors flex items-center justify-center">
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3L31 8.5V17.5C31 25.2 25.4 31.3 18 33C10.6 31.3 5 25.2 5 17.5V8.5L18 3Z" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.7"/>
+              <path d="M9.5 21V12L14.5 17.5L19.5 12V21" stroke="#FACC15" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"/>
+              <path d="M25.5 13.5V19.5M22.5 16.5H28.5" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-brandGold tracking-wider text-base sm:text-xl leading-none truncate">
+              ISRAEL-MOTORS
+            </div>
+            <div data-i18n="brandMotto" class="text-[9px] sm:text-[10px] font-mono tracking-[0.12em] text-brandGold/80 uppercase leading-tight mt-1 truncate">
+              THE SUPREME DRIVING FORCE LEAGUE
+            </div>
+          </div>
+        </button>
+
+        <!-- Desktop 5-Page Navigation Tabs -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 bg-surface/90 border border-sky-400/15 p-1 rounded-2xl">
+          <button onclick="navigateTo('home')" data-nav="home" data-i18n="navHome" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Home</button>
+          <button onclick="navigateTo('shop')" data-nav="shop" data-i18n="navShop" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Shop</button>
+          <button onclick="navigateTo('marketplace')" data-nav="marketplace" data-i18n="navMarket" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Marketplace</button>
+          <button onclick="navigateTo('media')" data-nav="media" data-i18n="navMedia" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Media</button>
+          <button onclick="navigateTo('partnerships')" data-nav="partnerships" data-i18n="navPartners" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Partnerships</button>
+        </nav>
+
+        <!-- Right Utility Controls: Language Pill | Member Garage | Parts Cart | Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+          <!-- Trilingual Switcher (EN | עב | فا) -->
+          <div role="group" aria-label="Language Switcher" class="flex items-center bg-surface border border-sky-400/20 rounded-xl p-0.5">
+            <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-colors">EN</button>
+            <button onclick="setLanguage('he')" id="lang-he" class="px-2 py-1.5 rounded-lg text-xs font-bold transition-colors">עב</button>
+            <button onclick="setLanguage('fa')" id="lang-fa" class="px-2 py-1.5 rounded-lg text-xs font-bold transition-colors">فا</button>
+          </div>
+
+          <!-- Private Member Profile / Garage Button -->
+          <button
+            onclick="openMemberModal('garage')"
+            aria-label="Member Profile & Garage"
+            class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-surface hover:bg-elevated border border-sky-400/25 hover:border-brandCyan/60 transition-all text-xs font-bold text-slate-200">
+            <span id="headerMemberAvatar" class="w-6 h-6 rounded-lg bg-sky-950 border border-brandCyan/40 text-brandCyan font-mono text-[11px] flex items-center justify-center font-bold">
+              +
+            </span>
+            <span id="headerMemberLabel" data-i18n="memberBtnGuest" class="hidden sm:inline max-w-[96px] truncate">Member</span>
+          </button>
+
+          <!-- Parts Cart Trigger -->
+          <button
+            onclick="toggleCart(true)"
+            aria-label="Open Parts Cart"
+            class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-surface hover:bg-elevated border border-sky-400/25 hover:border-brandGold/60 transition-all text-xs font-bold text-white">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brandGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-brandGold text-obsidian font-mono font-bold text-[11px]">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Drawer Button -->
+          <button
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle Mobile Navigation"
+            class="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-sky-400/25 text-white">
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="nav-controls">
-        <div class="lang-switcher" role="group" aria-label="Language Switcher">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="he">עב</button>
-          <button class="lang-btn" data-lang="fa">فا</button>
-        </div>
-
-        <button class="btn btn-primary" id="openAuthBtn" data-i18n="signIn">Member Sign In</button>
-        <div id="userBadge" class="hidden" style="display:flex; align-items:center; gap:0.5rem;">
-          <span id="userEmailLabel" style="font-size:0.82rem; color:var(--accent-cyan);"></span>
-          <button class="btn btn-danger" id="signOutBtn" data-i18n="signOut">Sign Out</button>
-        </div>
+      <!-- Mobile Quick-Tab Strip (Always accessible on phones) -->
+      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5">
+        <button onclick="navigateTo('home')" data-nav="home" data-i18n="navHome" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Home</button>
+        <button onclick="navigateTo('shop')" data-nav="shop" data-i18n="navShop" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Shop</button>
+        <button onclick="navigateTo('marketplace')" data-nav="marketplace" data-i18n="navMarket" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Marketplace</button>
+        <button onclick="navigateTo('media')" data-nav="media" data-i18n="navMedia" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Media</button>
+        <button onclick="navigateTo('partnerships')" data-nav="partnerships" data-i18n="navPartners" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Partnerships</button>
       </div>
+    </div>
+
+    <!-- Collapsible Mobile Drawer (Extra Shortcuts) -->
+    <div id="mobileMenuDrawer" class="hidden lg:hidden bg-surface border-b border-sky-400/20 px-4 py-4 space-y-2">
+      <button onclick="toggleMobileMenu(false); openMemberModal('garage')" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-brandCyan text-xs font-bold uppercase" data-i18n="drawerGarage">
+        My Garage & Member Profile
+      </button>
+      <button onclick="toggleMobileMenu(false); openListVehicleModal()" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-brandGold text-xs font-bold uppercase" data-i18n="drawerListCar">
+        + List a Vehicle on Marketplace
+      </button>
+      <button onclick="toggleMobileMenu(false); openPartnerApplyModal('Workshop / Installer')" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-slate-200 text-xs font-bold uppercase" data-i18n="drawerPartner">
+        Apply for Collaboration / Partnership
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-badge" data-i18n="heroBadge">DeityDriver • Asphalt &amp; Performance Hub</div>
-      <h1 data-i18n="heroTitle">Precision Machines. Curated Garage.</h1>
-      <p data-i18n="heroSubtitle">
-        Trilingual automotive marketplace and member garage powered by cloud sync. Browse featured builds, manage your personal garage, and connect with drivers across Tel Aviv and beyond.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" data-switch-tab="marketplace" data-i18n="browseMarket">Explore Marketplace</button>
-        <button class="btn btn-gold" data-switch-tab="garage" data-i18n="openGarage">Open My Garage</button>
+  <!-- Active Member Garage Fitment Strip (Visible whenever a user sets an Active Vehicle) -->
+  <div id="activeGarageBanner" class="hidden bg-sky-950/60 border-b border-brandCyan/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brandCyan animate-pulse"></span>
+        <span data-i18n="activeVehiclePrefix" class="font-mono text-brandCyan uppercase font-bold">ACTIVE GARAGE FITMENT:</span>
+        <span id="activeVehicleDisplay" class="font-bold text-white"></span>
       </div>
-    </section>
-
-    <div class="status-strip">
-      <div>
-        <span class="status-dot"></span>
-        <strong data-i18n="cloudStatusLabel">Backend:</strong>
-        <span id="backendStatusText" data-i18n="cloudConnected">Firebase Connected (israel-motors / me-west1)</span>
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('shop')" data-i18n="viewMatchingParts" class="text-brandGold font-bold hover:underline">View Compatible Parts ↗</button>
+        <button onclick="openMemberModal('garage')" data-i18n="switchCarBtn" class="text-slate-300 hover:text-white underline">Switch</button>
       </div>
-      <div id="memberCountLabel" style="color:var(--text-secondary);"></div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="marketplace" data-i18n="tabMarketplace">Marketplace</button>
-      <button class="tab-btn" data-tab="garage" data-i18n="tabGarage">My Garage</button>
-      <button class="tab-btn" data-tab="listVehicle" data-i18n="tabListVehicle">List a Vehicle</button>
-    </div>
-
-    <!-- MARKETPLACE TAB -->
-    <section id="tab-marketplace">
-      <div class="grid" id="marketplaceGrid"></div>
-    </section>
-
-    <!-- MY GARAGE TAB -->
-    <section id="tab-garage" class="hidden">
-      <div class="panel">
-        <h2 data-i18n="addToGarageTitle">Add Vehicle to My Garage</h2>
-        <form id="garageForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="garageMake" data-i18n="labelMake">Make &amp; Model</label>
-              <input id="garageMake" type="text" placeholder="Porsche 911 Targa 4S" required />
-            </div>
-            <div class="field">
-              <label for="garageYear" data-i18n="labelYear">Year</label>
-              <input id="garageYear" type="number" min="1950" max="2027" value="2024" required />
-            </div>
-            <div class="field">
-              <label for="garageSpec" data-i18n="labelSpec">Spec / Trim / Notes</label>
-              <input id="garageSpec" type="text" placeholder="PDK, Sport Chrono, Guards Red" />
-            </div>
-          </div>
-          <button type="submit" class="btn btn-gold" data-i18n="saveGarageBtn">Save to My Garage</button>
-        </form>
-      </div>
-
-      <div class="grid" id="garageGrid"></div>
-    </section>
-
-    <!-- LIST VEHICLE TAB -->
-    <section id="tab-listVehicle" class="hidden">
-      <div class="panel">
-        <h2 data-i18n="listVehicleTitle">Publish Listing to Marketplace</h2>
-        <form id="listingForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="listingTitle" data-i18n="labelTitle">Vehicle Title</label>
-              <input id="listingTitle" type="text" placeholder="BMW M4 Competition xDrive" required />
-            </div>
-            <div class="field">
-              <label for="listingCategory" data-i18n="labelCategory">Category</label>
-              <select id="listingCategory">
-                <option value="Sports & GT">Sports &amp; GT</option>
-                <option value="Track & Tuned">Track &amp; Tuned</option>
-                <option value="Luxury">Luxury</option>
-                <option value="Classic">Classic</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="listingPrice" data-i18n="labelPrice">Price (USD)</label>
-              <input id="listingPrice" type="number" min="1000" step="500" placeholder="98500" required />
-            </div>
-            <div class="field">
-              <label for="listingCity" data-i18n="labelCity">Location</label>
-              <input id="listingCity" type="text" placeholder="Tel Aviv" value="Tel Aviv" required />
-            </div>
-          </div>
-          <div class="field" style="margin-bottom:1rem;">
-            <label for="listingDesc" data-i18n="labelDesc">Description</label>
-            <textarea id="listingDesc" rows="3" placeholder="Clean service history, custom exhaust, ready for inspection."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" data-i18n="publishListingBtn">Publish Listing</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- AUTH MODAL -->
-  <div class="modal-backdrop" id="authModal" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 data-i18n="authModalTitle">Member Access</h3>
-        <button class="close-btn" id="closeAuthBtn" aria-label="Close">&times;</button>
-      </div>
-
-      <div class="field" style="margin-bottom:0.75rem;">
-        <label for="authEmail" data-i18n="emailLabel">Email</label>
-        <input id="authEmail" type="email" placeholder="driver@israel-motors.com" />
-      </div>
-      <div class="field" style="margin-bottom:1rem;">
-        <label for="authPassword" data-i18n="passwordLabel">Password</label>
-        <input id="authPassword" type="password" placeholder="••••••••" />
-      </div>
-
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-        <button class="btn btn-primary" id="emailSignInBtn" style="flex:1;" data-i18n="signInBtn">Sign In</button>
-        <button class="btn" id="emailSignUpBtn" style="flex:1;" data-i18n="signUpBtn">Create Account</button>
-      </div>
-
-      <button class="btn btn-gold" id="googleSignInBtn" style="width:100%; justify-content:center;" data-i18n="googleSignInBtn">
-        Continue with Google
-      </button>
     </div>
   </div>
 
-  <div class="toast" id="toastBox"></div>
+  <!-- ==========================================================================
+       MAIN CONTENT AREA: 5 CLEAN DEDICATED VIEWS
+       ========================================================================== -->
+  <main class="flex-1">
 
-  <!-- Firebase SDK v13.5.1 Modular -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signInWithPopup,
-      GoogleAuthProvider,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      deleteDoc,
-      doc,
-      onSnapshot,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    <!-- ************************************************************************
+         VIEW 1: HOME (ECOSYSTEM GATEWAY & CURATED PREVIEWS)
+         ************************************************************************ -->
+    <section id="view-home" class="page-view active-view">
+      <!-- Hero Banner -->
+      <div class="relative bg-blueprint border-b border-sky-400/15 overflow-hidden">
+        <div class="pointer-events-none absolute -top-28 end-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 start-8 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl"></div>
 
-    // Initialize ISRAEL-MOTORS Firebase Project
-    const firebaseConfig = {
-      apiKey: "AIzaSy-ISRAEL-MOTORS-PLACEHOLDER-KEY",
-      authDomain: "israel-motors.firebaseapp.com",
-      projectId: "israel-motors",
-      storageBucket: "israel-motors.firebasestorage.app",
-      messagingSenderId: "66305678804",
-      appId: "1:66305678804:web:israelmotors"
-    };
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-7 h-0.5 bg-brandCyan inline-block"></span>
+                <span data-i18n="heroEyebrow" class="font-mono text-xs tracking-[0.16em] text-brandCyan uppercase font-bold">
+                  AUTOMOTIVE CULTURE • COMMERCE • COMMUNITY
+                </span>
+              </div>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const googleProvider = new GoogleAuthProvider();
+              <h1 class="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-[1.04] text-white uppercase">
+                <span data-i18n="heroTitle1">ENTER THE AUTOMOTIVE</span><br />
+                <span data-i18n="heroTitle2" class="text-brandCyan">COMMERCE ECOSYSTEM.</span>
+              </h1>
 
-    const TRANSLATIONS = {
-      en: {
-        dir: "ltr",
-        heroBadge: "DeityDriver • Asphalt & Performance Hub",
-        heroTitle: "Precision Machines. Curated Garage.",
-        heroSubtitle: "Trilingual automotive marketplace and member garage powered by cloud sync. Browse featured builds, manage your personal garage, and connect with drivers across Tel Aviv and beyond.",
-        browseMarket: "Explore Marketplace",
-        openGarage: "Open My Garage",
-        signIn: "Member Sign In",
-        signOut: "Sign Out",
-        cloudStatusLabel: "Backend:",
-        cloudConnected: "Firebase Connected (israel-motors / me-west1)",
-        tabMarketplace: "Marketplace",
-        tabGarage: "My Garage",
-        tabListVehicle: "List a Vehicle",
-        addToGarageTitle: "Add Vehicle to My Garage",
-        labelMake: "Make & Model",
-        labelYear: "Year",
-        labelSpec: "Spec / Trim / Notes",
-        saveGarageBtn: "Save to My Garage",
-        listVehicleTitle: "Publish Listing to Marketplace",
-        labelTitle: "Vehicle Title",
-        labelCategory: "Category",
-        labelPrice: "Price (USD)",
-        labelCity: "Location",
-        labelDesc: "Description",
-        publishListingBtn: "Publish Listing",
-        authModalTitle: "Member Access",
-        emailLabel: "Email",
-        passwordLabel: "Password",
-        signInBtn: "Sign In",
-        signUpBtn: "Create Account",
-        googleSignInBtn: "Continue with Google",
-        deleteBtn: "Remove",
-        emptyGarage: "No vehicles in your garage yet. Add your first ride above.",
-        emptyMarket: "No active listings yet. Be the first to list a vehicle!"
+              <p data-i18n="heroSubtitle" class="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                OEM electrical modules, spare parts, curated vehicles, and DeityDriver media in one clean platform. Save your car in My Garage for instant fitment matching and order via WhatsApp or Bit/PayBox—zero upfront card required.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <button onclick="navigateTo('shop')" class="px-6 py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm sm:text-base tracking-wider uppercase transition-all shadow-lg shadow-yellow-500/10">
+                  <span data-i18n="heroCtaShop">EXPLORE PARTS SHOP</span> ↗
+                </button>
+                <button onclick="openMemberModal('garage')" class="px-6 py-3.5 rounded-xl bg-surface hover:bg-elevated border border-brandCyan/40 text-brandCyan font-display font-bold text-sm sm:text-base tracking-wider uppercase transition-all">
+                  <span data-i18n="heroCtaGarage">MY GARAGE & PROFILE</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Vehicle Fitment Selector Card -->
+            <div class="lg:col-span-5">
+              <div class="card-frame rounded-2xl p-6">
+                <div class="flex items-center justify-between mb-3">
+                  <span data-i18n="quickFitEyebrow" class="font-mono text-xs text-brandGold font-bold uppercase tracking-wider">QUICK VEHICLE FITMENT</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-950 text-brandCyan border border-sky-400/30">OEM MATCH</span>
+                </div>
+                <p data-i18n="quickFitDesc" class="text-xs text-slate-400 mb-4">
+                  Enter your car or Israeli license plate to save it to your private Member Garage and filter compatible electrical & service parts.
+                </p>
+
+                <form onsubmit="handleQuickGarageSave(event)" class="space-y-3">
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <input type="text" id="quickMakeModel" required data-i18n-placeholder="phMakeModel" placeholder="e.g. Golf GTI / BMW 330i" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none text-xs text-white" />
+                    <input type="text" id="quickYear" required data-i18n-placeholder="phYear" placeholder="Year (e.g. 2021)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none text-xs text-white" />
+                  </div>
+                  <input type="text" id="quickPlate" data-i18n-placeholder="phPlate" placeholder="License Plate / VIN (Optional: 123-45-678)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none font-mono text-xs text-brandGold" />
+                  <button type="submit" data-i18n="quickFitBtn" class="w-full py-3 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/40 text-brandGold font-display font-bold text-xs tracking-wider uppercase transition-colors">
+                    SAVE TO MY GARAGE & FIND PARTS ↗
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ecosystem Pillars Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+          <button onclick="navigateTo('shop')" class="card-frame rounded-2xl p-5 text-start group">
+            <span class="font-mono text-xs text-brandGold font-bold">01</span>
+            <h3 data-i18n="pillar1Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">ELECTRICAL & SPARES</h3>
+            <p data-i18n="pillar1Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Alternators, sensors, ignition coils, AGM batteries & OEM service kits.</p>
+          </button>
+
+          <button onclick="navigateTo('marketplace')" class="card-frame rounded-2xl p-5 text-start group">
+            <span class="font-mono text-xs text-brandGold font-bold">02</span>
+            <h3 data-i18n="pillar2Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">VEHICLE MARKETPLACE</h3>
+            <p data-i18n="pillar2Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Verified enthusiast cars, member listings & cross-border import sourcing.</p>
+          </button>
+
+          <button onclick="navigateTo('partnerships')" class="card-frame rounded-2xl p-5 text-start group">
+            <span class="font-mono text-xs text-brandGold font-bold">03</span>
+            <h3 data-i18n="pillar3Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">COLLABORATIONS & B2B</h3>
+            <p data-i18n="pillar3Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Partner workshops, OEM suppliers, automotive clubs & creator alliances.</p>
+          </button>
+
+          <button onclick="navigateTo('media')" class="card-frame rounded-2xl p-5 text-start group">
+            <span class="font-mono text-xs text-brandGold font-bold">04</span>
+            <h3 data-i18n="pillar4Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">DEITYDRIVER MEDIA</h3>
+            <p data-i18n="pillar4Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Original technical builds, telemetry breakdowns, podcasts & galleries.</p>
+          </button>
+        </div>
+
+        <!-- Featured Shop Preview -->
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs text-brandGold uppercase tracking-widest font-bold" data-i18n="homeShopEyebrow">FEATURED INVENTORY</span>
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase mt-1" data-i18n="homeShopHeading">High-Demand Electrical & Service Parts</h2>
+          </div>
+          <button onclick="navigateTo('shop')" class="text-xs font-mono text-brandCyan font-bold uppercase hover:underline shrink-0" data-i18n="viewAllPartsLink">Full Catalogue ↗</button>
+        </div>
+        <div id="homeFeaturedParts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"></div>
+
+        <!-- Collaboration Callout Banner -->
+        <div class="card-frame rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs text-brandCyan font-bold uppercase tracking-widest" data-i18n="collabBannerEyebrow">PARTNER NETWORK</span>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-1" data-i18n="collabBannerTitle">Run a Garage, Supply Parts, or Create Automotive Media?</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed" data-i18n="collabBannerDesc">
+              Join the ISRAEL-MOTORS League as an approved installation workshop, OEM parts distributor, or DeityDriver media collaborator.
+            </p>
+          </div>
+          <button onclick="navigateTo('partnerships')" class="shrink-0 px-6 py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider" data-i18n="collabBannerBtn">
+            EXPLORE PARTNERSHIPS ↗
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ************************************************************************
+         VIEW 2: SHOP (ELECTRICAL & SPARE PARTS STORE)
+         ************************************************************************ -->
+    <section id="view-shop" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-6 h-0.5 bg-brandGold inline-block"></span>
+            <span data-i18n="shopEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandGold uppercase font-bold">SHOP & SUPPLY</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-none">
+            <span data-i18n="shopHeading1">Built for the</span>
+            <span data-i18n="shopHeading2" class="text-brandCyan">driving lifestyle.</span>
+          </h2>
+        </div>
+        <p data-i18n="shopDesc" class="text-xs sm:text-sm text-slate-400 max-w-lg">
+          Stocked Tel Aviv electrical & spare parts, 48-hour OEM supplier fulfilment, and affiliate diagnostic tools. Prices in ₪ (ILS) incl. VAT.
+        </p>
+      </div>
+
+      <!-- Search, Supply Channel & Garage Fitment Filter Bar -->
+      <div class="card-frame rounded-2xl p-4 sm:p-5 mb-8 space-y-4">
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-5 h-5 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              oninput="renderProducts()"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Search OEM code, Bosch, NGK, Brembo, VAG, BMW, Toyota..."
+              class="w-full ps-11 pe-10 py-3 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none text-sm text-white placeholder-slate-500"
+            />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute end-3 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-300 hover:text-white px-2 py-0.5 rounded bg-elevated">×</button>
+          </div>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <select id="supplyFilter" onchange="renderProducts()" class="flex-1 sm:flex-none px-3.5 py-3 rounded-xl bg-obsidian border border-sky-400/25 text-xs sm:text-sm font-semibold text-slate-200 focus:border-brandCyan focus:outline-none">
+              <option value="ALL" data-i18n="filterAllSupply">All Supply Channels</option>
+              <option value="STOCK" data-i18n="filterStock">Stock & Supply (Local)</option>
+              <option value="SUPPLIER" data-i18n="filterSupplier">Supplier Fulfilment (48h)</option>
+              <option value="AFFILIATE" data-i18n="filterAffiliate">Affiliate Catalogue</option>
+            </select>
+
+            <label id="garageMatchToggleWrap" class="hidden items-center gap-2 px-3.5 py-3 rounded-xl bg-sky-950/50 border border-brandCyan/35 text-xs font-bold text-brandCyan cursor-pointer select-none">
+              <input type="checkbox" id="filterByActiveCar" onchange="renderProducts()" class="accent-sky-400 rounded" />
+              <span data-i18n="matchMyCarLabel">Match My Garage</span>
+            </label>
+
+            <div class="font-mono text-xs text-slate-400 px-3 py-3 rounded-xl bg-obsidian border border-sky-400/15 whitespace-nowrap">
+              <span id="visibleCount" class="text-brandCyan font-bold">0</span> <span data-i18n="itemsUnit">items</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Pills -->
+        <div id="departmentTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1"></div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="emptyShopState" class="hidden card-frame rounded-2xl p-10 text-center my-6">
+        <h3 data-i18n="emptyShopTitle" class="font-display font-bold text-2xl text-white mb-2 uppercase">No matching part found</h3>
+        <p data-i18n="emptyShopDesc" class="text-sm text-slate-400 max-w-md mx-auto mb-6">
+          Send us your OEM number or chassis/plate code and our sourcing desk will quote it directly.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="resetShopFilters()" data-i18n="resetFiltersBtn" class="px-5 py-2.5 rounded-xl bg-elevated hover:bg-slate-800 text-xs font-bold uppercase text-white">Reset Filters</button>
+          <button onclick="openEnquiryModal('OEM / VIN Part Quote')" data-i18n="requestPartBtn" class="px-5 py-2.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian text-xs font-bold uppercase">Request Part Quote</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ************************************************************************
+         VIEW 3: MARKETPLACE (VEHICLES FOR SALE, MEMBER LISTINGS & IMPORT/EXPORT)
+         ************************************************************************ -->
+    <section id="view-marketplace" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-6 h-0.5 bg-brandCyan inline-block"></span>
+            <span data-i18n="marketEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandCyan uppercase font-bold">AUTOMOTIVE COMMERCE</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-none">
+            <span data-i18n="marketHeading1">From dream cars to</span>
+            <span data-i18n="marketHeading2" class="text-brandCyan">real opportunities.</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openListVehicleModal()" class="px-5 py-3 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="listVehicleCta">
+            + List Your Vehicle
+          </button>
+          <button onclick="openEnquiryModal('Cross-Border Import / Export Sourcing')" class="px-5 py-3 rounded-xl bg-surface hover:bg-elevated border border-brandCyan/40 text-brandCyan font-display font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="importBtnCta">
+            Import / Export Desk ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- Marketplace Vehicles Grid (Includes Member-Submitted Listings) -->
+      <div id="vehicleGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
+      <!-- Cross-Border Import & Export Trade Card -->
+      <div class="card-frame rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs text-brandGold font-bold tracking-widest">02 // IMPORT & EXPORT DESK</span>
+          <h3 data-i18n="tradeTitle" class="font-display font-bold text-2xl sm:text-3xl text-brandGold uppercase mt-1">
+            CROSS-BORDER VEHICLE & PARTS SOURCING
+          </h3>
+          <p data-i18n="tradeDesc" class="text-sm text-slate-300 mt-2 leading-relaxed">
+            Direct procurement of collector vehicles, homologated performance assemblies, and rare OEM electronics from Germany, Japan, and North America into Israel.
+          </p>
+        </div>
+        <button onclick="openEnquiryModal('Cross-Border Import / Export Sourcing')" data-i18n="tradeCta" class="shrink-0 px-6 py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/50 text-brandGold font-display font-bold text-sm uppercase tracking-wider">
+          OPEN TRADE ENQUIRY ↗
+        </button>
+      </div>
+    </section>
+
+    <!-- ************************************************************************
+         VIEW 4: MEDIA (DEITYDRIVER & ISRAEL-MOTORS CONTENT HUB)
+         ************************************************************************ -->
+    <section id="view-media" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-6 h-0.5 bg-brandCyan inline-block"></span>
+            <span data-i18n="mediaEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandCyan uppercase font-bold">FLAGSHIP CONTENT ENVIRONMENT</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-tight">
+            <span data-i18n="mediaHeading1">MEDIA is not an add-on.</span><br />
+            <span data-i18n="mediaHeading2" class="text-brandCyan">It's a core pillar.</span>
+          </h2>
+        </div>
+
+        <button onclick="openEnquiryModal('Submit Video / Photo / Build Feature to DeityDriver')" class="self-start md:self-auto px-5 py-3 rounded-xl bg-surface hover:bg-elevated border border-brandCyan/40 text-brandCyan font-display font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="submitMediaCta">
+          + Submit Creator Feature
+        </button>
+      </div>
+
+      <!-- Featured Banner -->
+      <div class="card-frame rounded-2xl p-6 sm:p-10 mb-8 relative overflow-hidden">
+        <div class="pointer-events-none absolute end-6 top-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-sky-400/15 flex items-center justify-center">
+          <div class="w-0 h-0 border-t-[22px] border-t-transparent border-s-[38px] border-s-sky-400/15 border-b-[22px] border-b-transparent ms-3"></div>
+        </div>
+        <div class="relative z-10 max-w-xl">
+          <span class="font-mono text-xs tracking-[0.16em] text-brandGold uppercase font-bold">ISRAEL-MOTORS × DEITYDRIVER</span>
+          <h3 data-i18n="motionTitle" class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-none mt-2">
+            THE WORLD IN MOTION.
+          </h3>
+          <p data-i18n="motionDesc" class="text-sm text-slate-300 mt-3 leading-relaxed">
+            Technical build logs, electrical diagnostics guides, street features, podcasts, and credited community reels.
+          </p>
+        </div>
+      </div>
+
+      <!-- Channel Filter Pills -->
+      <div id="mediaChannelTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar mb-6"></div>
+
+      <!-- Feed Grid -->
+      <div id="mediaFeedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ************************************************************************
+         VIEW 5: PARTNERSHIPS & COLLABORATIONS HUB
+         ************************************************************************ -->
+    <section id="view-partnerships" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="max-w-3xl mb-10">
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="w-6 h-0.5 bg-brandGold inline-block"></span>
+          <span data-i18n="partEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandGold uppercase font-bold">COLLABORATIONS & ALLIANCES</span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-tight">
+          <span data-i18n="partHeading1">Build & Scale With</span>
+          <span data-i18n="partHeading2" class="text-brandCyan">ISRAEL-MOTORS.</span>
+        </h2>
+        <p data-i18n="partSubtitle" class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+          We partner with specialized workshops, OEM distributors, importers, and automotive creators to connect high-grade hardware with drivers across Israel and beyond.
+        </p>
+      </div>
+
+      <!-- 3 Collaboration Tracks -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        <!-- Track 1: Garages & Installers -->
+        <div class="card-frame rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-emerald-400">TRACK 01 // B2B TRADE</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-emerald-950/80 text-emerald-400 border border-emerald-500/30">INSTALLER NETWORK</span>
+            </div>
+            <h3 data-i18n="track1Title" class="font-display font-bold text-2xl text-white uppercase">Garages, Workshops & Auto-Electricians</h3>
+            <p data-i18n="track1Desc" class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+              Receive direct customer installation referrals when shoppers order alternators, ECUs, or brake kits, plus wholesale trade discounts on stocked OEM parts.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300 font-mono">
+              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track1B1">Priority Trade Pricing & Same-Day Dispatch</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track1B2">Verified Workshop Badge in Directory</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track1B3">Direct Buyer Fitment & Installation Leads</span></li>
+            </ul>
+          </div>
+          <button onclick="openPartnerApplyModal('Workshop / Auto-Electrician')" data-i18n="applyTrackBtn" class="mt-6 w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs tracking-wider uppercase transition-colors">
+            APPLY AS WORKSHOP PARTNER ↗
+          </button>
+        </div>
+
+        <!-- Track 2: Parts Suppliers & Importers -->
+        <div class="card-frame rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-brandCyan">TRACK 02 // SUPPLY CHAIN</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-sky-950/80 text-brandCyan border border-sky-400/30">OEM & IMPORT</span>
+            </div>
+            <h3 data-i18n="track2Title" class="font-display font-bold text-2xl text-white uppercase">Parts Suppliers, Wholesalers & Exporters</h3>
+            <p data-i18n="track2Desc" class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+              List your warehouse inventory under our 48-hour Supplier Fulfilment channel or collaborate on international vehicle & container sourcing.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300 font-mono">
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track2B1">Zero-Overhead Catalogue Listing</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track2B2">Pre-Verified OEM & VIN Order Routing</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track2B3">Cross-Border Import/Export Co-Brokerage</span></li>
+            </ul>
+          </div>
+          <button onclick="openPartnerApplyModal('Parts Supplier / Importer')" data-i18n="applySupplierBtn" class="mt-6 w-full py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandCyan/45 text-brandCyan font-display font-bold text-xs tracking-wider uppercase transition-colors">
+            APPLY AS SUPPLIER / IMPORTER ↗
+          </button>
+        </div>
+
+        <!-- Track 3: Creators, Clubs & Event Sponsors -->
+        <div class="card-frame rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-brandGold">TRACK 03 // CULTURE & MEDIA</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-yellow-950/60 text-brandGold border border-brandGold/30">DEITYDRIVER</span>
+            </div>
+            <h3 data-i18n="track3Title" class="font-display font-bold text-2xl text-white uppercase">Creators, Car Clubs & Event Sponsors</h3>
+            <p data-i18n="track3Desc" class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
+              Co-produce technical video features, host track-day meets, or sponsor DeityDriver series with full creator attribution and affiliate revenue sharing.
+            </p>
+            <ul class="mt-4 space-y-2 text-xs text-slate-300 font-mono">
+              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track3B1">Featured Distribution on DeityDriver Hub</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track3B2">Co-Branded Meets & Club Parts Discounts</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track3B3">Custom Affiliate Gear & Merch Drops</span></li>
+            </ul>
+          </div>
+          <button onclick="openPartnerApplyModal('Creator / Car Club / Sponsor')" data-i18n="applyCreatorBtn" class="mt-6 w-full py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/45 text-brandGold font-display font-bold text-xs tracking-wider uppercase transition-colors">
+            PITCH MEDIA COLLABORATION ↗
+          </button>
+        </div>
+      </div>
+
+      <!-- Verified Collaborators Directory -->
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <h3 data-i18n="verifiedDirHeading" class="font-display font-bold text-2xl text-white uppercase">Active League Collaborators</h3>
+          <span class="font-mono text-xs text-slate-400" data-i18n="verifiedBadgeNote">VERIFIED NETWORK</span>
+        </div>
+        <div id="partnersDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="border-t border-sky-400/15 bg-surface py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-bold text-brandGold tracking-wider text-lg">ISRAEL-MOTORS</div>
+        <div data-i18n="brandMotto" class="font-mono text-[11px] text-slate-400 mt-1">THE SUPREME DRIVING FORCE LEAGUE</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-slate-300">
+        <button onclick="navigateTo('home')" data-i18n="navHome" class="hover:text-brandCyan">Home</button>
+        <button onclick="navigateTo('shop')" data-i18n="navShop" class="hover:text-brandCyan">Shop</button>
+        <button onclick="navigateTo('marketplace')" data-i18n="navMarket" class="hover:text-brandCyan">Marketplace</button>
+        <button onclick="navigateTo('media')" data-i18n="navMedia" class="hover:text-brandCyan">Media</button>
+        <button onclick="navigateTo('partnerships')" data-i18n="navPartners" class="hover:text-brandCyan">Partnerships</button>
+        <button onclick="openMemberModal('garage')" data-i18n="memberBtnGuest" class="text-brandGold hover:underline">Member</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       WINDOW 1: PRIVATE MEMBER PROFILE & MY GARAGE MODAL
+       ========================================================================== -->
+  <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-sky-400/30 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-sky-400/15 flex items-center justify-between bg-obsidian">
+        <div class="flex items-center gap-3">
+          <div id="modalAvatarBadge" class="w-10 h-10 rounded-xl bg-sky-950 border border-brandCyan/40 text-brandCyan font-display font-bold text-lg flex items-center justify-center">
+            IM
+          </div>
+          <div>
+            <h3 id="modalMemberName" class="font-display font-bold text-xl text-white uppercase">Member Garage & Profile</h3>
+            <p id="modalMemberRole" class="font-mono text-[11px] text-brandGold uppercase">GUEST SESSION • SAVED LOCALLY</p>
+          </div>
+        </div>
+        <button onclick="closeModal('memberModal')" class="p-2 rounded-xl bg-surface text-slate-400 hover:text-white border border-sky-400/20">✕</button>
+      </div>
+
+      <!-- Member Modal Tabs -->
+      <div class="flex items-center gap-1.5 px-5 pt-3 bg-obsidian border-b border-sky-400/15 overflow-x-auto no-scrollbar">
+        <button onclick="switchMemberTab('garage')" data-mtab="garage" data-i18n="tabMyGarage" class="member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap">My Garage</button>
+        <button onclick="switchMemberTab('activity')" data-mtab="activity" data-i18n="tabMyActivity" class="member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap">Listings & Collabs</button>
+        <button onclick="switchMemberTab('account')" data-mtab="account" data-i18n="tabAccount" class="member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap">Profile & Sync</button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+
+        <!-- TAB A: MY GARAGE (Saved Vehicles for Auto-Fitment) -->
+        <div id="mtab-garage" class="member-tab-panel space-y-4">
+          <div class="bg-obsidian border border-sky-400/15 rounded-xl p-4">
+            <div data-i18n="addCarHeading" class="font-mono text-xs text-brandCyan font-bold uppercase mb-3">+ Add Vehicle to Your Private Garage</div>
+            <form onsubmit="handleAddGarageCar(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="garageCarModel" required data-i18n-placeholder="phMakeModel" placeholder="Make & Model (e.g. Audi S3)" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+              <input type="text" id="garageCarYear" required data-i18n-placeholder="phYear" placeholder="Year (e.g. 2020)" dir="ltr" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+              <input type="text" id="garageCarPlate" data-i18n-placeholder="phPlateShort" placeholder="Plate / VIN" dir="ltr" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 font-mono text-xs text-brandGold focus:border-brandCyan focus:outline-none" />
+              <button type="submit" data-i18n="saveCarBtn" class="sm:col-span-3 py-2.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
+                Save Vehicle & Set Active Fitment
+              </button>
+            </form>
+          </div>
+
+          <div id="garageListContainer" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB B: MY LISTINGS, APPLICATIONS & ORDER HISTORY -->
+        <div id="mtab-activity" class="member-tab-panel hidden space-y-4">
+          <div>
+            <h4 data-i18n="myListingsSub" class="font-mono text-xs text-brandGold uppercase font-bold mb-2">My Marketplace Vehicles & Partner Applications</h4>
+            <div id="memberSubmissionsList" class="space-y-2"></div>
+          </div>
+          <div class="pt-3 border-t border-sky-400/15">
+            <h4 data-i18n="myOrdersSub" class="font-mono text-xs text-brandCyan uppercase font-bold mb-2">Recent Parts Orders</h4>
+            <div id="memberOrdersList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- TAB C: PROFILE SIGN-IN / REGISTRATION -->
+        <div id="mtab-account" class="member-tab-panel hidden space-y-4">
+          <div class="bg-obsidian border border-sky-400/15 rounded-xl p-4">
+            <p data-i18n="profileSyncNote" class="text-xs text-slate-300 leading-relaxed mb-4">
+              Create your free ISRAEL-MOTORS member profile to personalize your garage, list cars on the marketplace, and collaborate as a workshop, supplier, or creator.
+            </p>
+            <form onsubmit="handleSaveProfile(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label data-i18n="labelName" class="block text-[11px] font-mono text-slate-400 mb-1">DISPLAY NAME / HANDLE *</label>
+                  <input type="text" id="profName" required placeholder="e.g. Daniel M. / Apex Garage" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+                </div>
+                <div>
+                  <label data-i18n="labelPhone" class="block text-[11px] font-mono text-slate-400 mb-1">PHONE / WHATSAPP</label>
+                  <input type="tel" id="profPhone" dir="ltr" placeholder="05X-XXXXXXX" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label data-i18n="labelEmail" class="block text-[11px] font-mono text-slate-400 mb-1">EMAIL (FOR CLOUD SYNC)</label>
+                  <input type="email" id="profEmail" dir="ltr" placeholder="driver@example.com" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+                </div>
+                <div>
+                  <label data-i18n="labelRole" class="block text-[11px] font-mono text-slate-400 mb-1">MEMBER ROLE</label>
+                  <select id="profRole" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none">
+                    <option value="Driver / Enthusiast">Driver / Enthusiast</option>
+                    <option value="Private Seller">Private Seller</option>
+                    <option value="Workshop / Auto-Electrician">Workshop / Auto-Electrician</option>
+                    <option value="Parts Supplier / Importer">Parts Supplier / Importer</option>
+                    <option value="Creator / Car Club">Creator / Car Club</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button type="submit" data-i18n="saveProfileBtn" class="flex-1 py-3 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
+                  Save Member Profile
+                </button>
+                <button type="button" onclick="signOutMember()" data-i18n="signOutBtn" class="px-4 py-3 rounded-xl bg-elevated hover:bg-slate-800 text-xs font-bold text-slate-300">
+                  Reset / Sign Out
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       WINDOW 2: LIST A VEHICLE MODAL (LIVE MARKETPLACE PARTICIPATION)
+       ========================================================================== -->
+  <div id="listVehicleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-sky-400/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal('listVehicleModal')" class="absolute top-4 end-4 p-2 rounded-xl bg-obsidian text-slate-400 hover:text-white border border-sky-400/20">✕</button>
+      <span class="font-mono text-xs text-brandGold uppercase tracking-widest">COMMUNITY MARKETPLACE</span>
+      <h3 data-i18n="listModalTitle" class="font-display font-bold text-2xl text-white uppercase mt-1">Post Vehicle for Sale</h3>
+      <form onsubmit="handleCreateVehicleListing(event)" class="space-y-3 mt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input type="text" id="newCarTitle" required placeholder="Make & Model (e.g. Audi S3)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          <input type="text" id="newCarYear" required placeholder="Year (2021)" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <input type="number" id="newCarPrice" required placeholder="Price ₪" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 font-mono text-xs text-brandGold focus:border-brandCyan focus:outline-none" />
+          <input type="text" id="newCarHp" required placeholder="Power (290 HP)" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          <input type="text" id="newCarKm" required placeholder="KM (45,000)" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        </div>
+        <input type="text" id="newCarNotes" required placeholder="Specs, mods, service history, city..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        <button type="submit" data-i18n="publishListingBtn" class="w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider mt-1">
+          PUBLISH TO MARKETPLACE ↗
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       WINDOW 3: PARTNERSHIP & COLLABORATION APPLICATION MODAL
+       ========================================================================== -->
+  <div id="partnerApplyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-sky-400/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal('partnerApplyModal')" class="absolute top-4 end-4 p-2 rounded-xl bg-obsidian text-slate-400 hover:text-white border border-sky-400/20">✕</button>
+      <span class="font-mono text-xs text-brandCyan uppercase tracking-widest">ISRAEL-MOTORS ALLIANCE</span>
+      <h3 data-i18n="partnerModalTitle" class="font-display font-bold text-2xl text-white uppercase mt-1">Collaboration Application</h3>
+      <form onsubmit="handlePartnerApplication(event)" class="space-y-3 mt-4">
+        <div>
+          <label class="block text-[11px] font-mono text-slate-400 mb-1">PARTNERSHIP TRACK</label>
+          <select id="partnerTrackSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-brandGold font-bold focus:border-brandCyan focus:outline-none">
+            <option value="Workshop / Auto-Electrician">Workshop / Auto-Electrician (B2B Installer)</option>
+            <option value="Parts Supplier / Importer">Parts Supplier / Wholesaler / Importer</option>
+            <option value="Creator / Car Club / Sponsor">Creator / Car Club / Event Sponsor</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="partnerOrgName" required placeholder="Business / Club / Handle *" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          <input type="text" id="partnerCity" required placeholder="City / Region (e.g. Tel Aviv, Haifa) *" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        </div>
+        <input type="tel" id="partnerPhone" required dir="ltr" placeholder="WhatsApp / Contact Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        <textarea id="partnerPitch" rows="3" required placeholder="Tell us about your specialty, brands stocked, or collaboration idea..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none"></textarea>
+        <button type="submit" data-i18n="submitPartnerBtn" class="w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider">
+          SUBMIT PARTNERSHIP APPLICATION ↗
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       WINDOW 4: TECHNICAL SPEC SHEET MODAL & GENERAL ENQUIRY MODAL
+       ========================================================================== -->
+  <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-sky-400/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal('specModal')" class="absolute top-4 end-4 p-2 rounded-xl bg-obsidian text-slate-400 hover:text-white border border-sky-400/20">✕</button>
+      <div id="specModalContent"></div>
+    </div>
+  </div>
+
+  <div id="enquiryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-surface border border-sky-400/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal('enquiryModal')" class="absolute top-4 end-4 p-2 rounded-xl bg-obsidian text-slate-400 hover:text-white border border-sky-400/20">✕</button>
+      <span class="font-mono text-xs text-brandCyan uppercase tracking-widest">ISRAEL-MOTORS DESK</span>
+      <h3 id="enquiryModalTitle" class="font-display font-bold text-2xl text-white uppercase mt-1">Direct Enquiry</h3>
+      <form onsubmit="handleEnquirySubmit(event)" class="space-y-3 mt-4">
+        <input type="text" id="enqDetails" required placeholder="OEM Part Number / Vehicle / Details *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input type="text" id="enqVehicle" placeholder="Car Model / Plate / VIN" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          <input type="tel" id="enqPhone" required dir="ltr" placeholder="Phone / WhatsApp *" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
+        </div>
+        <button type="submit" data-i18n="sendEnquiryBtn" class="w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider">
+          SUBMIT REQUEST
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SLIDE-OUT PARTS CART DRAWER (WHATSAPP & BIT / PAYBOX CHECKOUT)
+       ========================================================================== -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 h-full w-full max-w-md bg-obsidian z-50 transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-sky-400/20 flex items-center justify-between bg-surface">
+      <div>
+        <h3 class="font-display font-bold text-xl text-white uppercase flex items-center gap-2">
+          <span data-i18n="cartDrawerTitle">Parts Order List</span>
+          <span id="drawerItemCount" class="font-mono text-xs px-2 py-0.5 rounded-full bg-brandGold text-obsidian font-bold">0</span>
+        </h3>
+        <p data-i18n="cartDrawerSub" class="text-xs text-slate-400 mt-0.5">Fitment verified before payment • No card needed</p>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-obsidian border border-sky-400/20 text-slate-300 hover:text-white">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cartItemsContainer" class="space-y-3"></div>
+
+      <div id="emptyCartMessage" class="py-12 text-center">
+        <p data-i18n="emptyCartTitle" class="text-sm font-bold text-slate-300">Your parts cart is empty</p>
+        <p data-i18n="emptyCartSub" class="text-xs text-slate-500 mt-1">Add electrical or mechanical spares to generate a WhatsApp or Bit/PayBox order.</p>
+      </div>
+
+      <!-- Auto-Prefilled Fitment & Contact Form -->
+      <div id="checkoutFormSection" class="hidden bg-surface border border-sky-400/15 rounded-2xl p-4 space-y-3">
+        <div data-i18n="fitmentFormHeading" class="font-mono text-xs font-bold text-brandCyan uppercase tracking-wider">
+          Vehicle Fitment & Delivery
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label data-i18n="labelName" class="block text-[10px] font-mono text-slate-400 mb-1">FULL NAME *</label>
+            <input type="text" id="custName" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="labelPhone" class="block text-[10px] font-mono text-slate-400 mb-1">PHONE / WHATSAPP *</label>
+            <input type="tel" id="custPhone" dir="ltr" placeholder="05X-XXXXXXX" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label data-i18n="labelCar" class="block text-[10px] font-mono text-slate-400 mb-1">CAR MODEL & YEAR</label>
+            <input type="text" id="custCar" placeholder="Golf GTI 2021" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+          </div>
+          <div>
+            <label data-i18n="labelPlate" class="block text-[10px] font-mono text-slate-400 mb-1">LICENSE PLATE / VIN</label>
+            <input type="text" id="custPlate" dir="ltr" placeholder="123-45-678" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-sky-400/20 font-mono text-xs text-brandGold focus:border-brandCyan focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Receipt Preview -->
+      <div id="orderConfirmationBox" class="hidden bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span data-i18n="orderReadyBadge" class="font-mono text-xs font-bold text-emerald-400 uppercase">ORDER SUMMARY READY</span>
+          <span id="orderRefCode" class="font-mono text-xs font-bold text-white bg-emerald-900/80 px-2 py-0.5 rounded">#IM-2026</span>
+        </div>
+        <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-800" dir="ltr">
+          <pre id="formattedOrderPreview" class="font-mono text-[11px] text-slate-300 whitespace-pre-wrap break-words"></pre>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="copyOrderSummary()" data-i18n="copyBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-elevated hover:bg-slate-800 text-xs font-bold text-white">Copy Text</button>
+          <a id="directWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openWaBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian text-xs font-bold text-center">Open WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="cartFooter" class="hidden p-5 border-t border-sky-400/20 bg-surface space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span data-i18n="totalLabel" class="text-xs font-mono uppercase text-slate-400">Estimated Total (incl. VAT)</span>
+        <span id="cartSubtotal" class="font-mono font-bold text-xl text-brandGold" dir="ltr">₪0</span>
+      </div>
+      <button onclick="submitOrder('whatsapp')" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2">
+        <span data-i18n="checkoutWaBtn">ORDER VIA WHATSAPP</span> <span>↗</span>
+      </button>
+      <button onclick="submitOrder('bit')" data-i18n="checkoutBitBtn" class="w-full py-3 px-4 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs tracking-wider uppercase">
+        REQUEST BIT / PAYBOX PAYMENT LINK
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-brandGold/60 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-brandGold"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ==========================================================================
+       MODULAR APPLICATION SCRIPT (GITHUB-FRIENDLY & CLOUD-READY)
+       ========================================================================== -->
+  <script>
+    /**
+     * ==========================================================================
+     * OPTIONAL CLOUD AUTH & DATABASE CONFIGURATION (FIREBASE / SUPABASE)
+     * Works out-of-the-box via localStorage on GitHub Pages. To enable multi-device
+     * cloud accounts, paste your free Firebase or Supabase keys below.
+     * ==========================================================================
+     */
+    const BACKEND_CONFIG = {
+      provider: 'local', // 'local' | 'firebase' | 'supabase'
+      whatsappBusinessNumber: '', // e.g., '972501234567' (leave blank to let user pick contact)
+      firebase: {
+        apiKey: '',
+        authDomain: '',
+        projectId: ''
       },
-      he: {
-        dir: "rtl",
-        heroBadge: "DeityDriver • זירת ביצועים ואספלט",
-        heroTitle: "מכונות מדויקות. מוסך אישי מובחר.",
-        heroSubtitle: "זירת רכב תלת-לשונית ומוסך חברים עם סנכרון ענן. גלה רכבים נבחרים, נהל את המוסך שלך והתחבר לנהגים בתל אביב ומחוצה לה.",
-        browseMarket: "למעבר לזירת הרכב",
-        openGarage: "למוסך שלי",
-        signIn: "כניסת חברים",
-        signOut: "התנתקות",
-        cloudStatusLabel: "מערכת:",
-        cloudConnected: "מחובר ל-Firebase (israel-motors / me-west1)",
-        tabMarketplace: "זירת רכב",
-        tabGarage: "המוסך שלי",
-        tabListVehicle: "פרסום רכב",
-        addToGarageTitle: "הוספת רכב למוסך שלי",
-        labelMake: "יצרן ודגם",
-        labelYear: "שנת ייצור",
-        labelSpec: "מפרט / רמת גימור / הערות",
-        saveGarageBtn: "שמור במוסך שלי",
-        listVehicleTitle: "פרסום מודעה בזירת הרכב",
-        labelTitle: "כותרת הרכב",
-        labelCategory: "קטגוריה",
-        labelPrice: "מחיר (USD)",
-        labelCity: "מיקום",
-        labelDesc: "תיאור",
-        publishListingBtn: "פרסם מודעה",
-        authModalTitle: "כניסת חברים",
-        emailLabel: "אימייל",
-        passwordLabel: "סיסמה",
-        signInBtn: "התחברות",
-        signUpBtn: "הרשמה",
-        googleSignInBtn: "המשך עם Google",
-        deleteBtn: "הסרה",
-        emptyGarage: "אין עדיין רכבים במוסך שלך. הוסף את הרכב הראשון למעלה.",
-        emptyMarket: "אין עדיין מודעות פעילות. פרסם את הרכב הראשון!"
-      },
-      fa: {
-        dir: "rtl",
-        heroBadge: "DeityDriver • مرکز خودرو و عملکرد",
-        heroTitle: "ماشین‌های دقیق. گاراژ اختصاصی.",
-        heroSubtitle: "بازار خودروی سه‌زبانه و گاراژ اعضا با همگام‌سازی ابری. خودروهای منتخب را ببینید، گاراژ خود را مدیریت کنید و با رانندگان ارتباط بگیرید.",
-        browseMarket: "مشاهده بازار خودرو",
-        openGarage: "باز کردن گاراژ من",
-        signIn: "ورود اعضا",
-        signOut: "خروج",
-        cloudStatusLabel: "سامانه:",
-        cloudConnected: "متصل به Firebase (israel-motors / me-west1)",
-        tabMarketplace: "بازار خودرو",
-        tabGarage: "گاراژ من",
-        tabListVehicle: "ثبت آگهی خودرو",
-        addToGarageTitle: "افزودن خودرو به گاراژ من",
-        labelMake: "برند و مدل",
-        labelYear: "سال ساخت",
-        labelSpec: "مشخصات / تریم / توضیحات",
-        saveGarageBtn: "ذخیره در گاراژ من",
-        listVehicleTitle: "انتشار آگهی در بازار خودرو",
-        labelTitle: "عنوان خودرو",
-        labelCategory: "دسته‌بندی",
-        labelPrice: "قیمت (USD)",
-        labelCity: "موقعیت",
-        labelDesc: "توضیحات",
-        publishListingBtn: "انتشار آگهی",
-        authModalTitle: "ورود اعضا",
-        emailLabel: "ایمیل",
-        passwordLabel: "رمز عبور",
-        signInBtn: "ورود",
-        signUpBtn: "ایجاد حساب",
-        googleSignInBtn: "ادامه با Google",
-        deleteBtn: "حذف",
-        emptyGarage: "هنوز خودرویی در گاراژ شما ثبت نشده است.",
-        emptyMarket: "هنوز آگهی فعالی وجود ندارد. اولین آگهی را ثبت کنید!"
+      supabase: {
+        url: '',
+        anonKey: ''
       }
     };
 
-    const DEMO_LISTINGS = [
+    /**
+     * ==========================================================================
+     * 1. TRILINGUAL DICTIONARY (ENGLISH, HEBREW, FARSI)
+     * ==========================================================================
+     */
+    const I18N = {
+      en: {
+        brandMotto: 'THE SUPREME DRIVING FORCE LEAGUE',
+        navHome: 'Home',
+        navShop: 'Shop',
+        navMarket: 'Marketplace',
+        navMedia: 'Media',
+        navPartners: 'Partnerships',
+        memberBtnGuest: 'Member',
+        drawerGarage: 'My Garage & Member Profile',
+        drawerListCar: '+ List a Vehicle on Marketplace',
+        drawerPartner: 'Apply for Collaboration / Partnership',
+        activeVehiclePrefix: 'ACTIVE GARAGE FITMENT:',
+        viewMatchingParts: 'View Compatible Parts ↗',
+        switchCarBtn: 'Switch',
+        heroEyebrow: 'AUTOMOTIVE CULTURE • COMMERCE • COMMUNITY',
+        heroTitle1: 'ENTER THE AUTOMOTIVE',
+        heroTitle2: 'COMMERCE ECOSYSTEM.',
+        heroSubtitle: 'OEM electrical modules, spare parts, curated vehicles, and DeityDriver media in one clean platform. Save your car in My Garage for instant fitment matching and order via WhatsApp or Bit/PayBox—zero upfront card required.',
+        heroCtaShop: 'EXPLORE PARTS SHOP',
+        heroCtaGarage: 'MY GARAGE & PROFILE',
+        quickFitEyebrow: 'QUICK VEHICLE FITMENT',
+        quickFitDesc: 'Enter your car or Israeli license plate to save it to your private Member Garage and filter compatible electrical & service parts.',
+        phMakeModel: 'e.g. Golf GTI / BMW 330i',
+        phYear: 'Year (e.g. 2021)',
+        phPlate: 'License Plate / VIN (Optional: 123-45-678)',
+        phPlateShort: 'Plate / VIN',
+        quickFitBtn: 'SAVE TO MY GARAGE & FIND PARTS ↗',
+        pillar1Title: 'ELECTRICAL & SPARES',
+        pillar1Desc: 'Alternators, sensors, ignition coils, AGM batteries & OEM service kits.',
+        pillar2Title: 'VEHICLE MARKETPLACE',
+        pillar2Desc: 'Verified enthusiast cars, member listings & cross-border import sourcing.',
+        pillar3Title: 'COLLABORATIONS & B2B',
+        pillar3Desc: 'Partner workshops, OEM suppliers, automotive clubs & creator alliances.',
+        pillar4Title: 'DEITYDRIVER MEDIA',
+        pillar4Desc: 'Original technical builds, telemetry breakdowns, podcasts & galleries.',
+        homeShopEyebrow: 'FEATURED INVENTORY',
+        homeShopHeading: 'High-Demand Electrical & Service Parts',
+        viewAllPartsLink: 'Full Catalogue ↗',
+        collabBannerEyebrow: 'PARTNER NETWORK',
+        collabBannerTitle: 'Run a Garage, Supply Parts, or Create Automotive Media?',
+        collabBannerDesc: 'Join the ISRAEL-MOTORS League as an approved installation workshop, OEM parts distributor, or DeityDriver media collaborator.',
+        collabBannerBtn: 'EXPLORE PARTNERSHIPS ↗',
+        shopEyebrow: 'SHOP & SUPPLY',
+        shopHeading1: 'Built for the',
+        shopHeading2: 'driving lifestyle.',
+        shopDesc: 'Stocked Tel Aviv electrical & spare parts, 48-hour OEM supplier fulfilment, and affiliate diagnostic tools. Prices in ₪ (ILS) incl. VAT.',
+        searchPlaceholder: 'Search OEM code, Bosch, NGK, Brembo, VAG, BMW, Toyota...',
+        filterAllSupply: 'All Supply Channels',
+        filterStock: 'Stock & Supply (Local)',
+        filterSupplier: 'Supplier Fulfilment (48h)',
+        filterAffiliate: 'Affiliate Catalogue',
+        matchMyCarLabel: 'Match My Garage',
+        itemsUnit: 'items',
+        emptyShopTitle: 'No matching part found',
+        emptyShopDesc: 'Send us your OEM number or chassis/plate code and our sourcing desk will quote it directly.',
+        resetFiltersBtn: 'Reset Filters',
+        requestPartBtn: 'Request Part Quote',
+        marketEyebrow: 'AUTOMOTIVE COMMERCE',
+        marketHeading1: 'From dream cars to',
+        marketHeading2: 'real opportunities.',
+        listVehicleCta: '+ List Your Vehicle',
+        importBtnCta: 'Import / Export Desk ↗',
+        tradeTitle: 'CROSS-BORDER VEHICLE & PARTS SOURCING',
+        tradeDesc: 'Direct procurement of collector vehicles, homologated performance assemblies, and rare OEM electronics from Germany, Japan, and North America into Israel.',
+        tradeCta: 'OPEN TRADE ENQUIRY ↗',
+        mediaEyebrow: 'FLAGSHIP CONTENT ENVIRONMENT',
+        mediaHeading1: 'MEDIA is not an add-on.',
+        mediaHeading2: "It's a core pillar.",
+        submitMediaCta: '+ Submit Creator Feature',
+        motionTitle: 'THE WORLD IN MOTION.',
+        motionDesc: 'Technical build logs, electrical diagnostics guides, street features, podcasts, and credited community reels.',
+        partEyebrow: 'COLLABORATIONS & ALLIANCES',
+        partHeading1: 'Build & Scale With',
+        partHeading2: 'ISRAEL-MOTORS.',
+        partSubtitle: 'We partner with specialized workshops, OEM distributors, importers, and automotive creators to connect high-grade hardware with drivers across Israel and beyond.',
+        track1Title: 'Garages, Workshops & Auto-Electricians',
+        track1Desc: 'Receive direct customer installation referrals when shoppers order alternators, ECUs, or brake kits, plus wholesale trade discounts on stocked OEM parts.',
+        track1B1: 'Priority Trade Pricing & Same-Day Dispatch',
+        track1B2: 'Verified Workshop Badge in Directory',
+        track1B3: 'Direct Buyer Fitment & Installation Leads',
+        applyTrackBtn: 'APPLY AS WORKSHOP PARTNER ↗',
+        track2Title: 'Parts Suppliers, Wholesalers & Exporters',
+        track2Desc: 'List your warehouse inventory under our 48-hour Supplier Fulfilment channel or collaborate on international vehicle & container sourcing.',
+        track2B1: 'Zero-Overhead Catalogue Listing',
+        track2B2: 'Pre-Verified OEM & VIN Order Routing',
+        track2B3: 'Cross-Border Import/Export Co-Brokerage',
+        applySupplierBtn: 'APPLY AS SUPPLIER / IMPORTER ↗',
+        track3Title: 'Creators, Car Clubs & Event Sponsors',
+        track3Desc: 'Co-produce technical video features, host track-day meets, or sponsor DeityDriver series with full creator attribution and affiliate revenue sharing.',
+        track3B1: 'Featured Distribution on DeityDriver Hub',
+        track3B2: 'Co-Branded Meets & Club Parts Discounts',
+        track3B3: 'Custom Affiliate Gear & Merch Drops',
+        applyCreatorBtn: 'PITCH MEDIA COLLABORATION ↗',
+        verifiedDirHeading: 'Active League Collaborators',
+        verifiedBadgeNote: 'VERIFIED NETWORK',
+        tabMyGarage: 'My Garage',
+        tabMyActivity: 'Listings & Collabs',
+        tabAccount: 'Profile & Sync',
+        addCarHeading: '+ Add Vehicle to Your Private Garage',
+        saveCarBtn: 'Save Vehicle & Set Active Fitment',
+        myListingsSub: 'My Marketplace Vehicles & Partner Applications',
+        myOrdersSub: 'Recent Parts Orders',
+        profileSyncNote: 'Create your free ISRAEL-MOTORS member profile to personalize your garage, list cars on the marketplace, and collaborate as a workshop, supplier, or creator.',
+        labelName: 'DISPLAY NAME / FULL NAME *',
+        labelPhone: 'PHONE / WHATSAPP',
+        labelEmail: 'EMAIL',
+        labelRole: 'MEMBER ROLE',
+        saveProfileBtn: 'Save Member Profile',
+        signOutBtn: 'Reset / Sign Out',
+        listModalTitle: 'Post Vehicle for Sale',
+        publishListingBtn: 'PUBLISH TO MARKETPLACE ↗',
+        partnerModalTitle: 'Collaboration Application',
+        submitPartnerBtn: 'SUBMIT PARTNERSHIP APPLICATION ↗',
+        sendEnquiryBtn: 'SUBMIT REQUEST',
+        cartDrawerTitle: 'Parts Order List',
+        cartDrawerSub: 'Fitment verified before payment • No card needed',
+        emptyCartTitle: 'Your parts cart is empty',
+        emptyCartSub: 'Add electrical or mechanical spares to generate a WhatsApp or Bit/PayBox order.',
+        fitmentFormHeading: 'Vehicle Fitment & Delivery',
+        labelCar: 'CAR MODEL & YEAR',
+        labelPlate: 'LICENSE PLATE / VIN',
+        orderReadyBadge: 'ORDER SUMMARY READY',
+        copyBtn: 'Copy Text',
+        openWaBtn: 'Open WhatsApp ↗',
+        totalLabel: 'Estimated Total (incl. VAT)',
+        checkoutWaBtn: 'ORDER VIA WHATSAPP',
+        checkoutBitBtn: 'REQUEST BIT / PAYBOX PAYMENT LINK',
+        addToCartBtn: '+ Add',
+        partnerLinkBtn: 'Partner Store ↗',
+        specsBtn: 'Specs',
+        enquireVehicleBtn: 'Enquire / Inspect ↗'
+      },
+      he: {
+        brandMotto: 'ליגת כוח ההנעה העליונה • ישראל מוטורס',
+        navHome: 'בית',
+        navShop: 'חנות חלפים',
+        navMarket: 'שוק הרכב',
+        navMedia: 'מדיה',
+        navPartners: 'שיתופי פעולה',
+        memberBtnGuest: 'אזור אישי',
+        drawerGarage: 'המוסך שלי ופרופיל חבר',
+        drawerListCar: '+ פרסום רכב בלוח המכירה',
+        drawerPartner: 'הגשת בקשה לשיתוף פעולה',
+        activeVehiclePrefix: 'התאמה פעילה לרכב:',
+        viewMatchingParts: 'הצג חלקים תואמים ↗',
+        switchCarBtn: 'החלף',
+        heroEyebrow: 'תרבות מוטורית • מסחר • קהילה',
+        heroTitle1: 'היכנסו לאקוסיסטם',
+        heroTitle2: 'המוטורי המוביל בישראל.',
+        heroSubtitle: 'חלקי חשמל מקוריים, חלפים מכניים, רכבים נבחרים ותוכן של DeityDriver בפלטפורמה אחת. שמרו את הרכב שלכם במוסך האישי לבדיקת התאמה מיידית והזמינו בוואטסאפ או Bit/PayBox ללא אשראי מראש.',
+        heroCtaShop: 'לכניסה לחנות החלפים',
+        heroCtaGarage: 'המוסך שלי והפרופיל',
+        quickFitEyebrow: 'בדיקת התאמה מהירה לרכב',
+        quickFitDesc: 'הזינו דגם רכב או מספר רישוי כדי לשמור אותו במוסך האישי ולסנן אוטומטית חלקי חשמל וחילוף תואמים.',
+        phMakeModel: 'לדוגמה: גולף GTI / ב.מ.וו 330i',
+        phYear: 'שנה (2021)',
+        phPlate: 'מספר רישוי / שלדה (אופציונלי)',
+        phPlateShort: 'מספר רישוי',
+        quickFitBtn: 'שמור במוסך ומצא חלפים ↗',
+        pillar1Title: 'חשמל וחלקי חילוף',
+        pillar1Desc: 'אלטרנטורים, חיישנים, סלילי הצתה, מצברי AGM וקיטים לטיפולים.',
+        pillar2Title: 'שוק הרכב והיבוא',
+        pillar2Desc: 'רכבים שמורים, לוח מודעות קהילתי וייבוא אישי מחו״ל.',
+        pillar3Title: 'שיתופי פעולה ומוסכים',
+        pillar3Desc: 'רשת מוסכים מתקינים, ספקי חלפים, מועדוני רכב ויוצרי תוכן.',
+        pillar4Title: 'מדיה ו-DEITYDRIVER',
+        pillar4Desc: 'פרויקטים טכניים, מדריכי דיאגנוסטיקה, פודקאסטים וגלריות.',
+        homeShopEyebrow: 'מלאי נבחר',
+        homeShopHeading: 'חלקי חשמל וטיפולים מבוקשים',
+        viewAllPartsLink: 'לכל הקטלוג ↗',
+        collabBannerEyebrow: 'רשת שותפים',
+        collabBannerTitle: 'מנהלים מוסך, מספקים חלפים או יוצרים תוכן מוטורי?',
+        collabBannerDesc: 'הצטרפו לליגת ISRAEL-MOTORS כמוסך התקנות מורשה, ספק חלפים או שותף מדיה של DeityDriver.',
+        collabBannerBtn: 'למתחם שיתופי הפעולה ↗',
+        shopEyebrow: 'חנות ואספקה',
+        shopHeading1: 'בנוי עבור',
+        shopHeading2: 'סגנון החיים המוטורי.',
+        shopDesc: 'מלאי זמין בתל אביב, אספקת ספקים תוך 48 שעות וכלי דיאגנוסטיקה נבחרים. המחירים בש״ח (₪) כולל מע״מ.',
+        searchPlaceholder: 'חיפוש לפי מק״ט, בוש, NGK, ברמבו, VAG, ב.מ.וו...',
+        filterAllSupply: 'כל ערוצי האספקה',
+        filterStock: 'מלאי מקומי (זמין מיידית)',
+        filterSupplier: 'אספקת ספק (48 שעות)',
+        filterAffiliate: 'קטלוג שותפים (Affiliate)',
+        matchMyCarLabel: 'התאם לרכב שלי',
+        itemsUnit: 'פריטים',
+        emptyShopTitle: 'לא נמצא חלק תואם',
+        emptyShopDesc: 'שלחו לנו מק״ט יצרן או מספר רישוי ונאתר עבורכם את החלק המדויק.',
+        resetFiltersBtn: 'איפוס סינון',
+        requestPartBtn: 'בקשת הצעת מחיר',
+        marketEyebrow: 'מסחר ורכב',
+        marketHeading1: 'מרכבי חלום',
+        marketHeading2: 'להזדמנויות אמיתיות.',
+        listVehicleCta: '+ פרסום רכב למכירה',
+        importBtnCta: 'מחלקת יבוא ויצוא ↗',
+        tradeTitle: 'יבוא ויצוא רכבים וחלפים מיוחדים',
+        tradeDesc: 'איתור ורכישה ישירה של רכבי אספנות, מכלולי ביצועים ואלקטרוניקה מקורית מגרמניה, יפן וצפון אמריקה לישראל.',
+        tradeCta: 'פתיחת פניית יבוא ↗',
+        mediaEyebrow: 'סביבת תוכן מרכזית',
+        mediaHeading1: 'מדיה היא לא תוספת.',
+        mediaHeading2: 'היא עמוד תווך.',
+        submitMediaCta: '+ הגשת פרויקט / כתבה',
+        motionTitle: 'העולם בתנועה.',
+        motionDesc: 'יומני בנייה טכניים, מדריכי חשמל ודיאגנוסטיקה, פודקאסטים וצילומי שטח.',
+        partEyebrow: 'שיתופי פעולה ובריתות',
+        partHeading1: 'צמחו יחד עם',
+        partHeading2: 'ISRAEL-MOTORS.',
+        partSubtitle: 'אנו משתפים פעולה עם מוסכים מתמחים, יבואני חלפים ויוצרי תוכן כדי לחבר רכיבים איכותיים לנהגים בכל הארץ.',
+        track1Title: 'מוסכים, סדנאות וחשמלאי רכב',
+        track1Desc: 'קבלו הפניות ישירות להתקנת אלטרנטורים, מחשבים ובלמים מלקוחות החנות, יחד עם מחירי סחר מועדפים.',
+        track1B1: 'מחירי סחר מועדפים ומשלוח מהיר',
+        track1B2: 'תג מוסך מאומת באינדקס הארצי',
+        track1B3: 'הפניות ישירות של לקוחות להתקנה',
+        applyTrackBtn: 'הצטרפות כמוסך שותף ↗',
+        track2Title: 'ספקי חלפים, סיטונאים ויבואנים',
+        track2Desc: 'הציגו את מלאי המחסן שלכם בערוץ אספקת 48 השעות שלנו או שתפו פעולה בייבוא מכולות ורכבים.',
+        track2B1: 'הצגת קטלוג ללא עלות הקמה',
+        track2B2: 'ניתוב הזמנות מאומתות לפי מק״ט ושלדה',
+        track2B3: 'שיתופי פעולה בייבוא ויצוא',
+        applySupplierBtn: 'הצטרפות כספק / יבואן ↗',
+        track3Title: 'יוצרי תוכן, מועדוני רכב ונותני חסות',
+        track3Desc: 'הפיקו כתבות וידאו טכניות, ארגנו מפגשים או תנו חסות לסדרות DeityDriver עם קרדיט מלא וחלוקת רווחים.',
+        track3B1: 'הפצה מרכזית בפלטפורמת DeityDriver',
+        track3B2: 'מפגשים משותפים והנחות לחברי מועדון',
+        track3B3: 'קולקציות ציוד ומרצ׳נדייז משותפות',
+        applyCreatorBtn: 'הצעת שיתוף פעולה במדיה ↗',
+        verifiedDirHeading: 'שותפים פעילים בליגה',
+        verifiedBadgeNote: 'רשת מאומתת',
+        tabMyGarage: 'המוסך שלי',
+        tabMyActivity: 'מודעות ושת״פ',
+        tabAccount: 'פרופיל וסנכרון',
+        addCarHeading: '+ הוספת רכב למוסך האישי',
+        saveCarBtn: 'שמור רכב והגדר כהתאמה פעילה',
+        myListingsSub: 'הרכבים שפרסמתי ובקשות שיתוף פעולה',
+        myOrdersSub: 'הזמנות חלפים אחרונות',
+        profileSyncNote: 'צרו פרופיל חבר חינמי ב-ISRAEL-MOTORS כדי לשמור רכבים, לפרסם מודעות בלוח ולהגיש מועמדות לשיתוף פעולה.',
+        labelName: 'שם מלא / כינוי *',
+        labelPhone: 'טלפון / וואטסאפ',
+        labelEmail: 'אימייל',
+        labelRole: 'תפקיד בפלטפורמה',
+        saveProfileBtn: 'שמור פרופיל חבר',
+        signOutBtn: 'איפוס / התנתקות',
+        listModalTitle: 'פרסום רכב למכירה',
+        publishListingBtn: 'פרסם בלוח הרכבים ↗',
+        partnerModalTitle: 'בקשת שיתוף פעולה',
+        submitPartnerBtn: 'שלח בקשת הצטרפות ↗',
+        sendEnquiryBtn: 'שליחת פנייה',
+        cartDrawerTitle: 'רשימת הזמנת חלפים',
+        cartDrawerSub: 'בדיקת התאמה לפני תשלום • ללא אשראי מראש',
+        emptyCartTitle: 'סל החלפים שלך ריק',
+        emptyCartSub: 'הוסיפו חלקי חשמל או חילוף כדי ליצור הזמנה לוואטסאפ או קישור תשלום ב-Bit / PayBox.',
+        fitmentFormHeading: 'פרטי רכב ומשלוח לאימות התאמה',
+        labelCar: 'דגם רכב ושנה',
+        labelPlate: 'מספר רישוי / שלדה',
+        orderReadyBadge: 'סיכום הזמנה מוכן',
+        copyBtn: 'העתק טקסט',
+        openWaBtn: 'שלח בוואטסאפ ↗',
+        totalLabel: 'סה״כ משוער (כולל מע״מ)',
+        checkoutWaBtn: 'הזמנה דרך WHATSAPP',
+        checkoutBitBtn: 'בקשת קישור תשלום BIT / PAYBOX',
+        addToCartBtn: '+ הוסף',
+        partnerLinkBtn: 'לאתר השותף ↗',
+        specsBtn: 'מפרט',
+        enquireVehicleBtn: 'פרטים ובדיקה ↗'
+      },
+      fa: {
+        brandMotto: 'اتحادیه برتر نیروی محرکه • اسرائیل موتورز',
+        navHome: 'خانه',
+        navShop: 'فروشگاه',
+        navMarket: 'بازار خودرو',
+        navMedia: 'رسانه',
+        navPartners: 'همکاری‌ها',
+        memberBtnGuest: 'پروفایل من',
+        drawerGarage: 'گاراژ من و پروفایل کاربری',
+        drawerListCar: '+ ثبت آگهی فروش خودرو',
+        drawerPartner: 'درخواست همکاری و شراکت تجاری',
+        activeVehiclePrefix: 'تطابق فعال برای خودروی:',
+        viewMatchingParts: 'مشاهده قطعات سازگار ↗',
+        switchCarBtn: 'تغییر',
+        heroEyebrow: 'فرهنگ خودرویی • تجارت • جامعه',
+        heroTitle1: 'ورود به اکوسیستم',
+        heroTitle2: 'تجارت و قطعات خودرو.',
+        heroSubtitle: 'قطعات برقی اصلی (OEM)، لوازم یدکی، خودروهای منتخب و رسانه DeityDriver در یک پلتفرم یکپارچه. خودروی خود را در گاراژ شخصی ذخیره کنید و بدون نیاز به کارت بانکی، سفارش خود را از طریق واتساپ ثبت کنید.',
+        heroCtaShop: 'ورود به فروشگاه قطعات',
+        heroCtaGarage: 'گاراژ من و پروفایل',
+        quickFitEyebrow: 'تطابق سریع قطعات با خودرو',
+        quickFitDesc: 'مدل یا شماره پلاک خودرو را وارد کنید تا در گاراژ شخصی شما ذخیره شده و قطعات برقی و یدکی سازگار فیلتر شوند.',
+        phMakeModel: 'مثلاً Golf GTI / BMW 330i',
+        phYear: 'سال ساخت (2021)',
+        phPlate: 'شماره پلاک / شاسی (اختیاری)',
+        phPlateShort: 'پلاک / شاسی',
+        quickFitBtn: 'ذخیره در گاراژ و یافتن قطعات ↗',
+        pillar1Title: 'برق خودرو و قطعات یدکی',
+        pillar1Desc: 'دینام، سنسورها، کویل جرقه، باتری‌های AGM و کیت‌های سرویس اصلی.',
+        pillar2Title: 'بازار خرید و فروش خودرو',
+        pillar2Desc: 'خودروهای کارشناسی‌شده، آگهی اعضا و واردات تخصصی خودرو.',
+        pillar3Title: 'همکاری‌ها و شبکه B2B',
+        pillar3Desc: 'تعمیرگاه‌های همکار، تأمین‌کنندگان قطعات، کلوپ‌ها و تولیدکنندگان محتوا.',
+        pillar4Title: 'رسانه DEITYDRIVER',
+        pillar4Desc: 'پروژه‌های فنی، آموزش‌های عیب‌یابی برق خودرو، پادکست و گالری.',
+        homeShopEyebrow: 'موجودی منتخب',
+        homeShopHeading: 'قطعات برقی و سرویس پرفروش',
+        viewAllPartsLink: 'مشاهده کل کاتالوگ ↗',
+        collabBannerEyebrow: 'شبکه همکاران',
+        collabBannerTitle: 'تعمیرگاه دارید، تأمین‌کننده قطعه هستید یا محتوای خودرویی می‌سازید؟',
+        collabBannerDesc: 'به عنوان تعمیرگاه نصب مجاز، توزیع‌کننده قطعات OEM یا همکار رسانه‌ای DeityDriver به اتحادیه ISRAEL-MOTORS بپیوندید.',
+        collabBannerBtn: 'بخش همکاری‌ها و شراکت ↗',
+        shopEyebrow: 'فروشگاه و تأمین قطعات',
+        shopHeading1: 'ساخته شده برای',
+        shopHeading2: 'سبک زندگی رانندگی.',
+        shopDesc: 'موجودی آماده در تل‌آویو، تأمین ۴۸ ساعته از شبکه تأمین‌کنندگان و ابزارهای دیاگ منتخب. قیمت‌ها به شکل (₪) با مالیات است.',
+        searchPlaceholder: 'جستجوی کد فنی، بوش، NGK، برمبو، VAG، بی‌ام‌و...',
+        filterAllSupply: 'همه کانال‌های تأمین',
+        filterStock: 'موجودی انبار (ارسال فوری)',
+        filterSupplier: 'تأمین از партنر (۴۸ ساعته)',
+        filterAffiliate: 'کاتالوگ همکاران (Affiliate)',
+        matchMyCarLabel: 'فقط قطعات خودروی من',
+        itemsUnit: 'قطعه',
+        emptyShopTitle: 'قطعه دقیقی یافت نشد',
+        emptyShopDesc: 'کد فنی یا شماره شاسی خودرو را ارسال کنید تا کارشناسان ما قیمت و موجودی را استعلام بگیرند.',
+        resetFiltersBtn: 'بازنشانی فیلترها',
+        requestPartBtn: 'استعلام قیمت قطعه',
+        marketEyebrow: 'بازار خودرو',
+        marketHeading1: 'از خودروهای رویایی تا',
+        marketHeading2: 'فرصت‌های واقعی.',
+        listVehicleCta: '+ ثبت آگهی خودرو',
+        importBtnCta: 'بخش واردات و صادرات ↗',
+        tradeTitle: 'واردات و صادرات تخصصی خودرو و قطعات',
+        tradeDesc: 'تأمین مستقیم خودروهای کلکسیونی، مجموعه‌های تقویت‌شده و سیستم‌های الکترونیکی کمیاب از آلمان، ژاپن و آمریکای شمالی.',
+        tradeCta: 'ثبت درخواست بازرگانی ↗',
+        mediaEyebrow: 'محیط محتوای اختصاصی',
+        mediaHeading1: 'رسانه یک بخش فرعی نیست؛',
+        mediaHeading2: 'یک ستون اصلی است.',
+        submitMediaCta: '+ ارسال پروژه / ویدیو',
+        motionTitle: 'جهان در حرکت.',
+        motionDesc: 'گزارش‌های فنی تیونینگ، راهنمای سیستم‌های برقی، پادکست‌ها و گالری تصاویر.',
+        partEyebrow: 'همکاری‌ها و اتحادهای تجاری',
+        partHeading1: 'همراه با ما رشد کنید در',
+        partHeading2: 'ISRAEL-MOTORS.',
+        partSubtitle: 'ما با تعمیرگاه‌های تخصصی، واردکنندگان قطعات اصلی و تولیدکنندگان محتوای خودرویی همکاری می‌کنیم تا بهترین قطعات را به دست رانندگان برسانیم.',
+        track1Title: 'تعمیرگاه‌ها، سوله‌ها و متخصصان برق خودرو',
+        track1Desc: 'دریافت معرفی مستقیم مشتریان برای نصب دینام، ECU و کیت ترمز به همراه تخفیف عمده‌فروشی روی قطعات موجود.',
+        track1B1: 'قیمت همکاری ویژه و ارسال همان‌روز',
+        track1B2: 'نشان تعمیرگاه تأییدشده در دایرکتوری',
+        track1B3: 'ارجاع مستقیم مشتریان جهت نصب قطعات',
+        applyTrackBtn: 'درخواست همکاری تعمیرگاهی ↗',
+        track2Title: 'تأمین‌کنندگان قطعات، عمده‌فروشان و واردکنندگان',
+        track2Desc: 'موجودی انبار خود را در کانال تأمین ۴۸ ساعته ما عرضه کنید یا در پروژه‌های واردات خودرو و کانتینر شریک شوید.',
+        track2B1: 'ثبت کاتالوگ بدون هزینه اولیه',
+        track2B2: 'ارسال سفارش‌های بررسی‌شده با کد فنی',
+        track2B3: 'همکاری در واردات و صادرات بین‌المللی',
+        applySupplierBtn: 'درخواست همکاری تأمین‌کننده ↗',
+        track3Title: 'تولیدکنندگان محتوا، کلوپ‌ها و اسپانسرها',
+        track3Desc: 'تولید ویدیوهای فنی مشترک، برگزاری گردهمایی‌ها یا اسپانسرینگ برنامه‌های DeityDriver با ذکر کامل نام و تقسیم درآمد.',
+        track3B1: 'انتشار ویژه در مرکز رسانه DeityDriver',
+        track3B2: 'گردهمایی‌های مشترک و تخفیف ویژه اعضای کلوپ',
+        track3B3: 'عرضه تجهیزات و محصولات مشترک',
+        applyCreatorBtn: 'پیشنهاد همکاری رسانه‌ای ↗',
+        verifiedDirHeading: 'همکاران فعال اتحادیه',
+        verifiedBadgeNote: 'شبکه تأییدشده',
+        tabMyGarage: 'گاراژ من',
+        tabMyActivity: 'آگهی‌ها و همکاری‌ها',
+        tabAccount: 'پروفایل و همگام‌سازی',
+        addCarHeading: '+ افزودن خودرو به گاراژ شخصی',
+        saveCarBtn: 'ذخیره خودرو و تنظیم تطابق فعال',
+        myListingsSub: 'آگهی‌های خودرو و درخواست‌های همکاری من',
+        myOrdersSub: 'سفارش‌های اخیر قطعات',
+        profileSyncNote: 'پروفایل رایگان خود را در ISRAEL-MOTORS بسازید تا خودروهای خود را مدیریت کنید، آگهی ثبت کنید و درخواست همکاری بدهید.',
+        labelName: 'نام نمایشی / نام کامل *',
+        labelPhone: 'تلفن / واتساپ',
+        labelEmail: 'ایمیل',
+        labelRole: 'نقش کاربری',
+        saveProfileBtn: 'ذخیره پروفایل کاربری',
+        signOutBtn: 'بازنشانی / خروج',
+        listModalTitle: 'ثبت آگهی فروش خودرو',
+        publishListingBtn: 'انتشار در بازار خودرو ↗',
+        partnerModalTitle: 'فرم درخواست همکاری',
+        submitPartnerBtn: 'ارسال درخواست همکاری ↗',
+        sendEnquiryBtn: 'ارسال درخواست',
+        cartDrawerTitle: 'لیست سفارش قطعات',
+        cartDrawerSub: 'بررسی تطابق فنی پیش از پرداخت • بدون نیاز به کارت بانکی',
+        emptyCartTitle: 'سبد قطعات شما خالی است',
+        emptyCartSub: 'قطعات برقی یا یدکی مورد نظر را اضافه کنید تا فاکتور واتساپ یا لینک پرداخت صادر شود.',
+        fitmentFormHeading: 'اطلاعات خودرو و ارسال جهت بررسی تطابق',
+        labelCar: 'مدل و سال ساخت خودرو',
+        labelPlate: 'شماره پلاک / شاسی',
+        orderReadyBadge: 'پیش‌فاکتور آماده ارسال است',
+        copyBtn: 'کپی متن سفارش',
+        openWaBtn: 'ارسال در واتساپ ↗',
+        totalLabel: 'جمع کل تخمینی (با مالیات)',
+        checkoutWaBtn: 'ثبت سفارش از طریق WHATSAPP',
+        checkoutBitBtn: 'درخواست لینک پرداخت BIT / PAYBOX',
+        addToCartBtn: '+ افزودن',
+        partnerLinkBtn: 'فروشگاه همکار ↗',
+        specsBtn: 'مشخصات',
+        enquireVehicleBtn: 'استعلام و بازدید ↗'
+      }
+    };
+
+    /**
+     * ==========================================================================
+     * 2. SHOP DEPARTMENTS, PRODUCTS, VEHICLES, MEDIA & COLLABORATORS DATA
+     * ==========================================================================
+     */
+    const DEPARTMENTS = [
+      { id: 'ALL', label: { en: 'All Departments', he: 'כל המחלקות', fa: 'همه بخش‌ها' } },
+      { id: 'ELECTRICAL', label: { en: 'Electrical & Diagnostics', he: 'חשמל ודיאגנוסטיקה', fa: 'برق و دیاگ' } },
+      { id: 'IGNITION', label: { en: 'Ignition & Lighting', he: 'הצתה ותאורה', fa: 'جرقه و روشنایی' } },
+      { id: 'SENSORS', label: { en: 'Sensors & ECUs', he: 'חיישנים ומחשבי רכב', fa: 'سنسورها و ECU' } },
+      { id: 'MECHANICAL', label: { en: 'Engine & Mechanical', he: 'מנוע וחלפים מכניים', fa: 'موتور و مکانیکی' } },
+      { id: 'GEAR', label: { en: 'Tools & Affiliate Gear', he: 'כלי עבודה וציוד נבחר', fa: 'ابزار و تجهیزات' } }
+    ];
+
+    const PRODUCTS = [
       {
-        id: "demo-1",
-        title: "Porsche 911 Targa 4S",
-        category: "Sports & GT",
-        price: 168000,
-        city: "Tel Aviv",
-        description: "Chrono package, sport exhaust, iconic open-top silhouette."
+        id: 'im-el-180', sku: 'IM-EL-1804', oem: '0125811053', brand: 'BOSCH',
+        dept: 'ELECTRICAL', supply: 'STOCK', price: 1450, icon: 'alternator',
+        tags: ['vag', 'golf', 'gti', 'audi', 'a3', 'a4', 'octavia', 'skoda', 'tsi', 'tdi'],
+        title: { en: 'Bosch High-Output Alternator 180A', he: 'אלטרנטור מחוזק Bosch 180A מקורי', fa: 'دینام تقویت‌شده ۱۸۰ آمپر بوش (Bosch)' },
+        fitment: { en: 'VAG 2.0 TSI / TDI (Golf GTI, Audi A3/A4, Octavia)', he: 'קבוצת VAG 2.0 TSI / TDI (גולף GTI, אאודי A3/A4, אוקטביה)', fa: 'موتورهای VAG 2.0 TSI / TDI (گلف GTI، آئودی A3/A4، اکتاویا)' },
+        specs: { 'Output': '14V / 180 Amps LIN-Bus', 'Pulley': '6-Groove Overrunning Clutch', 'Warranty': '12 Months OEM' }
       },
       {
-        id: "demo-2",
-        title: "Mercedes-AMG GT 63 S",
-        category: "Track & Tuned",
-        price: 134000,
-        city: "Herzliya",
-        description: "Handcrafted V8 biturbo, carbon ceramic brakes, track telemetry."
+        id: 'im-ig-942', sku: 'IM-IG-9421', oem: 'ILZKAR8H8S', brand: 'NGK',
+        dept: 'IGNITION', supply: 'STOCK', price: 320, icon: 'spark',
+        tags: ['vag', 'golf', 'gti', 'audi', 'cupra', 'honda', 'hyundai', 'turbo', 'tsi'],
+        title: { en: 'NGK Laser Iridium Spark Plug Set (x4)', he: 'רביעיית מצתי אירידיום NGK Laser Iridium', fa: 'ست ۴ عددی شمع لیزر ایریدیوم NGK' },
+        fitment: { en: 'Turbo Direct-Injection 4-Cyl (VAG, Cupra, Honda, Hyundai N)', he: 'מנועי טורבו הזרקה ישירה (VAG, קופרה, הונדה, יונדאי N)', fa: 'موتورهای توربو تزریق مستقیم (VAG، کوپرا، هوندا، هیوندای N)' },
+        specs: { 'Electrode': 'Fine-Wire Iridium / Platinum', 'Heat Range': '8 (High-Boost Spec)', 'Quantity': '4 Matched Plugs' }
+      },
+      {
+        id: 'im-sn-440', sku: 'IM-SN-4402', oem: '5WK96681C', brand: 'CONTINENTAL',
+        dept: 'SENSORS', supply: 'STOCK', price: 540, icon: 'sensor',
+        tags: ['bmw', '330i', '320i', 'n20', 'b48', 'mercedes', 'c300', 'm274'],
+        title: { en: 'Continental Wideband O2 Lambda Sensor', he: 'חיישן חמצן קדמי רחב-פס Continental', fa: 'سنسور اکسیژن وایدبند کنتیننتال (Continental)' },
+        fitment: { en: 'BMW N20 / B48 (330i, 320i) & Mercedes M274 Upstream', he: 'ב.מ.וו N20 / B48 ומרצדס M274 חיישן קדמי', fa: 'بی‌ام‌و N20 / B48 و مرسدس M274 (بالادست کاتالیزور)' },
+        specs: { 'Type': '5-Wire Planar LSU 4.9', 'Harness': '620mm Heat-Shielded', 'Calibration': 'Factory Laser-Trimmed' }
+      },
+      {
+        id: 'im-el-801', sku: 'IM-EL-8010', oem: '580901080', brand: 'VARTA',
+        dept: 'ELECTRICAL', supply: 'STOCK', price: 890, icon: 'battery',
+        tags: ['bmw', 'mercedes', 'audi', 'golf', 'mazda', 'cupra', 'skoda', 'start-stop', 'agm'],
+        title: { en: 'Varta Silver Dynamic AGM Battery 80Ah', he: 'מצבר פריקה עמוקה Varta AGM 80Ah Start-Stop', fa: 'باتری ۸۰ آمپر AGM وارتا (Varta Silver Dynamic)' },
+        fitment: { en: 'Start-Stop Systems (BMW, Mercedes, Audi, VW, Mazda)', he: 'רכבי Start-Stop (ב.מ.וו, מרצדס, אאודי, פולקסווגן, מאזדה)', fa: 'خودروهای مجهز به استارت-استاپ (بی‌ام‌و، مرسدس، آئودی، مزدا)' },
+        specs: { 'Rating': '12V 80Ah / 800A CCA EN', 'Tech': 'Absorbent Glass Mat (AGM)', 'Size': '315 x 175 x 190 mm (LN4)' }
+      },
+      {
+        id: 'im-ig-772', sku: 'IM-IG-7720', oem: '5DV009000', brand: 'HELLA',
+        dept: 'IGNITION', supply: 'SUPPLIER', price: 460, icon: 'ecu',
+        tags: ['mercedes', 'bmw', 'f10', 'e90', 'skoda', 'superb', 'xenon', 'led'],
+        title: { en: 'Hella Adaptive Headlight Control Ballast ECU', he: 'מחשב תאורה ראשי / באלאסט Hella מקורי', fa: 'ماژول کنترل چراغ جلو و بالاست هلا (Hella)' },
+        fitment: { en: 'Mercedes C/E-Class, BMW F10/E90, Skoda Superb', he: 'מרצדס C/E-Class, ב.מ.וו F10/E90, סקודה סופרב', fa: 'مرسدس کلاس C/E، بی‌ام‌و F10/E90، اشکودا سوپرب' },
+        specs: { 'Protection': 'IP6K9K Sealed Aluminum', 'CAN-Bus': 'Plug & Play No Coding', 'Dispatch': '48H Partner Fulfilment' }
+      },
+      {
+        id: 'im-mc-908', sku: 'IM-MC-9080', oem: '09.C394.13', brand: 'BREMBO',
+        dept: 'MECHANICAL', supply: 'SUPPLIER', price: 1180, icon: 'brake',
+        tags: ['golf', 'gti', 'r', 'cupra', 'leon', 'audi', 's3', 'bmw', 'm-sport', 'brake'],
+        title: { en: 'Brembo 340mm UV-Coated Front Rotor & Pad Kit', he: 'סט צלחות ורפידות קדמי Brembo 340mm', fa: 'کیت دیسک و لنت جلو ۳۴۰ میلی‌متری برمبو (Brembo)' },
+        fitment: { en: 'Golf GTI/R, Cupra Leon, Audi S3, BMW M-Sport', he: 'גולף GTI/R, קופרה לאון, אאודי S3, ב.מ.וו M-Sport', fa: 'گلف GTI/R، کوپرا لئون، آئودی S3، بی‌ام‌و M-Sport' },
+        specs: { 'Dimensions': '340mm x 30mm Vented', 'Standard': 'ECE-R90 Homologated', 'Dispatch': '48H Partner Fulfilment' }
+      },
+      {
+        id: 'im-mc-502', sku: 'IM-MC-5022', oem: 'OX388D', brand: 'MAHLE',
+        dept: 'MECHANICAL', supply: 'STOCK', price: 210, icon: 'filter',
+        tags: ['vag', 'golf', 'gti', 'audi', 'a3', 'skoda', 'octavia', 'cupra', 'leon', 'tsi'],
+        title: { en: 'Mahle OEM Oil & Carbon Cabin Filter Service Kit', he: 'קיט פילטר שמן ומזגן פחם פעיל Mahle מקורי', fa: 'کیت فیلتر روغن و کابین کربن فعال ماهله (Mahle)' },
+        fitment: { en: 'VAG 1.4 / 1.5 / 2.0 TSI & TDI Service', he: 'טיפולי VAG 1.4 / 1.5 / 2.0 TSI ו-TDI', fa: 'سرویس دوره‌ای VAG 1.4 / 1.5 / 2.0 TSI و TDI' },
+        specs: { 'Filtration': '99.5% @ 10 Microns', 'Includes': 'Oil Filter + Carbon Cabin + Washer', 'Interval': '15,000 km' }
+      },
+      {
+        id: 'im-af-301', sku: 'IM-AF-3011', oem: 'OBD11-PRO', brand: 'OBDELEVEN',
+        dept: 'GEAR', supply: 'AFFILIATE', price: 420, icon: 'ecu',
+        tags: ['vag', 'bmw', 'audi', 'golf', 'cupra', 'skoda', 'obd', 'scanner', 'diagnostic'],
+        affiliateUrl: 'https://obdeleven.com',
+        title: { en: 'OBDeleven NextGen Pro VAG/BMW Diagnostic Scanner', he: 'סורק תקלות וקידוד מקצועי OBDeleven NextGen Pro', fa: 'دستگاه دیاگ و کدینگ حرفه‌ای OBDeleven NextGen Pro' },
+        fitment: { en: 'Official Licensed Bluetooth Diagnostics (iOS & Android)', he: 'דיאגנוסטיקה וקידוד ברישיון רשמי לאייפון ואנדרואיד', fa: 'عیب‌یابی و کدینگ بلوتوثی دارای لایسنس رسمی (iOS و اندروید)' },
+        specs: { 'Protocol': 'CAN / UDS / DoIP Full Module Scan', 'Channel': 'Official Affiliate Partner', 'Warranty': '24 Months Global' }
+      },
+      {
+        id: 'im-af-309', sku: 'IM-AF-3095', oem: 'NOCO-GB40', brand: 'NOCO',
+        dept: 'GEAR', supply: 'AFFILIATE', price: 495, icon: 'battery',
+        tags: ['universal', 'battery', 'booster', 'noco', 'bmw', 'golf', 'mercedes', 'toyota'],
+        affiliateUrl: 'https://no.co',
+        title: { en: 'NOCO Boost Plus GB40 1000A Lithium Jump Starter', he: 'בוסטר התנעה ליתיום NOCO Boost GB40 1000A', fa: 'جامپ استارتر لیتیومی ۱۰۰۰ آمپر NOCO Boost GB40' },
+        fitment: { en: 'Universal — Petrol up to 6.0L & Diesel up to 3.0L', he: 'אוניברסלי — מנועי בנזין עד 6.0 ליטר ודיזל עד 3.0 ליטר', fa: 'یونیورسال — موتورهای بنزینی تا ۶ لیتر و دیزلی تا ۳ لیتر' },
+        specs: { 'Peak Current': '1,000 Amps UltraSafe', 'Channel': 'Official Affiliate Partner', 'Extras': 'USB Powerbank + 100 Lumen LED' }
       }
     ];
 
-    let currentLang = "en";
-    let currentUser = null;
-    let liveListings = [];
-    let garageItems = [];
-    let unsubListings = null;
-    let unsubGarage = null;
+    const DEFAULT_VEHICLES = [
+      {
+        id: 'veh-1', year: '2021', price: 189000, hp: '245 HP', km: '42,000 km', seller: 'Verified League Member',
+        title: { en: 'Volkswagen Golf GTI Mk8 Performance', he: 'פולקסווגן גולף GTI דור 8 פרפורמנס', fa: 'فولکس‌واگن گلف GTI نسل ۸ پرفورمنس' },
+        note: { en: 'Full service history, Stage 1 hardware ready, inspected.', he: 'היסטוריית טיפולים מלאה, שמור בקנאות, עבר בדיקה מקיפה.', fa: 'سابقه سرویس کامل، بدون رنگ، کارشناسی فنی شده.' }
+      },
+      {
+        id: 'veh-2', year: '2020', price: 215000, hp: '258 HP', km: '56,000 km', seller: 'Tel Aviv Showroom Partner',
+        title: { en: 'BMW 330i M-Sport (G20) B48', he: 'ב.מ.וו 330i M-Sport (G20)', fa: 'بی‌ام‌و 330i M-Sport (G20)' },
+        note: { en: 'Adaptive M suspension, Harman Kardon, single private owner.', he: 'מתלי M אדפטיביים, מערכת Harman Kardon, יד ראשונה פרטית.', fa: 'تعلیق تطبیقی M، سیستم صوتی هارمن کاردن، تک‌برگ سند.' }
+      },
+      {
+        id: 'veh-3', year: '2022', price: 174000, hp: '300 HP', km: '31,000 km', seller: 'Verified League Member',
+        title: { en: 'Cupra Leon VZ 2.0 TSI 300', he: 'קופרה לאון VZ 2.0 TSI 300', fa: 'کوپرا لئون VZ 2.0 TSI 300' },
+        note: { en: 'Brembo brake package, bucket seats, factory warranty.', he: 'חבילת בלמי ברמבו, מושבי באקט, באחריות יצרן.', fa: 'پکیج ترمز برمبو، صندلی‌های اسپرت باکت، گارانتی فعال.' }
+      }
+    ];
 
-    const toastBox = document.getElementById("toastBox");
-    function showToast(msg) {
-      toastBox.textContent = msg;
-      toastBox.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastBox.classList.remove("show"), 3200);
+    const MEDIA_CHANNELS = [
+      { id: 'ALL', label: { en: 'All Channels', he: 'כל הערוצים', fa: 'همه بخش‌ها' } },
+      { id: 'VIDEO', label: { en: 'Video Hub', he: 'וידאו', fa: 'ویدیو هاب' } },
+      { id: 'SOCIAL', label: { en: 'Social Network', he: 'רשתות חברתיות', fa: 'شبکه‌های اجتماعی' } },
+      { id: 'PODCAST', label: { en: 'Podcast & Voices', he: 'פודקאסט', fa: 'پادکست' } },
+      { id: 'GALLERY', label: { en: 'Photo & Gallery', he: 'גלריה', fa: 'گالری تصاویر' } }
+    ];
+
+    const MEDIA_ITEMS = [
+      {
+        channel: 'VIDEO', tag: 'YOUTUBE // DEITYDRIVER', creator: '@DeityDriver Official',
+        title: { en: 'VAG 2.0 TSI Electrical & Ignition Upgrade Breakdown', he: 'מדריך שדרוג מערכת הצתה וחשמל במנועי 2.0 TSI', fa: 'بررسی تخصصی ارتقای سیستم برق و جرقه موتورهای 2.0 TSI' },
+        desc: { en: 'Telemetry data comparing OEM coils, NGK Iridium plugs, and 180A alternator voltage stability under load.', he: 'בדיקת טלמטריה המשווה בין סלילי הצתה, מצתי אירידיום ויציבות מתח תחת עומס.', fa: 'مقایسه تله‌متری کویل‌ها، شمع‌های ایریدیوم و پایداری ولتاژ دینام ۱۸۰ آمپر زیر فشار.' }
+      },
+      {
+        channel: 'SOCIAL', tag: 'INSTAGRAM & TIKTOK', creator: '@IsraelMotors.League',
+        title: { en: 'Midnight Touge & Tel Aviv Port Meet Highlights', he: 'רגעי השיא ממפגש הלילה בנמל תל אביב', fa: 'هایلایت گردهمایی شبانه خودروهای تیونینگ در بندر تل‌آویو' },
+        desc: { en: 'Curated community reels and creator features with full original artist attribution.', he: 'סרטונים נבחרים מהקהילה ויוצרי תוכן מוטורי עם קרדיט מלא ליוצרים.', fa: 'ریلزهای منتخب جامعه خودرویی با ذکر کامل نام تولیدکنندگان محتوا.' }
+      },
+      {
+        channel: 'PODCAST', tag: 'PODCAST & VOICES // EP. 14', creator: 'ISRAEL-MOTORS Studio',
+        title: { en: 'Sourcing Rare European Parts & Importing Builds into IL', he: 'איך מאתרים חלפים נדירים ומייבאים פרויקטים לישראל', fa: 'چالش‌ها و روش‌های واردات قطعات کمیاب اروپایی و خودروهای خاص' },
+        desc: { en: 'Deep-dive conversation with master diagnostics engineers and homologation specialists.', he: 'שיחת עומק עם מהנדסי דיאגנוסטיקה ומומחי תקינה ויבוא אישי.', fa: 'گفت‌وگوی تخصصی با مهندسان برق خودرو و کارشناسان استاندارد و واردات.' }
+      },
+      {
+        channel: 'GALLERY', tag: 'PHOTO & GALLERY', creator: 'DeityDriver Visuals',
+        title: { en: '911 GT3 & M3 Touring — Judean Hills Sunrise Run', he: 'פורשה GT3 וב.מ.וו M3 טורינג — זריחה בהרי יהודה', fa: 'پورشه GT3 و بی‌ام‌و M3 تورینگ — طلوع آفتاب در جاده‌های کوهستانی' },
+        desc: { en: 'High-resolution editorial photography collection from our weekend driving league.', he: 'אוסף צילומים ערוך מתוך נסיעת הבוקר של ליגת הנהיגה.', fa: 'مجموعه عکاسی حرفه‌ای از تور رانندگی آخر هفته اتحادیه.' }
+      }
+    ];
+
+    const VERIFIED_PARTNERS = [
+      { name: 'VoltTech Auto-Electricians', city: 'Tel Aviv / Holon', track: 'WORKSHOP PARTNER', specialty: 'Alternators, ECU Coding & Hybrid Diagnostics' },
+      { name: 'EuroSpec OEM Supply GmbH', city: 'Munich / Ashdod Port', track: 'SUPPLIER PARTNER', specialty: '48H Air-Freight German OEM Components' },
+      { name: 'DeityDriver Media Collective', city: 'Nationwide', track: 'CREATOR ALLIANCE', specialty: '4K Track Telemetry, Reels & Build Documentaries' }
+    ];
+
+    /**
+     * ==========================================================================
+     * 3. PERSISTENT STATE (MEMBER PROFILE, GARAGE, CART, USER LISTINGS)
+     * ==========================================================================
+     */
+    const STORAGE_KEY = 'israel_motors_v4_state';
+    let currentLang = 'en';
+    let currentView = 'home';
+    let currentDept = 'ALL';
+    let currentMediaChannel = 'ALL';
+
+    let appState = {
+      profile: { name: '', phone: '', email: '', role: 'Driver / Enthusiast' },
+      garage: [], // [{ id, model, year, plate, active }]
+      cart: [],   // [{ id, sku, oem, price, qty }]
+      customVehicles: [],
+      partnerApplications: [],
+      orders: []
+    };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        appState = { ...appState, ...parsed };
+      }
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
     }
 
-    function applyLanguage(lang) {
-      currentLang = TRANSLATIONS[lang] ? lang : "en";
-      const dict = TRANSLATIONS[currentLang];
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = dict.dir;
+    /**
+     * ==========================================================================
+     * 4. MULTI-VIEW NAVIGATION & LANGUAGE SWITCHING
+     * ==========================================================================
+     */
+    function navigateTo(viewId) {
+      currentView = viewId;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-view'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.add('active-view');
 
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      // Highlight active nav tabs (desktop + mobile strip)
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === viewId;
+        if (isCurrent) {
+          btn.classList.add('bg-brandGold', 'text-obsidian');
+          btn.classList.remove('text-slate-300', 'hover:text-white', 'bg-surface');
+        } else {
+          btn.classList.remove('bg-brandGold', 'text-obsidian');
+          btn.classList.add('text-slate-300', 'hover:text-white');
+        }
       });
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.setAttribute('lang', lang);
+      html.setAttribute('dir', (lang === 'he' || lang === 'fa') ? 'rtl' : 'ltr');
+
+      ['en', 'he', 'fa'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        btn.className = code === lang
+          ? 'px-2 py-1.5 rounded-lg text-xs font-bold bg-brandGold text-obsidian shadow-sm'
+          : 'px-2 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+      });
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.placeholder = dict[key];
+      });
 
-      renderMarketplace();
-      renderGarage();
+      syncMemberUI();
+      renderHomeFeaturedParts();
+      renderDepartmentTabs();
+      renderProducts();
+      renderVehicles();
+      renderMediaTabs();
+      renderMediaFeed();
+      renderPartnersDirectory();
+      renderCart();
     }
 
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
-
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      ["marketplace", "garage", "listVehicle"].forEach((t) => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tabName);
-      });
+    /**
+     * ==========================================================================
+     * 5. PRIVATE MEMBER PROFILE & MY GARAGE ENGINE
+     * ==========================================================================
+     */
+    function getActiveCar() {
+      return appState.garage.find(c => c.active) || appState.garage[0] || null;
     }
 
-    document.querySelectorAll(".tab-btn, [data-switch-tab]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const target = el.dataset.tab || el.dataset.switchTab;
-        if (target) switchTab(target);
-      });
-    });
+    function syncMemberUI() {
+      const p = appState.profile;
+      const hasName = p.name && p.name.trim().length > 0;
+      const initials = hasName
+        ? p.name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
+        : '+';
 
-    // Auth Modal Controls
-    const authModal = document.getElementById("authModal");
-    document.getElementById("openAuthBtn").addEventListener("click", () => authModal.classList.add("open"));
-    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.remove("open"));
-    authModal.addEventListener("click", (e) => {
-      if (e.target === authModal) authModal.classList.remove("open");
-    });
+      document.getElementById('headerMemberAvatar').textContent = initials;
+      document.getElementById('headerMemberLabel').textContent = hasName ? p.name : I18N[currentLang].memberBtnGuest;
+      document.getElementById('modalAvatarBadge').textContent = hasName ? initials : 'IM';
+      document.getElementById('modalMemberName').textContent = hasName ? p.name : 'Member Garage & Profile';
+      document.getElementById('modalMemberRole').textContent = `${p.role.toUpperCase()} • ${appState.garage.length} VEHICLE(S)`;
 
-    document.getElementById("emailSignInBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPassword").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        authModal.classList.remove("open");
-        showToast("Signed in successfully.");
-      } catch (err) {
-        showToast(err.message);
-      }
-    });
+      // Populate account inputs
+      document.getElementById('profName').value = p.name || '';
+      document.getElementById('profPhone').value = p.phone || '';
+      document.getElementById('profEmail').value = p.email || '';
+      document.getElementById('profRole').value = p.role || 'Driver / Enthusiast';
 
-    document.getElementById("emailSignUpBtn").addEventListener("click", async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPassword").value;
-      try {
-        await createUserWithEmailAndPassword(auth, email, pass);
-        authModal.classList.remove("open");
-        showToast("Member account created.");
-      } catch (err) {
-        showToast(err.message);
-      }
-    });
+      // Active Garage Banner & Shop Match Checkbox
+      const activeCar = getActiveCar();
+      const banner = document.getElementById('activeGarageBanner');
+      const matchWrap = document.getElementById('garageMatchToggleWrap');
 
-    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-      try {
-        await signInWithPopup(auth, googleProvider);
-        authModal.classList.remove("open");
-        showToast("Signed in with Google.");
-      } catch (err) {
-        showToast(err.message);
-      }
-    });
-
-    document.getElementById("signOutBtn").addEventListener("click", async () => {
-      await signOut(auth);
-      showToast("Signed out.");
-    });
-
-    function subscribeListings() {
-      if (unsubListings) unsubListings();
-      const q = query(collection(db, "listings"), orderBy("createdAt", "desc"));
-      unsubListings = onSnapshot(
-        q,
-        (snap) => {
-          liveListings = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderMarketplace();
-        },
-        () => {
-          renderMarketplace();
-        }
-      );
-    }
-
-    function subscribeGarage(uid) {
-      if (unsubGarage) unsubGarage();
-      const q = query(collection(db, "users", uid, "garage"), orderBy("createdAt", "desc"));
-      unsubGarage = onSnapshot(q, (snap) => {
-        garageItems = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderGarage();
-      });
-    }
-
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      const openBtn = document.getElementById("openAuthBtn");
-      const badge = document.getElementById("userBadge");
-      const label = document.getElementById("userEmailLabel");
-
-      if (user) {
-        openBtn.classList.add("hidden");
-        badge.classList.remove("hidden");
-        label.textContent = user.email || user.uid.slice(0, 8);
-        subscribeGarage(user.uid);
+      if (activeCar) {
+        banner.classList.remove('hidden');
+        document.getElementById('activeVehicleDisplay').textContent =
+          `${activeCar.model} (${activeCar.year})${activeCar.plate ? ' • [' + activeCar.plate + ']' : ''}`;
+        matchWrap.classList.remove('hidden');
+        matchWrap.classList.add('inline-flex');
       } else {
-        openBtn.classList.remove("hidden");
-        badge.classList.add("hidden");
-        if (unsubGarage) unsubGarage();
-        garageItems = [];
-        renderGarage();
-      }
-    });
-
-    function renderMarketplace() {
-      const grid = document.getElementById("marketplaceGrid");
-      const dict = TRANSLATIONS[currentLang];
-      const items = liveListings.length ? liveListings : DEMO_LISTINGS;
-
-      if (!items.length) {
-        grid.innerHTML = `<div class="empty-state">${dict.emptyMarket}</div>`;
-        return;
+        banner.classList.add('hidden');
+        matchWrap.classList.add('hidden');
+        matchWrap.classList.remove('inline-flex');
       }
 
-      grid.innerHTML = items
-        .map(
-          (item) => `
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <span class="tag">${escapeHtml(item.category || "Featured")}</span>
-                <span class="price">$${Number(item.price || 0).toLocaleString()}</span>
-              </div>
-              <h3>${escapeHtml(item.title)}</h3>
-              <p class="card-meta" style="margin-top:0.25rem;">${escapeHtml(item.city || "")}</p>
-              <p class="card-meta" style="margin-top:0.5rem;">${escapeHtml(item.description || "")}</p>
-            </div>
-          </article>
-        `
-        )
-        .join("");
+      // Pre-fill Cart Checkout fields from Member Profile & Active Car
+      if (hasName && !document.getElementById('custName').value) document.getElementById('custName').value = p.name;
+      if (p.phone && !document.getElementById('custPhone').value) document.getElementById('custPhone').value = p.phone;
+      if (activeCar) {
+        document.getElementById('custCar').value = `${activeCar.model} (${activeCar.year})`;
+        if (activeCar.plate) document.getElementById('custPlate').value = activeCar.plate;
+      }
+
+      renderGarageList();
+      renderMemberActivity();
     }
 
-    function renderGarage() {
-      const grid = document.getElementById("garageGrid");
-      const dict = TRANSLATIONS[currentLang];
-
-      if (!garageItems.length) {
-        grid.innerHTML = `<div class="empty-state">${dict.emptyGarage}</div>`;
-        return;
-      }
-
-      grid.innerHTML = garageItems
-        .map(
-          (car) => `
-          <article class="card">
-            <div>
-              <div class="card-top">
-                <span class="tag">${escapeHtml(String(car.year || ""))}</span>
-              </div>
-              <h3>${escapeHtml(car.makeModel)}</h3>
-              <p class="card-meta" style="margin-top:0.45rem;">${escapeHtml(car.spec || "")}</p>
-            </div>
-            <div class="card-actions">
-              <button class="btn btn-danger" data-delete-garage="${car.id}">${dict.deleteBtn}</button>
-            </div>
-          </article>
-        `
-        )
-        .join("");
-
-      grid.querySelectorAll("[data-delete-garage]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          if (!currentUser) return;
-          await deleteDoc(doc(db, "users", currentUser.uid, "garage", btn.dataset.deleteGarage));
-          showToast("Removed from My Garage.");
-        });
+    function addCarToGarage(model, year, plate) {
+      appState.garage.forEach(c => c.active = false);
+      appState.garage.unshift({
+        id: 'car-' + Date.now(),
+        model: model.trim(),
+        year: year.trim(),
+        plate: (plate || '').trim().toUpperCase(),
+        active: true
       });
+      persistState();
+      syncMemberUI();
+      renderProducts();
     }
 
-    document.getElementById("garageForm").addEventListener("submit", async (e) => {
+    function handleQuickGarageSave(e) {
       e.preventDefault();
-      if (!currentUser) {
-        authModal.classList.add("open");
-        showToast("Sign in first to save vehicles to My Garage.");
+      const model = document.getElementById('quickMakeModel').value;
+      const year = document.getElementById('quickYear').value;
+      const plate = document.getElementById('quickPlate').value;
+      addCarToGarage(model, year, plate);
+      document.getElementById('filterByActiveCar').checked = true;
+      showToast(`Saved ${model} (${year}) to My Garage!`);
+      navigateTo('shop');
+      renderProducts();
+    }
+
+    function handleAddGarageCar(e) {
+      e.preventDefault();
+      const model = document.getElementById('garageCarModel').value;
+      const year = document.getElementById('garageCarYear').value;
+      const plate = document.getElementById('garageCarPlate').value;
+      addCarToGarage(model, year, plate);
+      e.target.reset();
+      showToast(`Added ${model} to My Garage`);
+    }
+
+    function setActiveGarageCar(carId) {
+      appState.garage.forEach(c => c.active = (c.id === carId));
+      persistState();
+      syncMemberUI();
+      renderProducts();
+    }
+
+    function removeGarageCar(carId) {
+      appState.garage = appState.garage.filter(c => c.id !== carId);
+      if (appState.garage.length > 0 && !appState.garage.some(c => c.active)) {
+        appState.garage[0].active = true;
+      }
+      persistState();
+      syncMemberUI();
+      renderProducts();
+    }
+
+    function renderGarageList() {
+      const container = document.getElementById('garageListContainer');
+      if (appState.garage.length === 0) {
+        container.innerHTML = `<div class="text-xs text-slate-400 text-center py-6 bg-obsidian/60 rounded-xl border border-sky-400/10">No vehicles saved yet. Add your car above to auto-match parts.</div>`;
         return;
       }
-      const makeModel = document.getElementById("garageMake").value.trim();
-      const year = Number(document.getElementById("garageYear").value);
-      const spec = document.getElementById("garageSpec").value.trim();
+      container.innerHTML = appState.garage.map(car => `
+        <div class="p-3.5 rounded-xl bg-obsidian border ${car.active ? 'border-brandCyan' : 'border-sky-400/15'} flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-bold text-base text-white">${car.model} (${car.year})</span>
+              ${car.active ? '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-950 text-brandCyan font-bold">ACTIVE</span>' : ''}
+            </div>
+            <div class="font-mono text-xs text-brandGold mt-0.5" dir="ltr">${car.plate || 'No Plate / VIN saved'}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            ${!car.active ? `<button onclick="setActiveGarageCar('${car.id}')" class="px-2.5 py-1.5 rounded-lg bg-elevated text-xs font-bold text-brandCyan">Set Active</button>` : ''}
+            <button onclick="removeGarageCar('${car.id}')" class="px-2.5 py-1.5 rounded-lg bg-surface text-xs text-slate-400 hover:text-rose-400">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
 
-      await addDoc(collection(db, "users", currentUser.uid, "garage"), {
-        makeModel,
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      appState.profile = {
+        name: document.getElementById('profName').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        email: document.getElementById('profEmail').value.trim(),
+        role: document.getElementById('profRole').value
+      };
+      persistState();
+      syncMemberUI();
+      showToast('Member Profile Saved!');
+    }
+
+    function signOutMember() {
+      appState.profile = { name: '', phone: '', email: '', role: 'Driver / Enthusiast' };
+      persistState();
+      syncMemberUI();
+      showToast('Profile reset to Guest');
+    }
+
+    function renderMemberActivity() {
+      const subEl = document.getElementById('memberSubmissionsList');
+      const ordEl = document.getElementById('memberOrdersList');
+
+      const items = [
+        ...appState.customVehicles.map(v => `<div class="p-3 rounded-xl bg-obsidian border border-sky-400/15 text-xs flex justify-between"><span>🚗 <strong>${v.title.en}</strong> (${v.year})</span><span class="font-mono text-brandGold">₪${v.price.toLocaleString()}</span></div>`),
+        ...appState.partnerApplications.map(a => `<div class="p-3 rounded-xl bg-obsidian border border-sky-400/15 text-xs flex justify-between"><span>🤝 <strong>${a.org}</strong> (${a.track})</span><span class="font-mono text-brandCyan">PENDING REVIEW</span></div>`)
+      ];
+      subEl.innerHTML = items.length ? items.join('') : `<div class="text-xs text-slate-500">No vehicle listings or partnership applications submitted yet.</div>`;
+
+      ordEl.innerHTML = appState.orders.length
+        ? appState.orders.map(o => `<div class="p-3 rounded-xl bg-obsidian border border-sky-400/15 text-xs flex justify-between"><span>📦 <strong>${o.ref}</strong> • ${o.count} item(s)</span><span class="font-mono text-emerald-400">₪${o.total.toLocaleString()}</span></div>`).join('')
+        : `<div class="text-xs text-slate-500">No parts orders generated yet.</div>`;
+    }
+
+    function openMemberModal(defaultTab = 'garage') {
+      switchMemberTab(defaultTab);
+      const m = document.getElementById('memberModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function switchMemberTab(tabName) {
+      document.querySelectorAll('.member-tab').forEach(btn => {
+        const active = btn.getAttribute('data-mtab') === tabName;
+        btn.className = active
+          ? 'member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap bg-surface text-brandGold border-t border-x border-sky-400/20'
+          : 'member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap text-slate-400 hover:text-white';
+      });
+      document.querySelectorAll('.member-tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`mtab-${tabName}`).classList.remove('hidden');
+    }
+
+    /**
+     * ==========================================================================
+     * 6. SHOP, PRODUCT CARDS & SVG DIAGRAMS
+     * ==========================================================================
+     */
+    function getPartIcon(type) {
+      const c = '#38BDF8', g = '#FACC15';
+      const icons = {
+        alternator: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="${c}" stroke-width="2"/><circle cx="24" cy="24" r="7" stroke="${g}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="2.5" fill="${g}"/></svg>`,
+        spark: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><path d="M21 6h6v6h-6zM18 12h12v10H18zM20 22h8v10h-8z" stroke="${c}" stroke-width="2"/><path d="M24 32v7M20 41h4v-2" stroke="${g}" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+        sensor: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect x="19" y="8" width="10" height="14" rx="2" stroke="${c}" stroke-width="2"/><path d="M21 22h6v12h-6z" stroke="${g}" stroke-width="2"/><path d="M24 34v6" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`,
+        battery: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect x="8" y="14" width="32" height="22" rx="3" stroke="${c}" stroke-width="2"/><path d="M13 10h6v4h-6zM29 10h6v4h-6z" stroke="${g}" stroke-width="2"/><path d="M16 22v6M13 25h6M29 25h6" stroke="${g}" stroke-width="2" stroke-linecap="round"/></svg>`,
+        ecu: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect x="10" y="12" width="28" height="24" rx="3" stroke="${c}" stroke-width="2"/><rect x="17" y="18" width="14" height="12" rx="1.5" stroke="${g}" stroke-width="2"/></svg>`,
+        brake: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="${c}" stroke-width="2"/><circle cx="24" cy="24" r="7" stroke="${g}" stroke-width="2"/><path d="M31 11a15 15 0 016 14" stroke="${g}" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+        filter: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><rect x="13" y="9" width="22" height="30" rx="3" stroke="${c}" stroke-width="2"/><path d="M18 9v30M24 9v30M30 9v30" stroke="${g}" stroke-width="1.6"/></svg>`
+      };
+      return icons[type] || icons.ecu;
+    }
+
+    function buildProductCardHTML(p) {
+      const dict = I18N[currentLang];
+      let badgeStyle = 'bg-emerald-950/80 text-emerald-400 border-emerald-500/30';
+      let badgeText = currentLang === 'he' ? 'במלאי' : currentLang === 'fa' ? 'موجود' : 'IN STOCK';
+
+      if (p.supply === 'SUPPLIER') {
+        badgeStyle = 'bg-amber-950/80 text-amber-400 border-amber-500/30';
+        badgeText = currentLang === 'he' ? 'ספק 48ש׳' : currentLang === 'fa' ? 'تأمین ۴۸س' : 'SUPPLIER 48H';
+      } else if (p.supply === 'AFFILIATE') {
+        badgeStyle = 'bg-sky-950/80 text-brandCyan border-sky-400/30';
+        badgeText = currentLang === 'he' ? 'שותף' : currentLang === 'fa' ? 'همکار' : 'AFFILIATE';
+      }
+
+      const actionBtn = p.supply === 'AFFILIATE'
+        ? `<a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brandCyan hover:bg-sky-300 text-obsidian text-xs font-bold uppercase tracking-wider transition-colors">${dict.partnerLinkBtn}</a>`
+        : `<button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian text-xs font-bold uppercase tracking-wider transition-colors">${dict.addToCartBtn}</button>`;
+
+      return `
+        <article class="card-frame rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="font-mono text-[11px] font-bold text-brandGold tracking-wider">${p.brand}</span>
+              <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-lg border ${badgeStyle}">${badgeText}</span>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian border border-sky-400/10 mb-3.5">
+              <div class="shrink-0 w-12 h-12 rounded-xl bg-surface border border-sky-400/20 flex items-center justify-center">
+                ${getPartIcon(p.icon)}
+              </div>
+              <div class="min-w-0" dir="ltr">
+                <div class="font-mono text-[11px] text-slate-400 truncate">OEM: <strong class="text-white">${p.oem}</strong></div>
+                <div class="font-mono text-[11px] text-slate-500 truncate mt-0.5">SKU: ${p.sku}</div>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-white leading-snug">${p.title[currentLang]}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${p.fitment[currentLang]}</p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-sky-400/15 flex items-center justify-between gap-2">
+            <span class="font-mono font-bold text-xl text-brandGold" dir="ltr">₪${p.price.toLocaleString()}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="openSpecModal('${p.id}')" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-elevated border border-sky-400/25 text-xs font-semibold text-slate-200">${dict.specsBtn}</button>
+              ${actionBtn}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeFeaturedParts() {
+      document.getElementById('homeFeaturedParts').innerHTML =
+        PRODUCTS.slice(0, 3).map(buildProductCardHTML).join('');
+    }
+
+    function renderDepartmentTabs() {
+      document.getElementById('departmentTabs').innerHTML = DEPARTMENTS.map(d => {
+        const active = d.id === currentDept;
+        return `
+          <button onclick="selectDepartment('${d.id}')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+            active
+              ? 'bg-brandCyan text-obsidian shadow-md shadow-sky-400/20'
+              : 'bg-obsidian text-slate-300 border border-sky-400/20 hover:border-sky-400/45'
+          }">${d.label[currentLang]}</button>
+        `;
+      }).join('');
+    }
+
+    function selectDepartment(id) {
+      currentDept = id;
+      renderDepartmentTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const supplyFilter = document.getElementById('supplyFilter').value;
+      const matchCar = document.getElementById('filterByActiveCar').checked;
+      const activeCar = getActiveCar();
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', query.length === 0);
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchDept = currentDept === 'ALL' || p.dept === currentDept;
+        const matchSupply = supplyFilter === 'ALL' || p.supply === supplyFilter;
+        const matchQuery = !query ||
+          p.title.en.toLowerCase().includes(query) ||
+          p.title.he.toLowerCase().includes(query) ||
+          p.title.fa.toLowerCase().includes(query) ||
+          p.oem.toLowerCase().includes(query) ||
+          p.sku.toLowerCase().includes(query) ||
+          p.brand.toLowerCase().includes(query);
+
+        let matchGarage = true;
+        if (matchCar && activeCar) {
+          const tokens = activeCar.model.toLowerCase().split(/\s+/);
+          matchGarage = p.tags.includes('universal') || tokens.some(t => t.length > 1 && p.tags.some(tag => tag.includes(t) || t.includes(tag)));
+        }
+
+        return matchDept && matchSupply && matchQuery && matchGarage;
+      });
+
+      document.getElementById('visibleCount').textContent = filtered.length;
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyShopState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(buildProductCardHTML).join('');
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderProducts();
+    }
+
+    function resetShopFilters() {
+      currentDept = 'ALL';
+      document.getElementById('supplyFilter').value = 'ALL';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('filterByActiveCar').checked = false;
+      renderDepartmentTabs();
+      renderProducts();
+    }
+
+    /**
+     * ==========================================================================
+     * 7. MARKETPLACE (VEHICLES + LIVE MEMBER LISTINGS), MEDIA & PARTNERSHIPS
+     * ==========================================================================
+     */
+    function renderVehicles() {
+      const dict = I18N[currentLang];
+      const allVehicles = [...appState.customVehicles, ...DEFAULT_VEHICLES];
+
+      document.getElementById('vehicleGrid').innerHTML = allVehicles.map((v, idx) => `
+        <div class="card-frame rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs text-brandCyan font-bold">0${idx + 1} // ${v.year}</span>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-lg bg-obsidian border border-sky-400/20 text-slate-300" dir="ltr">${v.hp} • ${v.km}</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white uppercase">${v.title[currentLang] || v.title.en}</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">${v.note[currentLang] || v.note.en}</p>
+            <div class="mt-3 font-mono text-[11px] text-slate-400">Seller: <span class="text-slate-200">${v.seller}</span></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center justify-between gap-2">
+            <span class="font-mono font-bold text-xl text-brandGold" dir="ltr">₪${Number(v.price).toLocaleString()}</span>
+            <button onclick="openEnquiryModal('Vehicle Inspection: ${v.title.en} (${v.year})')" class="px-3.5 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/35 text-brandGold text-xs font-bold">
+              ${dict.enquireVehicleBtn}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openListVehicleModal() {
+      const m = document.getElementById('listVehicleModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function handleCreateVehicleListing(e) {
+      e.preventDefault();
+      const title = document.getElementById('newCarTitle').value.trim();
+      const year = document.getElementById('newCarYear').value.trim();
+      const price = Number(document.getElementById('newCarPrice').value);
+      const hp = document.getElementById('newCarHp').value.trim();
+      const km = document.getElementById('newCarKm').value.trim();
+      const notes = document.getElementById('newCarNotes').value.trim();
+      const sellerName = appState.profile.name || 'Community Member';
+
+      appState.customVehicles.unshift({
+        id: 'user-veh-' + Date.now(),
         year,
-        spec,
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      showToast("Saved to My Garage.");
-    });
-
-    document.getElementById("listingForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) {
-        authModal.classList.add("open");
-        showToast("Sign in first to publish a listing.");
-        return;
-      }
-      const title = document.getElementById("listingTitle").value.trim();
-      const category = document.getElementById("listingCategory").value;
-      const price = Number(document.getElementById("listingPrice").value);
-      const city = document.getElementById("listingCity").value.trim();
-      const description = document.getElementById("listingDesc").value.trim();
-
-      await addDoc(collection(db, "listings"), {
-        title,
-        category,
         price,
-        city,
-        description,
-        ownerId: currentUser.uid,
-        createdAt: serverTimestamp()
+        hp,
+        km,
+        seller: sellerName,
+        title: { en: title, he: title, fa: title },
+        note: { en: notes, he: notes, fa: notes }
       });
-      e.target.reset();
-      switchTab("marketplace");
-      showToast("Listing published.");
-    });
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
+      persistState();
+      renderVehicles();
+      syncMemberUI();
+      e.target.reset();
+      closeModal('listVehicleModal');
+      navigateTo('marketplace');
+      showToast(`Published ${title} (${year}) to Marketplace!`);
     }
 
-    applyLanguage("en");
-    subscribeListings();
+    function renderMediaTabs() {
+      document.getElementById('mediaChannelTabs').innerHTML = MEDIA_CHANNELS.map(ch => {
+        const active = ch.id === currentMediaChannel;
+        return `
+          <button onclick="selectMediaChannel('${ch.id}')" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+            active
+              ? 'bg-sky-950 text-brandCyan border border-brandCyan'
+              : 'bg-surface text-slate-300 border border-sky-400/20 hover:border-sky-400/45'
+          }">${ch.label[currentLang]}</button>
+        `;
+      }).join('');
+    }
+
+    function selectMediaChannel(id) {
+      currentMediaChannel = id;
+      renderMediaTabs();
+      renderMediaFeed();
+    }
+
+    function renderMediaFeed() {
+      const list = currentMediaChannel === 'ALL'
+        ? MEDIA_ITEMS
+        : MEDIA_ITEMS.filter(m => m.channel === currentMediaChannel);
+
+      document.getElementById('mediaFeedGrid').innerHTML = list.map(m => `
+        <article class="card-frame rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] text-brandCyan font-bold tracking-wider" dir="ltr">${m.tag}</span>
+              <span class="font-mono text-[10px] text-slate-400" dir="ltr">${m.creator}</span>
+            </div>
+            <h4 class="font-display font-bold text-xl text-white leading-snug">${m.title[currentLang]}</h4>
+            <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">${m.desc[currentLang]}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-sky-400/10 flex justify-end">
+            <button onclick="openEnquiryModal('Media Feature: ${m.title.en}')" class="font-mono text-xs text-brandGold font-bold hover:underline">↗</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPartnersDirectory() {
+      document.getElementById('partnersDirectoryGrid').innerHTML = VERIFIED_PARTNERS.map(p => `
+        <div class="card-frame rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[10px] text-brandCyan font-bold">${p.track}</span>
+            <span class="font-mono text-[10px] text-slate-400">${p.city}</span>
+          </div>
+          <h4 class="font-display font-bold text-lg text-white">${p.name}</h4>
+          <p class="text-xs text-slate-400 mt-1">${p.specialty}</p>
+        </div>
+      `).join('');
+    }
+
+    function openPartnerApplyModal(defaultTrack) {
+      if (defaultTrack) document.getElementById('partnerTrackSelect').value = defaultTrack;
+      if (appState.profile.name) document.getElementById('partnerOrgName').value = appState.profile.name;
+      if (appState.profile.phone) document.getElementById('partnerPhone').value = appState.profile.phone;
+      const m = document.getElementById('partnerApplyModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function handlePartnerApplication(e) {
+      e.preventDefault();
+      const track = document.getElementById('partnerTrackSelect').value;
+      const org = document.getElementById('partnerOrgName').value.trim();
+      const city = document.getElementById('partnerCity').value.trim();
+      const phone = document.getElementById('partnerPhone').value.trim();
+
+      appState.partnerApplications.unshift({
+        id: 'app-' + Date.now(),
+        track,
+        org,
+        city,
+        phone
+      });
+      persistState();
+      syncMemberUI();
+      e.target.reset();
+      closeModal('partnerApplyModal');
+      showToast('Partnership application submitted & saved to your profile!');
+    }
+
+    /**
+     * ==========================================================================
+     * 8. CART, WHATSAPP / BIT CHECKOUT & MODALS
+     * ==========================================================================
+     */
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+
+      const existing = appState.cart.find(i => i.id === productId);
+      if (existing) existing.qty += 1;
+      else appState.cart.push({ id: prod.id, sku: prod.sku, oem: prod.oem, price: prod.price, qty: 1 });
+
+      document.getElementById('orderConfirmationBox').classList.add('hidden');
+      persistState();
+      renderCart();
+      showToast(`+ ${prod.title[currentLang]}`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = appState.cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) appState.cart.splice(idx, 1);
+      persistState();
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = appState.cart.reduce((s, i) => s + i.qty, 0);
+      const totalIls = appState.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      document.getElementById('cartBadge').textContent = totalQty;
+      document.getElementById('drawerItemCount').textContent = totalQty;
+      document.getElementById('cartSubtotal').textContent = `₪${totalIls.toLocaleString()}`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const emptyMsg = document.getElementById('emptyCartMessage');
+      const formSec = document.getElementById('checkoutFormSection');
+      const footer = document.getElementById('cartFooter');
+
+      if (appState.cart.length === 0) {
+        container.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        formSec.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      formSec.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      container.innerHTML = appState.cart.map(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        const title = prod ? prod.title[currentLang] : item.sku;
+        return `
+          <div class="bg-surface border border-sky-400/20 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="font-mono text-[10px] text-brandCyan" dir="ltr">${item.sku} • OEM ${item.oem}</div>
+              <div class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">${title}</div>
+              <div class="font-mono text-xs text-brandGold font-bold mt-1" dir="ltr">₪${(item.price * item.qty).toLocaleString()}</div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-obsidian border border-sky-400/20 rounded-lg p-1" dir="ltr">
+              <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-md hover:bg-elevated text-slate-300 font-bold">-</button>
+              <span class="font-mono text-xs font-bold w-5 text-center text-white">${item.qty}</span>
+              <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-md hover:bg-elevated text-brandCyan font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitOrder(channel) {
+      if (appState.cart.length === 0) return;
+      const name = document.getElementById('custName').value.trim() || appState.profile.name || 'Client';
+      const phone = document.getElementById('custPhone').value.trim() || appState.profile.phone || 'N/A';
+      const car = document.getElementById('custCar').value.trim() || 'N/A';
+      const plate = document.getElementById('custPlate').value.trim() || 'N/A';
+
+      const ref = `#IM-${Math.floor(1000 + Math.random() * 9000)}`;
+      const total = appState.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const count = appState.cart.reduce((s, i) => s + i.qty, 0);
+
+      const lines = appState.cart.map((item, idx) => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        return `${idx + 1}. ${prod ? prod.title.en : item.sku} [${item.oem}] x${item.qty} = ₪${(item.price * item.qty).toLocaleString()}`;
+      }).join('\n');
+
+      const msg =
+`ISRAEL-MOTORS ORDER ${ref} (${currentLang.toUpperCase()})
+--------------------------------
+${lines}
+--------------------------------
+TOTAL: ₪${total.toLocaleString()} (incl. VAT)
+Customer: ${name} | Phone: ${phone}
+Vehicle: ${car} | Plate: ${plate}
+Payment: Bit / PayBox / Transfer after fitment check`;
+
+      // Log order to member profile history
+      appState.orders.unshift({ ref, total, count, date: new Date().toLocaleDateString() });
+      persistState();
+      syncMemberUI();
+
+      document.getElementById('orderRefCode').textContent = ref;
+      document.getElementById('formattedOrderPreview').textContent = msg;
+
+      const phonePrefix = BACKEND_CONFIG.whatsappBusinessNumber ? BACKEND_CONFIG.whatsappBusinessNumber : '';
+      const waUrl = `https://wa.me/${phonePrefix}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('directWhatsAppLink').href = waUrl;
+      document.getElementById('orderConfirmationBox').classList.remove('hidden');
+
+      if (channel === 'whatsapp') {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(`${ref} — Ready for Bit / PayBox link!`);
+      }
+    }
+
+    function copyOrderSummary() {
+      const text = document.getElementById('formattedOrderPreview').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Copied order text!');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.add('drawer-open');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.remove('drawer-open');
+      }
+    }
+
+    function toggleMobileMenu(force) {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const open = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !open);
+      openIcon.classList.toggle('hidden', open);
+      closeIcon.classList.toggle('hidden', !open);
+    }
+
+    function openSpecModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const dict = I18N[currentLang];
+      const rows = Object.entries(p.specs).map(([k, v]) => `
+        <div class="flex justify-between gap-4 py-2.5 border-b border-sky-400/10 text-xs" dir="ltr">
+          <span class="font-mono text-slate-400">${k}</span>
+          <span class="font-semibold text-white">${v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('specModalContent').innerHTML = `
+        <div class="font-mono text-xs text-brandGold font-bold mb-1">${p.brand} • OEM ${p.oem}</div>
+        <h3 class="font-display font-bold text-2xl text-white mb-4">${p.title[currentLang]}</h3>
+        <div class="mb-5">${rows}</div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono font-bold text-2xl text-brandGold" dir="ltr">₪${p.price.toLocaleString()}</span>
+          ${p.supply === 'AFFILIATE'
+            ? `<a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-brandCyan text-obsidian font-bold text-xs uppercase">${dict.partnerLinkBtn}</a>`
+            : `<button onclick="addToCart('${p.id}'); closeModal('specModal');" class="px-5 py-3 rounded-xl bg-brandGold text-obsidian font-bold text-xs uppercase">${dict.addToCartBtn}</button>`
+          }
+        </div>
+      `;
+      const m = document.getElementById('specModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openEnquiryModal(title) {
+      document.getElementById('enquiryModalTitle').textContent = title;
+      const activeCar = getActiveCar();
+      if (activeCar) document.getElementById('enqVehicle').value = `${activeCar.model} (${activeCar.year}) ${activeCar.plate}`;
+      if (appState.profile.phone) document.getElementById('enqPhone').value = appState.profile.phone;
+      const m = document.getElementById('enquiryModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function handleEnquirySubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeModal('enquiryModal');
+      showToast('Enquiry logged! Our team will reach out shortly.');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const el = document.getElementById('toastNotification');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2600);
+    }
+
+    // INITIALIZE PLATFORM
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+      navigateTo('home');
+    });
   </script>
 </body>
 </html>
