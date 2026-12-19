@@ -162,11 +162,11 @@
         <!-- Right Utility Controls: Language Pill | Member Garage | Parts Cart | Mobile Menu -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
 
-          <!-- Trilingual Switcher (EN | עב | فا) -->
-          <div role="group" aria-label="Language Switcher" class="flex items-center bg-surface border border-sky-400/20 rounded-xl p-0.5">
-            <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1.5 rounded-lg text-[11px] font-mono font-bold transition-colors">EN</button>
-            <button onclick="setLanguage('he')" id="lang-he" class="px-2 py-1.5 rounded-lg text-xs font-bold transition-colors">עב</button>
-            <button onclick="setLanguage('fa')" id="lang-fa" class="px-2 py-1.5 rounded-lg text-xs font-bold transition-colors">فا</button>
+          <!-- Compact Flag Language Switcher -->
+          <div role="group" aria-label="Language Switcher" class="flex items-center gap-0.5 bg-surface border border-sky-400/20 rounded-lg p-0.5">
+            <button onclick="setLanguage('en')" id="lang-en" aria-label="English" title="English" class="w-8 h-8 flex items-center justify-center rounded-md text-base leading-none transition-colors">🇺🇸</button>
+            <button onclick="setLanguage('he')" id="lang-he" aria-label="עברית" title="עברית" class="w-8 h-8 flex items-center justify-center rounded-md text-base leading-none transition-colors">🇮🇱</button>
+            <button onclick="setLanguage('fa')" id="lang-fa" aria-label="فارسی" title="فارسی" class="w-8 h-8 flex items-center justify-center rounded-md text-base leading-none transition-colors">🇮🇷</button>
           </div>
 
           <!-- Private Member Profile / Garage Button -->
@@ -1583,8 +1583,8 @@
       ['en', 'he', 'fa'].forEach(code => {
         const btn = document.getElementById(`lang-${code}`);
         btn.className = code === lang
-          ? 'px-2 py-1.5 rounded-lg text-xs font-bold bg-brandGold text-obsidian shadow-sm'
-          : 'px-2 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
+          ? 'w-8 h-8 flex items-center justify-center rounded-md text-base leading-none bg-brandGold shadow-sm ring-1 ring-brandGold/50'
+          : 'w-8 h-8 flex items-center justify-center rounded-md text-base leading-none text-slate-300 hover:bg-elevated hover:text-white';
       });
 
       const dict = I18N[lang];
