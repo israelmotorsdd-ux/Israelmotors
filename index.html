@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISRAEL-MOTORS | Supreme Driving Force League</title>
+  <title>ISRAEL-MOTORS | Israel's Automotive Community</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,8 +23,7 @@
             obsidian: '#07090D',
             surface: '#0E131B',
             elevated: '#141B26',
-            brandGold: '#FACC15',
-            brandGoldHover: '#EAB308',
+            brandCyanHover: '#0EA5E9',
             brandCyan: '#38BDF8',
           },
           fontFamily: {
@@ -63,6 +62,24 @@
 
     .font-display {
       font-family: var(--font-display);
+    }
+
+    .language-switcher summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .language-switcher summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .community-hero {
+      background-image:
+        linear-gradient(90deg, rgba(7, 9, 13, 0.97) 0%, rgba(7, 9, 13, 0.88) 45%, rgba(7, 9, 13, 0.48) 100%),
+        linear-gradient(0deg, rgba(7, 9, 13, 0.86) 0%, transparent 42%),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=85');
+      background-position: center, center, center 56%;
+      background-size: cover;
     }
 
     /* ==========================================================================
@@ -125,30 +142,37 @@
   <!-- ==========================================================================
        STICKY HEADER & MULTI-PAGE NAVIGATION BAR
        ========================================================================== -->
-  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-sky-400/15">
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-xl border-b border-sky-400/25 shadow-lg shadow-sky-950/20">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-2">
+      <div class="flex items-center justify-between min-h-[76px] py-2.5 gap-3">
 
-        <!-- Brand Logo & Motto -->
-        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-start group min-w-0">
-          <!-- Custom Geometric Steering-Shield M+ Emblem -->
-          <div class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-surface border border-sky-400/35 group-hover:border-brandGold/80 transition-colors flex items-center justify-center">
+        <!-- Brand, language selector, and site title -->
+        <div class="flex items-center gap-2.5 sm:gap-3 text-start group min-w-0">
+          <button onclick="navigateTo('home')" aria-label="ISRAEL-MOTORS home" class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sky-950/50 border border-sky-400/40 group-hover:border-brandCyan transition-colors flex items-center justify-center shadow-inner shadow-sky-500/10">
             <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 4L34 9V19C34 27.2 28.2 33.4 20 36C11.8 33.4 6 27.2 6 19V9L20 4Z" fill="#0E131B" stroke="#38BDF8" stroke-width="1.8"/>
-              <path d="M13 28V15M13 15L20 23L27 15V28" stroke="#FACC15" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+              <path d="M13 28V15M13 15L20 23L27 15V28" stroke="#38BDF8" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
               <path d="M8.5 14L3.5 18.5L10 19M31.5 14L36.5 18.5L30 19" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
               <path d="M15.5 11L20 7L24.5 11" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-          </div>
+          </button>
           <div class="min-w-0">
-            <div class="font-display font-bold text-brandGold tracking-wider text-base sm:text-xl leading-none truncate">
+            <details id="languageMenu" class="language-switcher relative mb-1">
+              <summary aria-label="Choose language" class="inline-flex items-center gap-1 rounded-md border border-sky-400/25 bg-surface/80 px-2 py-1 text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.12em] text-sky-200 hover:border-brandCyan hover:text-white uppercase transition-colors">
+                <span id="languageCurrent">ENGLISH</span>
+                <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
+              </summary>
+              <div class="absolute start-0 top-full z-50 mt-2 min-w-36 rounded-xl border border-sky-400/20 bg-surface p-1.5 shadow-2xl shadow-black/50">
+                <button type="button" onclick="setLanguage('en')" class="w-full rounded-lg px-3 py-2 text-start text-xs font-bold text-slate-200 hover:bg-elevated hover:text-brandCyan">English</button>
+                <button type="button" onclick="setLanguage('he')" class="w-full rounded-lg px-3 py-2 text-start text-xs font-bold text-slate-200 hover:bg-elevated hover:text-brandCyan" lang="he">עברית</button>
+                <button type="button" onclick="setLanguage('fa')" class="w-full rounded-lg px-3 py-2 text-start text-xs font-bold text-slate-200 hover:bg-elevated hover:text-brandCyan" lang="fa">فارسی</button>
+              </div>
+            </details>
+            <button onclick="navigateTo('home')" class="block max-w-full font-display font-bold text-brandCyan tracking-[0.08em] text-lg sm:text-2xl leading-none truncate drop-shadow-[0_0_12px_rgba(56,189,248,0.22)]">
               ISRAEL-MOTORS
-            </div>
-            <div data-i18n="brandMotto" class="text-[9px] sm:text-[10px] font-mono font-bold tracking-[0.12em] text-brandGold/90 uppercase leading-tight mt-1 truncate">
-              SUPREME DRIVING FORCE LEAGUE
-            </div>
+            </button>
           </div>
-        </button>
+        </div>
 
         <!-- Desktop 5-Page Navigation Tabs -->
         <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 bg-surface/90 border border-sky-400/15 p-1 rounded-2xl">
@@ -159,24 +183,8 @@
           <button onclick="navigateTo('partnerships')" data-nav="partnerships" data-i18n="navPartners" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Partnerships</button>
         </nav>
 
-        <!-- Right Utility Controls: Language Pill | Member Garage | Parts Cart | Mobile Menu -->
+        <!-- Right Utility Controls: Member Garage | Parts Cart | Mobile Menu -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-
-          <!-- Compact Flag Language Switcher -->
-          <div role="group" aria-label="Language Switcher" class="flex items-center gap-0 bg-surface border border-sky-400/20 rounded-md p-px">
-            <button onclick="setLanguage('en')" id="lang-en" aria-label="English" title="English" style="width:26px;height:26px;min-width:26px;padding:0;font-size:14px;line-height:1" class="shrink-0 flex items-center justify-center rounded transition-colors">🇬🇧</button>
-            <button onclick="setLanguage('he')" id="lang-he" aria-label="עברית" title="עברית" style="width:26px;height:26px;min-width:26px;padding:0;font-size:14px;line-height:1" class="shrink-0 flex items-center justify-center rounded transition-colors">🇮🇱</button>
-            <button onclick="setLanguage('fa')" id="lang-fa" aria-label="فارسی — Lion and Sun" title="فارسی — Lion and Sun" style="width:26px;height:26px;min-width:26px;padding:0;font-size:14px;line-height:1" class="shrink-0 flex items-center justify-center rounded transition-colors">
-              <svg aria-hidden="true" viewBox="0 0 24 16" style="width:20px;height:14px" class="rounded-[2px]">
-                <path fill="#239f40" d="M0 0h24v5.34H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><path fill="#da0000" d="M0 10.66h24V16H0z"/>
-                <g fill="none" stroke="#b88a22" stroke-linecap="round" stroke-linejoin="round" stroke-width=".8">
-                  <circle cx="17.5" cy="5.1" r="2"/><path d="M17.5 1.8v.8m0 5v.8m-3.3-3.3h.8m5 0h.8m-5.7-2.4.6.6m3.6 3.6.6.6m0-4.8-.6.6m-3.6 3.6-.6.6"/>
-                  <path d="M4.6 11.6c.8-1.6 2-2.2 3.8-2.1l2-.8 1.1.7 1.4-.2.9.9-.5.8-1.6.1-.7 1.2H8.7l-.8 1.5m2.8-1.4.5 1.4m2.1-1.5.4 1.5M4.5 10c-.2-1 .4-1.6 1.2-1.7m6.3.8 1.1-.8 1.2.1.6.7-1 .5"/>
-                  <path d="M13.8 8.3 14.5 5l.5-.8.5.8-.7 4.1"/>
-                </g>
-              </svg>
-            </button>
-          </div>
 
           <!-- Private Member Profile / Garage Button -->
           <button
@@ -193,11 +201,11 @@
           <button
             onclick="toggleCart(true)"
             aria-label="Open Parts Cart"
-            class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-surface hover:bg-elevated border border-sky-400/25 hover:border-brandGold/60 transition-all text-xs font-bold text-white">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brandGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-surface hover:bg-elevated border border-sky-400/25 hover:border-brandCyan/60 transition-all text-xs font-bold text-white">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-brandCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
-            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-brandGold text-obsidian font-mono font-bold text-[11px]">
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-brandCyan text-obsidian font-mono font-bold text-[11px]">
               0
             </span>
           </button>
@@ -232,7 +240,7 @@
       <button onclick="toggleMobileMenu(false); openMemberModal('garage')" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-brandCyan text-xs font-bold uppercase" data-i18n="drawerGarage">
         My Garage & Member Profile
       </button>
-      <button onclick="toggleMobileMenu(false); openListVehicleModal()" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-brandGold text-xs font-bold uppercase" data-i18n="drawerListCar">
+      <button onclick="toggleMobileMenu(false); openListVehicleModal()" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-brandCyan text-xs font-bold uppercase" data-i18n="drawerListCar">
         + List a Vehicle on Marketplace
       </button>
       <button onclick="toggleMobileMenu(false); openPartnerApplyModal('Workshop / Installer')" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-slate-200 text-xs font-bold uppercase" data-i18n="drawerPartner">
@@ -250,7 +258,7 @@
         <span id="activeVehicleDisplay" class="font-bold text-white"></span>
       </div>
       <div class="flex items-center gap-3">
-        <button onclick="navigateTo('shop')" data-i18n="viewMatchingParts" class="text-brandGold font-bold hover:underline">View Compatible Parts ↗</button>
+        <button onclick="navigateTo('shop')" data-i18n="viewMatchingParts" class="text-brandCyan font-bold hover:underline">View Compatible Parts ↗</button>
         <button onclick="openMemberModal('garage')" data-i18n="switchCarBtn" class="text-slate-300 hover:text-white underline">Switch</button>
       </div>
     </div>
@@ -266,44 +274,45 @@
          ************************************************************************ -->
     <section id="view-home" class="page-view active-view">
       <!-- Hero Banner -->
-      <div class="relative bg-blueprint border-b border-sky-400/15 overflow-hidden">
+      <div class="community-hero relative border-b border-sky-400/20 overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 bg-blueprint opacity-25"></div>
         <div class="pointer-events-none absolute -top-28 end-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl"></div>
-        <div class="pointer-events-none absolute bottom-0 start-8 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl"></div>
+        <div class="pointer-events-none absolute bottom-0 start-8 w-80 h-80 bg-sky-500/5 rounded-full blur-3xl"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-7 h-0.5 bg-brandCyan inline-block"></span>
-                <span data-i18n="heroEyebrow" class="font-mono text-xs tracking-[0.16em] text-brandCyan uppercase font-bold">
-                  SUPREME DRIVING FORCE LEAGUE
+                <span data-i18n="heroEyebrow" class="font-mono text-[10px] sm:text-xs tracking-[0.16em] text-brandCyan uppercase font-bold">
+                  ISRAEL'S CAR CULTURE, CONNECTED
                 </span>
               </div>
 
-              <h1 class="font-display font-black text-4xl sm:text-6xl tracking-tight leading-[1.04] text-white uppercase">
-                <span data-i18n="heroTitle1">WHERE PASSION MEETS</span><br />
-                <span data-i18n="heroTitle2" class="text-brandCyan">PERFORMANCE.</span>
+              <h1 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight leading-[0.92] text-white uppercase">
+                <span data-i18n="heroTitle1">YOUR NEXT DRIVE</span><br />
+                <span data-i18n="heroTitle2" class="text-brandCyan">STARTS HERE.</span>
               </h1>
 
-              <p data-i18n="heroSubtitle" class="mt-5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                Israel's automotive community for enthusiasts, drivers, workshops, and makers. Discover vehicles and parts, build your garage, and connect through DeityDriver media.
+              <p data-i18n="heroSubtitle" class="mt-5 text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+                Find your people, show off your build, discover your next car, and get out on the road. Israel's automotive community starts here.
               </p>
 
               <div class="mt-8 flex flex-wrap items-center gap-3">
-                <button onclick="navigateTo('shop')" class="px-6 py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm sm:text-base tracking-wider uppercase transition-all shadow-lg shadow-yellow-500/10">
-                  <span data-i18n="heroCtaShop">EXPLORE PARTS SHOP</span> ↗
+                <button onclick="navigateTo('marketplace')" class="px-6 py-3.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-sm sm:text-base tracking-wider uppercase transition-all shadow-lg shadow-sky-500/10">
+                  <span data-i18n="heroCtaShop">FIND YOUR NEXT RIDE</span> ↗
                 </button>
-                <button onclick="openMemberModal('garage')" class="px-6 py-3.5 rounded-xl bg-surface hover:bg-elevated border border-brandCyan/40 text-brandCyan font-display font-bold text-sm sm:text-base tracking-wider uppercase transition-all">
-                  <span data-i18n="heroCtaGarage">MY GARAGE & PROFILE</span>
+                <button onclick="openMemberModal('garage')" class="px-6 py-3.5 rounded-xl bg-surface/90 hover:bg-elevated border border-white/25 text-white font-display font-bold text-sm sm:text-base tracking-wider uppercase transition-all">
+                  <span data-i18n="heroCtaGarage">SHOW YOUR GARAGE</span>
                 </button>
               </div>
             </div>
 
             <!-- Quick Vehicle Fitment Selector Card -->
             <div class="lg:col-span-5">
-              <div class="card-frame rounded-2xl p-6">
+              <div class="card-frame rounded-2xl p-6 backdrop-blur-xl bg-obsidian/85 border-white/20 shadow-2xl shadow-black/40">
                 <div class="flex items-center justify-between mb-3">
-                  <span data-i18n="quickFitEyebrow" class="font-mono text-xs text-brandGold font-bold uppercase tracking-wider">QUICK VEHICLE FITMENT</span>
+                  <span data-i18n="quickFitEyebrow" class="font-mono text-xs text-brandCyan font-bold uppercase tracking-wider">QUICK VEHICLE FITMENT</span>
                   <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-950 text-brandCyan border border-sky-400/30">OEM MATCH</span>
                 </div>
                 <p data-i18n="quickFitDesc" class="text-xs text-slate-400 mb-4">
@@ -315,8 +324,8 @@
                     <input type="text" id="quickMakeModel" required data-i18n-placeholder="phMakeModel" placeholder="e.g. Golf GTI / BMW 330i" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none text-xs text-white" />
                     <input type="text" id="quickYear" required data-i18n-placeholder="phYear" placeholder="Year (e.g. 2021)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none text-xs text-white" />
                   </div>
-                  <input type="text" id="quickPlate" data-i18n-placeholder="phPlate" placeholder="License Plate / VIN (Optional: 123-45-678)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none font-mono text-xs text-brandGold" />
-                  <button type="submit" data-i18n="quickFitBtn" class="w-full py-3 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/40 text-brandGold font-display font-bold text-xs tracking-wider uppercase transition-colors">
+                  <input type="text" id="quickPlate" data-i18n-placeholder="phPlate" placeholder="License Plate / VIN (Optional: 123-45-678)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/20 focus:border-brandCyan focus:outline-none font-mono text-xs text-brandCyan" />
+                  <button type="submit" data-i18n="quickFitBtn" class="w-full py-3 rounded-xl bg-elevated hover:bg-slate-800 border border-brandCyan/40 text-brandCyan font-display font-bold text-xs tracking-wider uppercase transition-colors">
                     SAVE TO MY GARAGE & FIND PARTS ↗
                   </button>
                 </form>
@@ -326,29 +335,50 @@
         </div>
       </div>
 
+      <div class="bg-obsidian border-b border-sky-400/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-2 lg:grid-cols-4 gap-y-4 gap-x-6">
+          <button onclick="openMemberModal('garage')" class="text-start group">
+            <span class="block font-mono text-[9px] text-brandCyan uppercase tracking-widest" data-i18n="communityLink1Eyebrow">YOUR PEOPLE</span>
+            <span class="block mt-1 text-xs sm:text-sm font-bold text-white group-hover:text-brandCyan" data-i18n="communityLink1">Drivers & builders</span>
+          </button>
+          <button onclick="navigateTo('marketplace')" class="text-start group">
+            <span class="block font-mono text-[9px] text-brandCyan uppercase tracking-widest" data-i18n="communityLink2Eyebrow">THE NEXT RIDE</span>
+            <span class="block mt-1 text-xs sm:text-sm font-bold text-white group-hover:text-brandCyan" data-i18n="communityLink2">Cars & marketplace</span>
+          </button>
+          <button onclick="navigateTo('partnerships')" class="text-start group">
+            <span class="block font-mono text-[9px] text-brandCyan uppercase tracking-widest" data-i18n="communityLink3Eyebrow">BUILT TOGETHER</span>
+            <span class="block mt-1 text-xs sm:text-sm font-bold text-white group-hover:text-brandCyan" data-i18n="communityLink3">Local garages & clubs</span>
+          </button>
+          <button onclick="navigateTo('media')" class="text-start group">
+            <span class="block font-mono text-[9px] text-brandCyan uppercase tracking-widest" data-i18n="communityLink4Eyebrow">FROM THE SCENE</span>
+            <span class="block mt-1 text-xs sm:text-sm font-bold text-white group-hover:text-brandCyan" data-i18n="communityLink4">Builds, meets & stories</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Ecosystem Pillars Grid -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
           <button onclick="navigateTo('shop')" class="card-frame rounded-2xl p-5 text-start group">
-            <span class="font-mono text-xs text-brandGold font-bold">01</span>
+            <span class="font-mono text-xs text-brandCyan font-bold">01</span>
             <h3 data-i18n="pillar1Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">ELECTRICAL & SPARES</h3>
             <p data-i18n="pillar1Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Alternators, sensors, ignition coils, AGM batteries & OEM service kits.</p>
           </button>
 
           <button onclick="navigateTo('marketplace')" class="card-frame rounded-2xl p-5 text-start group">
-            <span class="font-mono text-xs text-brandGold font-bold">02</span>
+            <span class="font-mono text-xs text-brandCyan font-bold">02</span>
             <h3 data-i18n="pillar2Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">VEHICLE MARKETPLACE</h3>
             <p data-i18n="pillar2Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Verified enthusiast cars, member listings & cross-border import sourcing.</p>
           </button>
 
           <button onclick="navigateTo('partnerships')" class="card-frame rounded-2xl p-5 text-start group">
-            <span class="font-mono text-xs text-brandGold font-bold">03</span>
+            <span class="font-mono text-xs text-brandCyan font-bold">03</span>
             <h3 data-i18n="pillar3Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">COLLABORATIONS & B2B</h3>
             <p data-i18n="pillar3Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Partner workshops, OEM suppliers, automotive clubs & creator alliances.</p>
           </button>
 
           <button onclick="navigateTo('media')" class="card-frame rounded-2xl p-5 text-start group">
-            <span class="font-mono text-xs text-brandGold font-bold">04</span>
+            <span class="font-mono text-xs text-brandCyan font-bold">04</span>
             <h3 data-i18n="pillar4Title" class="font-display font-bold text-xl text-white group-hover:text-brandCyan uppercase mt-2">DEITYDRIVER MEDIA</h3>
             <p data-i18n="pillar4Desc" class="text-xs text-slate-400 mt-1.5 leading-relaxed">Original technical builds, telemetry breakdowns, podcasts & galleries.</p>
           </button>
@@ -357,7 +387,7 @@
         <!-- Featured Shop Preview -->
         <div class="flex items-end justify-between gap-4 mb-6">
           <div>
-            <span class="font-mono text-xs text-brandGold uppercase tracking-widest font-bold" data-i18n="homeShopEyebrow">FEATURED INVENTORY</span>
+            <span class="font-mono text-xs text-brandCyan uppercase tracking-widest font-bold" data-i18n="homeShopEyebrow">FEATURED INVENTORY</span>
             <h2 class="font-display font-bold text-2xl sm:text-4xl text-white uppercase mt-1" data-i18n="homeShopHeading">High-Demand Electrical & Service Parts</h2>
           </div>
           <button onclick="navigateTo('shop')" class="text-xs font-mono text-brandCyan font-bold uppercase hover:underline shrink-0" data-i18n="viewAllPartsLink">Full Catalogue ↗</button>
@@ -373,7 +403,7 @@
               Join the ISRAEL-MOTORS League as an approved installation workshop, OEM parts distributor, or DeityDriver media collaborator.
             </p>
           </div>
-          <button onclick="navigateTo('partnerships')" class="shrink-0 px-6 py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider" data-i18n="collabBannerBtn">
+          <button onclick="navigateTo('partnerships')" class="shrink-0 px-6 py-3.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-sm uppercase tracking-wider" data-i18n="collabBannerBtn">
             EXPLORE PARTNERSHIPS ↗
           </button>
         </div>
@@ -387,8 +417,8 @@
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
         <div>
           <div class="flex items-center gap-2.5 mb-2">
-            <span class="w-6 h-0.5 bg-brandGold inline-block"></span>
-            <span data-i18n="shopEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandGold uppercase font-bold">SHOP & SUPPLY</span>
+            <span class="w-6 h-0.5 bg-brandCyan inline-block"></span>
+            <span data-i18n="shopEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandCyan uppercase font-bold">SHOP & SUPPLY</span>
           </div>
           <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-none">
             <span data-i18n="shopHeading1">Built for the</span>
@@ -452,7 +482,7 @@
         </p>
         <div class="flex flex-wrap justify-center gap-3">
           <button onclick="resetShopFilters()" data-i18n="resetFiltersBtn" class="px-5 py-2.5 rounded-xl bg-elevated hover:bg-slate-800 text-xs font-bold uppercase text-white">Reset Filters</button>
-          <button onclick="openEnquiryModal('OEM / VIN Part Quote')" data-i18n="requestPartBtn" class="px-5 py-2.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian text-xs font-bold uppercase">Request Part Quote</button>
+          <button onclick="openEnquiryModal('OEM / VIN Part Quote')" data-i18n="requestPartBtn" class="px-5 py-2.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian text-xs font-bold uppercase">Request Part Quote</button>
         </div>
       </div>
     </section>
@@ -474,7 +504,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="openListVehicleModal()" class="px-5 py-3 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="listVehicleCta">
+          <button onclick="openListVehicleModal()" class="px-5 py-3 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="listVehicleCta">
             + List Your Vehicle
           </button>
           <button onclick="openEnquiryModal('Cross-Border Import / Export Sourcing')" class="px-5 py-3 rounded-xl bg-surface hover:bg-elevated border border-brandCyan/40 text-brandCyan font-display font-bold text-xs sm:text-sm uppercase tracking-wider" data-i18n="importBtnCta">
@@ -489,15 +519,15 @@
       <!-- Cross-Border Import & Export Trade Card -->
       <div class="card-frame rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="max-w-2xl">
-          <span class="font-mono text-xs text-brandGold font-bold tracking-widest">02 // IMPORT & EXPORT DESK</span>
-          <h3 data-i18n="tradeTitle" class="font-display font-bold text-2xl sm:text-3xl text-brandGold uppercase mt-1">
+          <span class="font-mono text-xs text-brandCyan font-bold tracking-widest">02 // IMPORT & EXPORT DESK</span>
+          <h3 data-i18n="tradeTitle" class="font-display font-bold text-2xl sm:text-3xl text-brandCyan uppercase mt-1">
             CROSS-BORDER VEHICLE & PARTS SOURCING
           </h3>
           <p data-i18n="tradeDesc" class="text-sm text-slate-300 mt-2 leading-relaxed">
             Direct procurement of collector vehicles, homologated performance assemblies, and rare OEM electronics from Germany, Japan, and North America into Israel.
           </p>
         </div>
-        <button onclick="openEnquiryModal('Cross-Border Import / Export Sourcing')" data-i18n="tradeCta" class="shrink-0 px-6 py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/50 text-brandGold font-display font-bold text-sm uppercase tracking-wider">
+        <button onclick="openEnquiryModal('Cross-Border Import / Export Sourcing')" data-i18n="tradeCta" class="shrink-0 px-6 py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandCyan/50 text-brandCyan font-display font-bold text-sm uppercase tracking-wider">
           OPEN TRADE ENQUIRY ↗
         </button>
       </div>
@@ -530,7 +560,7 @@
           <div class="w-0 h-0 border-t-[22px] border-t-transparent border-s-[38px] border-s-sky-400/15 border-b-[22px] border-b-transparent ms-3"></div>
         </div>
         <div class="relative z-10 max-w-xl">
-          <span class="font-mono text-xs tracking-[0.16em] text-brandGold uppercase font-bold">ISRAEL-MOTORS × DEITYDRIVER</span>
+          <span class="font-mono text-xs tracking-[0.16em] text-brandCyan uppercase font-bold">ISRAEL-MOTORS × DEITYDRIVER</span>
           <h3 data-i18n="motionTitle" class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-none mt-2">
             THE WORLD IN MOTION.
           </h3>
@@ -553,8 +583,8 @@
     <section id="view-partnerships" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div class="max-w-3xl mb-10">
         <div class="flex items-center gap-2.5 mb-2">
-          <span class="w-6 h-0.5 bg-brandGold inline-block"></span>
-          <span data-i18n="partEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandGold uppercase font-bold">COLLABORATIONS & ALLIANCES</span>
+          <span class="w-6 h-0.5 bg-brandCyan inline-block"></span>
+          <span data-i18n="partEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandCyan uppercase font-bold">COLLABORATIONS & ALLIANCES</span>
         </div>
         <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase leading-tight">
           <span data-i18n="partHeading1">Build & Scale With</span>
@@ -579,12 +609,12 @@
               Receive direct customer installation referrals when shoppers order alternators, ECUs, or brake kits, plus wholesale trade discounts on stocked OEM parts.
             </p>
             <ul class="mt-4 space-y-2 text-xs text-slate-300 font-mono">
-              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track1B1">Priority Trade Pricing & Same-Day Dispatch</span></li>
-              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track1B2">Verified Workshop Badge in Directory</span></li>
-              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track1B3">Direct Buyer Fitment & Installation Leads</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track1B1">Priority Trade Pricing & Same-Day Dispatch</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track1B2">Verified Workshop Badge in Directory</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track1B3">Direct Buyer Fitment & Installation Leads</span></li>
             </ul>
           </div>
-          <button onclick="openPartnerApplyModal('Workshop / Auto-Electrician')" data-i18n="applyTrackBtn" class="mt-6 w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs tracking-wider uppercase transition-colors">
+          <button onclick="openPartnerApplyModal('Workshop / Auto-Electrician')" data-i18n="applyTrackBtn" class="mt-6 w-full py-3.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs tracking-wider uppercase transition-colors">
             APPLY AS WORKSHOP PARTNER ↗
           </button>
         </div>
@@ -615,20 +645,20 @@
         <div class="card-frame rounded-2xl p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-xs font-bold text-brandGold">TRACK 03 // CULTURE & MEDIA</span>
-              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-yellow-950/60 text-brandGold border border-brandGold/30">DEITYDRIVER</span>
+              <span class="font-mono text-xs font-bold text-brandCyan">TRACK 03 // CULTURE & MEDIA</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-sky-950/60 text-brandCyan border border-brandCyan/30">DEITYDRIVER</span>
             </div>
             <h3 data-i18n="track3Title" class="font-display font-bold text-2xl text-white uppercase">Creators, Car Clubs & Event Sponsors</h3>
             <p data-i18n="track3Desc" class="text-xs sm:text-sm text-slate-400 mt-2.5 leading-relaxed">
               Co-produce technical video features, host track-day meets, or sponsor DeityDriver series with full creator attribution and affiliate revenue sharing.
             </p>
             <ul class="mt-4 space-y-2 text-xs text-slate-300 font-mono">
-              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track3B1">Featured Distribution on DeityDriver Hub</span></li>
-              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track3B2">Co-Branded Meets & Club Parts Discounts</span></li>
-              <li class="flex items-center gap-2"><span class="text-brandGold">✓</span> <span data-i18n="track3B3">Custom Affiliate Gear & Merch Drops</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track3B1">Featured Distribution on DeityDriver Hub</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track3B2">Co-Branded Meets & Club Parts Discounts</span></li>
+              <li class="flex items-center gap-2"><span class="text-brandCyan">✓</span> <span data-i18n="track3B3">Custom Affiliate Gear & Merch Drops</span></li>
             </ul>
           </div>
-          <button onclick="openPartnerApplyModal('Creator / Car Club / Sponsor')" data-i18n="applyCreatorBtn" class="mt-6 w-full py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/45 text-brandGold font-display font-bold text-xs tracking-wider uppercase transition-colors">
+          <button onclick="openPartnerApplyModal('Creator / Car Club / Sponsor')" data-i18n="applyCreatorBtn" class="mt-6 w-full py-3.5 rounded-xl bg-elevated hover:bg-slate-800 border border-brandCyan/45 text-brandCyan font-display font-bold text-xs tracking-wider uppercase transition-colors">
             PITCH MEDIA COLLABORATION ↗
           </button>
         </div>
@@ -652,7 +682,7 @@
   <footer class="border-t border-sky-400/15 bg-surface py-10 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
-        <div class="font-display font-bold text-brandGold tracking-wider text-lg">ISRAEL-MOTORS</div>
+        <div class="font-display font-bold text-brandCyan tracking-wider text-lg">ISRAEL-MOTORS</div>
         <div data-i18n="brandMotto" class="font-mono text-[11px] text-slate-400 mt-1">SUPREME DRIVING FORCE LEAGUE</div>
       </div>
       <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-slate-300">
@@ -661,7 +691,7 @@
         <button onclick="navigateTo('marketplace')" data-i18n="navMarket" class="hover:text-brandCyan">Marketplace</button>
         <button onclick="navigateTo('media')" data-i18n="navMedia" class="hover:text-brandCyan">Media</button>
         <button onclick="navigateTo('partnerships')" data-i18n="navPartners" class="hover:text-brandCyan">Partnerships</button>
-        <button onclick="openMemberModal('garage')" data-i18n="memberBtnGuest" class="text-brandGold hover:underline">Member</button>
+        <button onclick="openMemberModal('garage')" data-i18n="memberBtnGuest" class="text-brandCyan hover:underline">Member</button>
       </div>
     </div>
   </footer>
@@ -680,7 +710,7 @@
           </div>
           <div>
             <h3 id="modalMemberName" class="font-display font-bold text-xl text-white uppercase">Member Garage & Profile</h3>
-            <p id="modalMemberRole" class="font-mono text-[11px] text-brandGold uppercase">GUEST SESSION • SAVED LOCALLY</p>
+            <p id="modalMemberRole" class="font-mono text-[11px] text-brandCyan uppercase">GUEST SESSION • SAVED LOCALLY</p>
           </div>
         </div>
         <button onclick="closeModal('memberModal')" class="p-2 rounded-xl bg-surface text-slate-400 hover:text-white border border-sky-400/20">✕</button>
@@ -703,8 +733,8 @@
             <form onsubmit="handleAddGarageCar(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input type="text" id="garageCarModel" required data-i18n-placeholder="phMakeModel" placeholder="Make & Model (e.g. Audi S3)" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
               <input type="text" id="garageCarYear" required data-i18n-placeholder="phYear" placeholder="Year (e.g. 2020)" dir="ltr" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
-              <input type="text" id="garageCarPlate" data-i18n-placeholder="phPlateShort" placeholder="Plate / VIN" dir="ltr" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 font-mono text-xs text-brandGold focus:border-brandCyan focus:outline-none" />
-              <button type="submit" data-i18n="saveCarBtn" class="sm:col-span-3 py-2.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
+              <input type="text" id="garageCarPlate" data-i18n-placeholder="phPlateShort" placeholder="Plate / VIN" dir="ltr" class="px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 font-mono text-xs text-brandCyan focus:border-brandCyan focus:outline-none" />
+              <button type="submit" data-i18n="saveCarBtn" class="sm:col-span-3 py-2.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
                 Save Vehicle & Set Active Fitment
               </button>
             </form>
@@ -716,7 +746,7 @@
         <!-- TAB B: MY LISTINGS, APPLICATIONS & ORDER HISTORY -->
         <div id="mtab-activity" class="member-tab-panel hidden space-y-4">
           <div>
-            <h4 data-i18n="myListingsSub" class="font-mono text-xs text-brandGold uppercase font-bold mb-2">My Marketplace Vehicles & Partner Applications</h4>
+            <h4 data-i18n="myListingsSub" class="font-mono text-xs text-brandCyan uppercase font-bold mb-2">My Marketplace Vehicles & Partner Applications</h4>
             <div id="memberSubmissionsList" class="space-y-2"></div>
           </div>
           <div class="pt-3 border-t border-sky-400/15">
@@ -761,7 +791,7 @@
               </div>
 
               <div class="flex flex-wrap gap-2.5 pt-2">
-                <button type="submit" data-i18n="saveProfileBtn" class="flex-1 py-3 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
+                <button type="submit" data-i18n="saveProfileBtn" class="flex-1 py-3 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
                   Save Member Profile
                 </button>
                 <button type="button" onclick="signOutMember()" data-i18n="signOutBtn" class="px-4 py-3 rounded-xl bg-elevated hover:bg-slate-800 text-xs font-bold text-slate-300">
@@ -782,7 +812,7 @@
   <div id="listVehicleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
     <div class="bg-surface border border-sky-400/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
       <button onclick="closeModal('listVehicleModal')" class="absolute top-4 end-4 p-2 rounded-xl bg-obsidian text-slate-400 hover:text-white border border-sky-400/20">✕</button>
-      <span class="font-mono text-xs text-brandGold uppercase tracking-widest">COMMUNITY MARKETPLACE</span>
+      <span class="font-mono text-xs text-brandCyan uppercase tracking-widest">COMMUNITY MARKETPLACE</span>
       <h3 data-i18n="listModalTitle" class="font-display font-bold text-2xl text-white uppercase mt-1">Post Vehicle for Sale</h3>
       <form onsubmit="handleCreateVehicleListing(event)" class="space-y-3 mt-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -790,12 +820,12 @@
           <input type="text" id="newCarYear" required placeholder="Year (2021)" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
         </div>
         <div class="grid grid-cols-3 gap-2.5">
-          <input type="number" id="newCarPrice" required placeholder="Price ₪" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 font-mono text-xs text-brandGold focus:border-brandCyan focus:outline-none" />
+          <input type="number" id="newCarPrice" required placeholder="Price ₪" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 font-mono text-xs text-brandCyan focus:border-brandCyan focus:outline-none" />
           <input type="text" id="newCarHp" required placeholder="Power (290 HP)" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
           <input type="text" id="newCarKm" required placeholder="KM (45,000)" dir="ltr" class="px-3 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
         </div>
         <input type="text" id="newCarNotes" required placeholder="Specs, mods, service history, city..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
-        <button type="submit" data-i18n="publishListingBtn" class="w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider mt-1">
+        <button type="submit" data-i18n="publishListingBtn" class="w-full py-3.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-sm uppercase tracking-wider mt-1">
           PUBLISH TO MARKETPLACE ↗
         </button>
       </form>
@@ -813,7 +843,7 @@
       <form onsubmit="handlePartnerApplication(event)" class="space-y-3 mt-4">
         <div>
           <label class="block text-[11px] font-mono text-slate-400 mb-1">PARTNERSHIP TRACK</label>
-          <select id="partnerTrackSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-brandGold font-bold focus:border-brandCyan focus:outline-none">
+          <select id="partnerTrackSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-brandCyan font-bold focus:border-brandCyan focus:outline-none">
             <option value="Workshop / Auto-Electrician">Workshop / Auto-Electrician (B2B Installer)</option>
             <option value="Parts Supplier / Importer">Parts Supplier / Wholesaler / Importer</option>
             <option value="Creator / Car Club / Sponsor">Creator / Car Club / Event Sponsor</option>
@@ -825,7 +855,7 @@
         </div>
         <input type="tel" id="partnerPhone" required dir="ltr" placeholder="WhatsApp / Contact Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
         <textarea id="partnerPitch" rows="3" required placeholder="Tell us about your specialty, brands stocked, or collaboration idea..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none"></textarea>
-        <button type="submit" data-i18n="submitPartnerBtn" class="w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider">
+        <button type="submit" data-i18n="submitPartnerBtn" class="w-full py-3.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-sm uppercase tracking-wider">
           SUBMIT PARTNERSHIP APPLICATION ↗
         </button>
       </form>
@@ -853,7 +883,7 @@
           <input type="text" id="enqVehicle" placeholder="Car Model / Plate / VIN" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
           <input type="tel" id="enqPhone" required dir="ltr" placeholder="Phone / WhatsApp *" class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-sky-400/25 text-xs text-white focus:border-brandCyan focus:outline-none" />
         </div>
-        <button type="submit" data-i18n="sendEnquiryBtn" class="w-full py-3.5 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-sm uppercase tracking-wider">
+        <button type="submit" data-i18n="sendEnquiryBtn" class="w-full py-3.5 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-sm uppercase tracking-wider">
           SUBMIT REQUEST
         </button>
       </form>
@@ -870,7 +900,7 @@
       <div>
         <h3 class="font-display font-bold text-xl text-white uppercase flex items-center gap-2">
           <span data-i18n="cartDrawerTitle">Parts Order List</span>
-          <span id="drawerItemCount" class="font-mono text-xs px-2 py-0.5 rounded-full bg-brandGold text-obsidian font-bold">0</span>
+          <span id="drawerItemCount" class="font-mono text-xs px-2 py-0.5 rounded-full bg-brandCyan text-obsidian font-bold">0</span>
         </h3>
         <p data-i18n="cartDrawerSub" class="text-xs text-slate-400 mt-0.5">Fitment verified before payment • No card needed</p>
       </div>
@@ -907,7 +937,7 @@
           </div>
           <div>
             <label data-i18n="labelPlate" class="block text-[10px] font-mono text-slate-400 mb-1">LICENSE PLATE / VIN</label>
-            <input type="text" id="custPlate" dir="ltr" placeholder="123-45-678" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-sky-400/20 font-mono text-xs text-brandGold focus:border-brandCyan focus:outline-none" />
+            <input type="text" id="custPlate" dir="ltr" placeholder="123-45-678" class="w-full px-3 py-2 rounded-xl bg-obsidian border border-sky-400/20 font-mono text-xs text-brandCyan focus:border-brandCyan focus:outline-none" />
           </div>
         </div>
       </div>
@@ -931,20 +961,20 @@
     <div id="cartFooter" class="hidden p-5 border-t border-sky-400/20 bg-surface space-y-2.5">
       <div class="flex items-center justify-between">
         <span data-i18n="totalLabel" class="text-xs font-mono uppercase text-slate-400">Estimated Total (incl. VAT)</span>
-        <span id="cartSubtotal" class="font-mono font-bold text-xl text-brandGold" dir="ltr">₪0</span>
+        <span id="cartSubtotal" class="font-mono font-bold text-xl text-brandCyan" dir="ltr">₪0</span>
       </div>
       <button onclick="submitOrder('whatsapp')" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-display font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2">
         <span data-i18n="checkoutWaBtn">ORDER VIA WHATSAPP</span> <span>↗</span>
       </button>
-      <button onclick="submitOrder('bit')" data-i18n="checkoutBitBtn" class="w-full py-3 px-4 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian font-display font-bold text-xs tracking-wider uppercase">
+      <button onclick="submitOrder('bit')" data-i18n="checkoutBitBtn" class="w-full py-3 px-4 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs tracking-wider uppercase">
         REQUEST BIT / PAYBOX PAYMENT LINK
       </button>
     </div>
   </aside>
 
   <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-brandGold/60 text-white text-xs sm:text-sm font-semibold shadow-2xl">
-    <span class="w-2 h-2 rounded-full bg-brandGold"></span>
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-brandCyan/60 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-brandCyan"></span>
     <span id="toastText"></span>
   </div>
 
@@ -993,12 +1023,20 @@
         activeVehiclePrefix: 'ACTIVE GARAGE FITMENT:',
         viewMatchingParts: 'View Compatible Parts ↗',
         switchCarBtn: 'Switch',
-        heroEyebrow: 'SUPREME DRIVING FORCE LEAGUE',
-        heroTitle1: 'WHERE PASSION MEETS',
-        heroTitle2: 'PERFORMANCE.',
-        heroSubtitle: "Israel's automotive community for enthusiasts, drivers, workshops, and makers. Discover vehicles and parts, build your garage, and connect through DeityDriver media.",
-        heroCtaShop: 'EXPLORE PARTS SHOP',
-        heroCtaGarage: 'MY GARAGE & PROFILE',
+        heroEyebrow: "ISRAEL'S CAR CULTURE, CONNECTED",
+        heroTitle1: 'YOUR NEXT DRIVE',
+        heroTitle2: 'STARTS HERE.',
+        heroSubtitle: "Find your people, show off your build, discover your next car, and get out on the road. Israel's automotive community starts here.",
+        heroCtaShop: 'FIND YOUR NEXT RIDE',
+        heroCtaGarage: 'SHOW YOUR GARAGE',
+        communityLink1Eyebrow: 'YOUR PEOPLE',
+        communityLink1: 'Drivers & builders',
+        communityLink2Eyebrow: 'THE NEXT RIDE',
+        communityLink2: 'Cars & marketplace',
+        communityLink3Eyebrow: 'BUILT TOGETHER',
+        communityLink3: 'Local garages & clubs',
+        communityLink4Eyebrow: 'FROM THE SCENE',
+        communityLink4: 'Builds, meets & stories',
         quickFitEyebrow: 'QUICK VEHICLE FITMENT',
         quickFitDesc: 'Enter your car or Israeli license plate to save it to your private Member Garage and filter compatible electrical & service parts.',
         phMakeModel: 'e.g. Golf GTI / BMW 330i',
@@ -1125,12 +1163,20 @@
         activeVehiclePrefix: 'התאמה פעילה לרכב:',
         viewMatchingParts: 'הצג חלקים תואמים ↗',
         switchCarBtn: 'החלף',
-        heroEyebrow: 'ליגת הכוח העליון לנהיגה',
-        heroTitle1: 'שם שהתשוקה פוגשת',
-        heroTitle2: 'את הביצועים.',
-        heroSubtitle: 'קהילת הרכב והנהיגה של ישראל עבור חובבים, נהגים, מוסכים ויוצרים. גלו רכבים וחלפים, בנו את המוסך שלכם והתחברו לתוכן DeityDriver.',
-        heroCtaShop: 'לכניסה לחנות החלפים',
-        heroCtaGarage: 'המוסך שלי והפרופיל',
+        heroEyebrow: 'תרבות הרכב של ישראל, במקום אחד',
+        heroTitle1: 'הנסיעה הבאה',
+        heroTitle2: 'מתחילה כאן.',
+        heroSubtitle: 'מצאו את האנשים שלכם, הציגו את הרכב, גלו את הרכב הבא שלכם וצאו לדרך. קהילת הרכב של ישראל מתחילה כאן.',
+        heroCtaShop: 'מצאו את הרכב הבא',
+        heroCtaGarage: 'הציגו את המוסך שלכם',
+        communityLink1Eyebrow: 'האנשים שלכם',
+        communityLink1: 'נהגים ובונים',
+        communityLink2Eyebrow: 'הרכב הבא',
+        communityLink2: 'רכבים ולוח מכירה',
+        communityLink3Eyebrow: 'בונים ביחד',
+        communityLink3: 'מוסכים ומועדונים',
+        communityLink4Eyebrow: 'מהשטח',
+        communityLink4: 'פרויקטים, מפגשים וסיפורים',
         quickFitEyebrow: 'בדיקת התאמה מהירה לרכב',
         quickFitDesc: 'הזינו דגם רכב או מספר רישוי כדי לשמור אותו במוסך האישי ולסנן אוטומטית חלקי חשמל וחילוף תואמים.',
         phMakeModel: 'לדוגמה: גולף GTI / ב.מ.וו 330i',
@@ -1257,12 +1303,20 @@
         activeVehiclePrefix: 'تطابق فعال برای خودروی:',
         viewMatchingParts: 'مشاهده قطعات سازگار ↗',
         switchCarBtn: 'تغییر',
-        heroEyebrow: 'لیگ برترین نیروی رانندگی',
-        heroTitle1: 'جایی که اشتیاق',
-        heroTitle2: 'با عملکرد دیدار می‌کند.',
-        heroSubtitle: 'جامعه خودرویی اسرائیل برای علاقه‌مندان، رانندگان، تعمیرگاه‌ها و سازندگان. خودروها و قطعات را کشف کنید، گاراژ خود را بسازید و به محتوای DeityDriver بپیوندید.',
-        heroCtaShop: 'ورود به فروشگاه قطعات',
-        heroCtaGarage: 'گاراژ من و پروفایل',
+        heroEyebrow: 'فرهنگ خودرویی اسرائیل، در یک‌جا',
+        heroTitle1: 'ماجراجویی بعدی',
+        heroTitle2: 'از اینجا شروع می‌شود.',
+        heroSubtitle: 'با هم‌علاقه‌های خود آشنا شوید، خودروی خود را به نمایش بگذارید، ماشین بعدی‌تان را پیدا کنید و به جاده بزنید. جامعه خودرویی اسرائیل از اینجا آغاز می‌شود.',
+        heroCtaShop: 'خودروی بعدی را پیدا کنید',
+        heroCtaGarage: 'گاراژ خود را معرفی کنید',
+        communityLink1Eyebrow: 'آدم‌های شما',
+        communityLink1: 'رانندگان و سازندگان',
+        communityLink2Eyebrow: 'خودروی بعدی',
+        communityLink2: 'خودروها و بازار',
+        communityLink3Eyebrow: 'با هم می‌سازیم',
+        communityLink3: 'تعمیرگاه‌ها و باشگاه‌ها',
+        communityLink4Eyebrow: 'از دل جامعه',
+        communityLink4: 'پروژه‌ها، دورهمی‌ها و داستان‌ها',
         quickFitEyebrow: 'تطابق سریع قطعات با خودرو',
         quickFitDesc: 'مدل یا شماره پلاک خودرو را وارد کنید تا در گاراژ شخصی شما ذخیره شده و قطعات برقی و یدکی سازگار فیلتر شوند.',
         phMakeModel: 'مثلاً Golf GTI / BMW 330i',
@@ -1572,10 +1626,10 @@
       document.querySelectorAll('.nav-pill').forEach(btn => {
         const isCurrent = btn.getAttribute('data-nav') === viewId;
         if (isCurrent) {
-          btn.classList.add('bg-brandGold', 'text-obsidian');
+          btn.classList.add('bg-brandCyan', 'text-obsidian');
           btn.classList.remove('text-slate-300', 'hover:text-white', 'bg-surface');
         } else {
-          btn.classList.remove('bg-brandGold', 'text-obsidian');
+          btn.classList.remove('bg-brandCyan', 'text-obsidian');
           btn.classList.add('text-slate-300', 'hover:text-white');
         }
       });
@@ -1588,13 +1642,12 @@
       const html = document.documentElement;
       html.setAttribute('lang', lang);
       html.setAttribute('dir', (lang === 'he' || lang === 'fa') ? 'rtl' : 'ltr');
-
-      ['en', 'he', 'fa'].forEach(code => {
-        const btn = document.getElementById(`lang-${code}`);
-        btn.className = code === lang
-          ? 'shrink-0 flex items-center justify-center rounded bg-brandGold shadow-sm ring-1 ring-brandGold/50'
-          : 'shrink-0 flex items-center justify-center rounded text-slate-300 hover:bg-elevated hover:text-white';
-      });
+      document.getElementById('languageCurrent').textContent = {
+        en: 'ENGLISH',
+        he: 'עברית',
+        fa: 'فارسی'
+      }[lang];
+      document.getElementById('languageMenu').open = false;
 
       const dict = I18N[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1740,7 +1793,7 @@
               <span class="font-display font-bold text-base text-white">${car.model} (${car.year})</span>
               ${car.active ? '<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-950 text-brandCyan font-bold">ACTIVE</span>' : ''}
             </div>
-            <div class="font-mono text-xs text-brandGold mt-0.5" dir="ltr">${car.plate || 'No Plate / VIN saved'}</div>
+            <div class="font-mono text-xs text-brandCyan mt-0.5" dir="ltr">${car.plate || 'No Plate / VIN saved'}</div>
           </div>
           <div class="flex items-center gap-2">
             ${!car.active ? `<button onclick="setActiveGarageCar('${car.id}')" class="px-2.5 py-1.5 rounded-lg bg-elevated text-xs font-bold text-brandCyan">Set Active</button>` : ''}
@@ -1775,7 +1828,7 @@
       const ordEl = document.getElementById('memberOrdersList');
 
       const items = [
-        ...appState.customVehicles.map(v => `<div class="p-3 rounded-xl bg-obsidian border border-sky-400/15 text-xs flex justify-between"><span>🚗 <strong>${v.title.en}</strong> (${v.year})</span><span class="font-mono text-brandGold">₪${v.price.toLocaleString()}</span></div>`),
+        ...appState.customVehicles.map(v => `<div class="p-3 rounded-xl bg-obsidian border border-sky-400/15 text-xs flex justify-between"><span>🚗 <strong>${v.title.en}</strong> (${v.year})</span><span class="font-mono text-brandCyan">₪${v.price.toLocaleString()}</span></div>`),
         ...appState.partnerApplications.map(a => `<div class="p-3 rounded-xl bg-obsidian border border-sky-400/15 text-xs flex justify-between"><span>🤝 <strong>${a.org}</strong> (${a.track})</span><span class="font-mono text-brandCyan">PENDING REVIEW</span></div>`)
       ];
       subEl.innerHTML = items.length ? items.join('') : `<div class="text-xs text-slate-500">No vehicle listings or partnership applications submitted yet.</div>`;
@@ -1796,7 +1849,7 @@
       document.querySelectorAll('.member-tab').forEach(btn => {
         const active = btn.getAttribute('data-mtab') === tabName;
         btn.className = active
-          ? 'member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap bg-surface text-brandGold border-t border-x border-sky-400/20'
+          ? 'member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap bg-surface text-brandCyan border-t border-x border-sky-400/20'
           : 'member-tab px-4 py-2.5 rounded-t-xl text-xs font-bold uppercase whitespace-nowrap text-slate-400 hover:text-white';
       });
       document.querySelectorAll('.member-tab-panel').forEach(panel => panel.classList.add('hidden'));
@@ -1809,7 +1862,7 @@
      * ==========================================================================
      */
     function getPartIcon(type) {
-      const c = '#38BDF8', g = '#FACC15';
+      const c = '#38BDF8', g = c;
       const icons = {
         alternator: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="${c}" stroke-width="2"/><circle cx="24" cy="24" r="7" stroke="${g}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="2.5" fill="${g}"/></svg>`,
         spark: `<svg class="w-9 h-9" viewBox="0 0 48 48" fill="none"><path d="M21 6h6v6h-6zM18 12h12v10H18zM20 22h8v10h-8z" stroke="${c}" stroke-width="2"/><path d="M24 32v7M20 41h4v-2" stroke="${g}" stroke-width="2.2" stroke-linecap="round"/></svg>`,
@@ -1828,7 +1881,7 @@
       let badgeText = currentLang === 'he' ? 'במלאי' : currentLang === 'fa' ? 'موجود' : 'IN STOCK';
 
       if (p.supply === 'SUPPLIER') {
-        badgeStyle = 'bg-amber-950/80 text-amber-400 border-amber-500/30';
+        badgeStyle = 'bg-sky-950/80 text-brandCyan border-sky-400/30';
         badgeText = currentLang === 'he' ? 'ספק 48ש׳' : currentLang === 'fa' ? 'تأمین ۴۸س' : 'SUPPLIER 48H';
       } else if (p.supply === 'AFFILIATE') {
         badgeStyle = 'bg-sky-950/80 text-brandCyan border-sky-400/30';
@@ -1837,13 +1890,13 @@
 
       const actionBtn = p.supply === 'AFFILIATE'
         ? `<a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-brandCyan hover:bg-sky-300 text-obsidian text-xs font-bold uppercase tracking-wider transition-colors">${dict.partnerLinkBtn}</a>`
-        : `<button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-brandGold hover:bg-brandGoldHover text-obsidian text-xs font-bold uppercase tracking-wider transition-colors">${dict.addToCartBtn}</button>`;
+        : `<button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian text-xs font-bold uppercase tracking-wider transition-colors">${dict.addToCartBtn}</button>`;
 
       return `
         <article class="card-frame rounded-2xl p-5 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3.5">
-              <span class="font-mono text-[11px] font-bold text-brandGold tracking-wider">${p.brand}</span>
+              <span class="font-mono text-[11px] font-bold text-brandCyan tracking-wider">${p.brand}</span>
               <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-lg border ${badgeStyle}">${badgeText}</span>
             </div>
 
@@ -1862,7 +1915,7 @@
           </div>
 
           <div class="mt-5 pt-4 border-t border-sky-400/15 flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-xl text-brandGold" dir="ltr">₪${p.price.toLocaleString()}</span>
+            <span class="font-mono font-bold text-xl text-brandCyan" dir="ltr">₪${p.price.toLocaleString()}</span>
             <div class="flex items-center gap-2">
               <button onclick="openSpecModal('${p.id}')" class="px-3 py-2 rounded-xl bg-obsidian hover:bg-elevated border border-sky-400/25 text-xs font-semibold text-slate-200">${dict.specsBtn}</button>
               ${actionBtn}
@@ -1972,8 +2025,8 @@
             <div class="mt-3 font-mono text-[11px] text-slate-400">Seller: <span class="text-slate-200">${v.seller}</span></div>
           </div>
           <div class="mt-6 pt-4 border-t border-sky-400/15 flex items-center justify-between gap-2">
-            <span class="font-mono font-bold text-xl text-brandGold" dir="ltr">₪${Number(v.price).toLocaleString()}</span>
-            <button onclick="openEnquiryModal('Vehicle Inspection: ${v.title.en} (${v.year})')" class="px-3.5 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-brandGold/35 text-brandGold text-xs font-bold">
+            <span class="font-mono font-bold text-xl text-brandCyan" dir="ltr">₪${Number(v.price).toLocaleString()}</span>
+            <button onclick="openEnquiryModal('Vehicle Inspection: ${v.title.en} (${v.year})')" class="px-3.5 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-brandCyan/35 text-brandCyan text-xs font-bold">
               ${dict.enquireVehicleBtn}
             </button>
           </div>
@@ -2052,7 +2105,7 @@
             <p class="text-xs text-slate-400 mt-2.5 leading-relaxed">${m.desc[currentLang]}</p>
           </div>
           <div class="mt-5 pt-3 border-t border-sky-400/10 flex justify-end">
-            <button onclick="openEnquiryModal('Media Feature: ${m.title.en}')" class="font-mono text-xs text-brandGold font-bold hover:underline">↗</button>
+            <button onclick="openEnquiryModal('Media Feature: ${m.title.en}')" class="font-mono text-xs text-brandCyan font-bold hover:underline">↗</button>
           </div>
         </article>
       `).join('');
@@ -2162,7 +2215,7 @@
             <div class="min-w-0 flex-1">
               <div class="font-mono text-[10px] text-brandCyan" dir="ltr">${item.sku} • OEM ${item.oem}</div>
               <div class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">${title}</div>
-              <div class="font-mono text-xs text-brandGold font-bold mt-1" dir="ltr">₪${(item.price * item.qty).toLocaleString()}</div>
+              <div class="font-mono text-xs text-brandCyan font-bold mt-1" dir="ltr">₪${(item.price * item.qty).toLocaleString()}</div>
             </div>
             <div class="flex items-center gap-1.5 bg-obsidian border border-sky-400/20 rounded-lg p-1" dir="ltr">
               <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-md hover:bg-elevated text-slate-300 font-bold">-</button>
@@ -2265,14 +2318,14 @@ Payment: Bit / PayBox / Transfer after fitment check`;
       `).join('');
 
       document.getElementById('specModalContent').innerHTML = `
-        <div class="font-mono text-xs text-brandGold font-bold mb-1">${p.brand} • OEM ${p.oem}</div>
+        <div class="font-mono text-xs text-brandCyan font-bold mb-1">${p.brand} • OEM ${p.oem}</div>
         <h3 class="font-display font-bold text-2xl text-white mb-4">${p.title[currentLang]}</h3>
         <div class="mb-5">${rows}</div>
         <div class="flex items-center justify-between">
-          <span class="font-mono font-bold text-2xl text-brandGold" dir="ltr">₪${p.price.toLocaleString()}</span>
+          <span class="font-mono font-bold text-2xl text-brandCyan" dir="ltr">₪${p.price.toLocaleString()}</span>
           ${p.supply === 'AFFILIATE'
             ? `<a href="${p.affiliateUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-brandCyan text-obsidian font-bold text-xs uppercase">${dict.partnerLinkBtn}</a>`
-            : `<button onclick="addToCart('${p.id}'); closeModal('specModal');" class="px-5 py-3 rounded-xl bg-brandGold text-obsidian font-bold text-xs uppercase">${dict.addToCartBtn}</button>`
+            : `<button onclick="addToCart('${p.id}'); closeModal('specModal');" class="px-5 py-3 rounded-xl bg-brandCyan text-obsidian font-bold text-xs uppercase">${dict.addToCartBtn}</button>`
           }
         </div>
       `;
