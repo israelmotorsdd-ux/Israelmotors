@@ -73,6 +73,26 @@
       display: none;
     }
 
+    .engine-start-button {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 100%);
+      box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.28), 0 8px 28px rgba(14, 165, 233, 0.16);
+    }
+
+    .engine-start-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 48%, transparent 72%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+    }
+
+    .engine-start-button:hover::before {
+      transform: translateX(120%);
+    }
+
     .community-hero {
       background-image:
         linear-gradient(90deg, rgba(7, 9, 13, 0.97) 0%, rgba(7, 9, 13, 0.88) 45%, rgba(7, 9, 13, 0.48) 100%),
@@ -146,7 +166,7 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between min-h-[76px] py-2.5 gap-3">
 
-        <!-- Brand, language selector, and site title -->
+        <!-- Brand, language selector, and official slogan -->
         <div class="flex items-center gap-2.5 sm:gap-3 text-start group min-w-0">
           <button onclick="navigateTo('home')" aria-label="ISRAEL-MOTORS home" class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sky-950/50 border border-sky-400/40 group-hover:border-brandCyan transition-colors flex items-center justify-center shadow-inner shadow-sky-500/10">
             <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -171,30 +191,22 @@
             <button onclick="navigateTo('home')" class="block max-w-full font-display font-bold text-brandCyan tracking-[0.08em] text-lg sm:text-2xl leading-none truncate drop-shadow-[0_0_12px_rgba(56,189,248,0.22)]">
               ISRAEL-MOTORS
             </button>
+            <span class="hidden sm:block mt-1 text-[8px] leading-none font-mono tracking-[0.16em] text-slate-400 uppercase">
+              The Supreme Driving Force League
+            </span>
           </div>
         </div>
-
-        <!-- Desktop 5-Page Navigation Tabs -->
-        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 bg-surface/90 border border-sky-400/15 p-1 rounded-2xl">
-          <button onclick="navigateTo('home')" data-nav="home" data-i18n="navHome" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Home</button>
-          <button onclick="navigateTo('shop')" data-nav="shop" data-i18n="navShop" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Shop</button>
-          <button onclick="navigateTo('marketplace')" data-nav="marketplace" data-i18n="navMarket" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Marketplace</button>
-          <button onclick="navigateTo('media')" data-nav="media" data-i18n="navMedia" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Media</button>
-          <button onclick="navigateTo('partnerships')" data-nav="partnerships" data-i18n="navPartners" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Partnerships</button>
-        </nav>
-
-        <!-- Right Utility Controls: Member Garage | Parts Cart | Mobile Menu -->
+        <!-- Right Utility Controls: Engine Start / Profile | Parts Cart | Navigation -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-
-          <!-- Private Member Profile / Garage Button -->
           <button
-            onclick="openMemberModal('garage')"
+            id="engineStartButton"
+            onclick="openEngineStart()"
             aria-label="Member Profile & Garage"
-            class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-surface hover:bg-elevated border border-sky-400/25 hover:border-brandCyan/60 transition-all text-xs font-bold text-slate-200">
+            class="engine-start-button relative flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-obsidian transition-all text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.12em]">
             <span id="headerMemberAvatar" class="w-6 h-6 rounded-lg bg-sky-950 border border-brandCyan/40 text-brandCyan font-mono text-[11px] flex items-center justify-center font-bold">
-              +
+              ▶
             </span>
-            <span id="headerMemberLabel" data-i18n="memberBtnGuest" class="hidden sm:inline max-w-[96px] truncate">Member</span>
+            <span id="headerMemberLabel" data-i18n="engineStartGuest" class="hidden xs:inline sm:inline max-w-[120px] truncate">Engine Start</span>
           </button>
 
           <!-- Parts Cart Trigger -->
@@ -210,11 +222,11 @@
             </span>
           </button>
 
-          <!-- Mobile Drawer Button -->
+          <!-- Hamburger Navigation -->
           <button
             onclick="toggleMobileMenu()"
-            aria-label="Toggle Mobile Navigation"
-            class="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-sky-400/25 text-white">
+            aria-label="Toggle Navigation"
+            class="flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-sky-400/25 text-white">
             <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
@@ -225,18 +237,17 @@
         </div>
       </div>
 
-      <!-- Mobile Quick-Tab Strip (Always accessible on phones) -->
-      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5">
-        <button onclick="navigateTo('home')" data-nav="home" data-i18n="navHome" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Home</button>
-        <button onclick="navigateTo('shop')" data-nav="shop" data-i18n="navShop" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Shop</button>
-        <button onclick="navigateTo('marketplace')" data-nav="marketplace" data-i18n="navMarket" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Marketplace</button>
-        <button onclick="navigateTo('media')" data-nav="media" data-i18n="navMedia" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Media</button>
-        <button onclick="navigateTo('partnerships')" data-nav="partnerships" data-i18n="navPartners" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-bold uppercase whitespace-nowrap">Partnerships</button>
-      </div>
     </div>
 
     <!-- Collapsible Mobile Drawer (Extra Shortcuts) -->
-    <div id="mobileMenuDrawer" class="hidden lg:hidden bg-surface border-b border-sky-400/20 px-4 py-4 space-y-2">
+    <div id="mobileMenuDrawer" class="hidden bg-surface border-b border-sky-400/20 px-4 py-4">
+      <nav aria-label="Primary Navigation" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3">
+        <button onclick="toggleMobileMenu(false); navigateTo('home')" data-i18n="navHome" class="px-3 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-xs font-bold uppercase">Home</button>
+        <button onclick="toggleMobileMenu(false); navigateTo('shop')" data-i18n="navShop" class="px-3 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-xs font-bold uppercase">Shop</button>
+        <button onclick="toggleMobileMenu(false); navigateTo('marketplace')" data-i18n="navMarket" class="px-3 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-xs font-bold uppercase">Marketplace</button>
+        <button onclick="toggleMobileMenu(false); navigateTo('media')" data-i18n="navMedia" class="px-3 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-xs font-bold uppercase">Media</button>
+        <button onclick="toggleMobileMenu(false); navigateTo('partnerships')" data-i18n="navPartners" class="px-3 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-xs font-bold uppercase">Partnerships</button>
+      </nav>
       <button onclick="toggleMobileMenu(false); openMemberModal('garage')" class="w-full text-start px-4 py-3 rounded-xl bg-obsidian border border-sky-400/20 text-brandCyan text-xs font-bold uppercase" data-i18n="drawerGarage">
         My Garage & Member Profile
       </button>
@@ -1017,6 +1028,8 @@
         navMedia: 'Media',
         navPartners: 'Partnerships',
         memberBtnGuest: 'Member',
+        engineStartGuest: 'Engine Start',
+        engineStartProfile: 'My Garage',
         drawerGarage: 'My Garage & Member Profile',
         drawerListCar: '+ List a Vehicle on Marketplace',
         drawerPartner: 'Apply for Collaboration / Partnership',
@@ -1157,6 +1170,8 @@
         navMedia: 'מדיה',
         navPartners: 'שיתופי פעולה',
         memberBtnGuest: 'אזור אישי',
+        engineStartGuest: 'הפעל מנוע',
+        engineStartProfile: 'המוסך שלי',
         drawerGarage: 'המוסך שלי ופרופיל חבר',
         drawerListCar: '+ פרסום רכב בלוח המכירה',
         drawerPartner: 'הגשת בקשה לשיתוף פעולה',
@@ -1297,6 +1312,8 @@
         navMedia: 'رسانه',
         navPartners: 'همکاری‌ها',
         memberBtnGuest: 'پروفایل من',
+        engineStartGuest: 'استارت موتور',
+        engineStartProfile: 'گاراژ من',
         drawerGarage: 'گاراژ من و پروفایل کاربری',
         drawerListCar: '+ ثبت آگهی فروش خودرو',
         drawerPartner: 'درخواست همکاری و شراکت تجاری',
@@ -1684,10 +1701,16 @@
       const hasName = p.name && p.name.trim().length > 0;
       const initials = hasName
         ? p.name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
-        : '+';
+        : '▶';
 
       document.getElementById('headerMemberAvatar').textContent = initials;
-      document.getElementById('headerMemberLabel').textContent = hasName ? p.name : I18N[currentLang].memberBtnGuest;
+      document.getElementById('headerMemberLabel').textContent = hasName
+        ? I18N[currentLang].engineStartProfile
+        : I18N[currentLang].engineStartGuest;
+      document.getElementById('engineStartButton').setAttribute(
+        'aria-label',
+        hasName ? I18N[currentLang].engineStartProfile : I18N[currentLang].engineStartGuest
+      );
       document.getElementById('modalAvatarBadge').textContent = hasName ? initials : 'IM';
       document.getElementById('modalMemberName').textContent = hasName ? p.name : 'Member Garage & Profile';
       document.getElementById('modalMemberRole').textContent = `${p.role.toUpperCase()} • ${appState.garage.length} VEHICLE(S)`;
@@ -1843,6 +1866,11 @@
       const m = document.getElementById('memberModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
+    }
+
+    function openEngineStart() {
+      const hasName = appState.profile.name && appState.profile.name.trim().length > 0;
+      openMemberModal(hasName ? 'garage' : 'account');
     }
 
     function switchMemberTab(tabName) {
