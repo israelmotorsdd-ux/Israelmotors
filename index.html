@@ -76,21 +76,18 @@
     .engine-start-button {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 100%);
-      box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.28), 0 8px 28px rgba(14, 165, 233, 0.16);
+      background: transparent;
+      box-shadow: none;
+      transition: transform 0.2s ease;
     }
 
-    .engine-start-button::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 48%, transparent 72%);
-      transform: translateX(-120%);
-      transition: transform 0.55s ease;
+    .engine-start-button:hover {
+      transform: translateY(-1px);
     }
 
-    .engine-start-button:hover::before {
-      transform: translateX(120%);
+    .engine-start-button:focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 3px;
     }
 
     .community-hero {
@@ -202,11 +199,8 @@
             id="engineStartButton"
             onclick="openEngineStart()"
             aria-label="Member Profile & Garage"
-            class="engine-start-button relative flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-obsidian transition-all text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.12em]">
-            <span id="headerMemberAvatar" class="w-6 h-6 rounded-lg bg-sky-950 border border-brandCyan/40 text-brandCyan flex items-center justify-center font-bold">
-              <svg aria-hidden="true" width="16" height="16" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 5.6a9 9 0 1 1-12.8 0"/></svg>
-            </span>
-            <span id="headerMemberLabel" data-i18n="engineStartGuest" class="hidden sm:inline max-w-[120px] truncate">Engine Start</span>
+            class="engine-start-button relative flex h-12 w-12 items-center justify-center rounded-full p-0 sm:h-14 sm:w-14">
+            <img id="engineStateImage" src="./assets/engine-start.png" alt="Engine Start" class="block h-full w-full rounded-full object-contain">
           </button>
 
           <!-- Parts Cart Trigger -->
@@ -1832,19 +1826,19 @@
     function syncMemberUI() {
       const p = appState.profile;
       const hasName = p.name && p.name.trim().length > 0;
+      const isSignedIn = Boolean(authenticatedUser);
       const initials = hasName
         ? p.name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
         : '▶';
 
-      document.getElementById('headerMemberAvatar').innerHTML = hasName
-        ? initials
-        : '<svg aria-hidden="true" width="16" height="16" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 5.6a9 9 0 1 1-12.8 0"/></svg>';
-      document.getElementById('headerMemberLabel').textContent = hasName
-        ? I18N[currentLang].engineStartProfile
-        : I18N[currentLang].engineStartGuest;
+      const engineStateImage = document.getElementById('engineStateImage');
+      engineStateImage.src = isSignedIn
+        ? './assets/engine-stop.png'
+        : './assets/engine-start.png';
+      engineStateImage.alt = isSignedIn ? 'Engine Stop' : 'Engine Start';
       document.getElementById('engineStartButton').setAttribute(
         'aria-label',
-        hasName ? I18N[currentLang].engineStartProfile : I18N[currentLang].engineStartGuest
+        isSignedIn ? I18N[currentLang].engineStartProfile : I18N[currentLang].engineStartGuest
       );
       document.getElementById('modalAvatarBadge').textContent = hasName ? initials : 'IM';
       document.getElementById('modalMemberName').textContent = hasName ? p.name : 'Member Garage & Profile';
