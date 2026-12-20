@@ -773,6 +773,9 @@
               Create your free ISRAEL-MOTORS member profile to personalize your garage, list cars on the marketplace, and collaborate as a workshop, supplier, or creator.
             </p>
             <form onsubmit="handleSaveProfile(event)" class="space-y-3">
+              <p id="authStatus" role="status" aria-live="polite" class="rounded-lg border border-sky-400/15 bg-surface px-3 py-2 text-xs text-slate-300">
+                Sign in or create an account to sync your garage across devices.
+              </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label data-i18n="labelName" class="block text-[11px] font-mono text-slate-400 mb-1">DISPLAY NAME / HANDLE *</label>
@@ -787,7 +790,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label data-i18n="labelEmail" class="block text-[11px] font-mono text-slate-400 mb-1">EMAIL (FOR CLOUD SYNC)</label>
-                  <input type="email" id="profEmail" dir="ltr" placeholder="driver@example.com" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+                  <input type="email" id="profEmail" dir="ltr" autocomplete="email" required placeholder="driver@example.com" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
                 </div>
                 <div>
                   <label data-i18n="labelRole" class="block text-[11px] font-mono text-slate-400 mb-1">MEMBER ROLE</label>
@@ -801,12 +804,25 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap gap-2.5 pt-2">
+              <div id="authPasswordWrap">
+                <label for="profPassword" data-i18n="authPasswordLabel" class="block text-[11px] font-mono text-slate-400 mb-1">PASSWORD</label>
+                <input type="password" id="profPassword" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-sky-400/20 text-xs text-white focus:border-brandCyan focus:outline-none" />
+              </div>
+
+              <div id="authActions" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                <button type="button" onclick="authenticateMember('create')" data-i18n="authCreateAccountBtn" class="py-3 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
+                  Create Account
+                </button>
+                <button type="button" onclick="authenticateMember('sign-in')" data-i18n="authSignInBtn" class="py-3 rounded-xl bg-elevated hover:bg-slate-800 border border-sky-400/25 text-white font-display font-bold text-xs uppercase tracking-wider">
+                  Sign In
+                </button>
+              </div>
+              <div id="profileActions" class="hidden flex-wrap gap-2.5 pt-2">
                 <button type="submit" data-i18n="saveProfileBtn" class="flex-1 py-3 rounded-xl bg-brandCyan hover:bg-brandCyanHover text-obsidian font-display font-bold text-xs uppercase tracking-wider">
                   Save Member Profile
                 </button>
                 <button type="button" onclick="signOutMember()" data-i18n="signOutBtn" class="px-4 py-3 rounded-xl bg-elevated hover:bg-slate-800 text-xs font-bold text-slate-300">
-                  Reset / Sign Out
+                  Sign Out
                 </button>
               </div>
             </form>
@@ -989,24 +1005,30 @@
     <span id="toastText"></span>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <!-- ==========================================================================
        MODULAR APPLICATION SCRIPT (GITHUB-FRIENDLY & CLOUD-READY)
        ========================================================================== -->
   <script>
     /**
      * ==========================================================================
-     * OPTIONAL CLOUD AUTH & DATABASE CONFIGURATION (FIREBASE / SUPABASE)
-     * Works out-of-the-box via localStorage on GitHub Pages. To enable multi-device
-     * cloud accounts, paste your free Firebase or Supabase keys below.
+     * FIREBASE AUTH & UID-SCOPED FIRESTORE CONFIGURATION
      * ==========================================================================
      */
     const BACKEND_CONFIG = {
-      provider: 'local', // 'local' | 'firebase' | 'supabase'
+      provider: 'firebase',
       whatsappBusinessNumber: '', // e.g., '972501234567' (leave blank to let user pick contact)
       firebase: {
-        apiKey: '',
-        authDomain: '',
-        projectId: ''
+        apiKey: 'AIzaSyD5Uord-TYPPDH7JJKgabNlM28EoMWAKMg',
+        authDomain: 'israel-motors.firebaseapp.com',
+        projectId: 'israel-motors',
+        storageBucket: 'israel-motors.firebasestorage.app',
+        messagingSenderId: '66305678804',
+        appId: '1:66305678804:web:1f72efcb13275111728a41',
+        measurementId: 'G-L6NCRTXJW3'
       },
       supabase: {
         url: '',
@@ -1132,13 +1154,18 @@
         saveCarBtn: 'Save Vehicle & Set Active Fitment',
         myListingsSub: 'My Marketplace Vehicles & Partner Applications',
         myOrdersSub: 'Recent Parts Orders',
-        profileSyncNote: 'Create your free ISRAEL-MOTORS member profile to personalize your garage, list cars on the marketplace, and collaborate as a workshop, supplier, or creator.',
+        profileSyncNote: 'Create an account or sign in to sync your garage, marketplace listings, and member profile across devices.',
         labelName: 'DISPLAY NAME / FULL NAME *',
         labelPhone: 'PHONE / WHATSAPP',
         labelEmail: 'EMAIL',
+        authPasswordLabel: 'PASSWORD (AT LEAST 6 CHARACTERS)',
+        authCreateAccountBtn: 'Create Account',
+        authSignInBtn: 'Sign In',
+        authStatusGuest: 'Sign in or create an account to sync your garage across devices.',
+        authStatusSignedIn: 'Signed in as',
         labelRole: 'MEMBER ROLE',
         saveProfileBtn: 'Save Member Profile',
-        signOutBtn: 'Reset / Sign Out',
+        signOutBtn: 'Sign Out',
         listModalTitle: 'Post Vehicle for Sale',
         publishListingBtn: 'PUBLISH TO MARKETPLACE ↗',
         partnerModalTitle: 'Collaboration Application',
@@ -1274,13 +1301,18 @@
         saveCarBtn: 'שמור רכב והגדר כהתאמה פעילה',
         myListingsSub: 'הרכבים שפרסמתי ובקשות שיתוף פעולה',
         myOrdersSub: 'הזמנות חלפים אחרונות',
-        profileSyncNote: 'צרו פרופיל חבר חינמי ב-ISRAEL-MOTORS כדי לשמור רכבים, לפרסם מודעות בלוח ולהגיש מועמדות לשיתוף פעולה.',
+        profileSyncNote: 'צרו חשבון או התחברו כדי לסנכרן את המוסך, מודעות הרכב והפרופיל שלכם בין מכשירים.',
         labelName: 'שם מלא / כינוי *',
         labelPhone: 'טלפון / וואטסאפ',
         labelEmail: 'אימייל',
+        authPasswordLabel: 'סיסמה (לפחות 6 תווים)',
+        authCreateAccountBtn: 'יצירת חשבון',
+        authSignInBtn: 'התחברות',
+        authStatusGuest: 'התחברו או צרו חשבון כדי לסנכרן את המוסך בין מכשירים.',
+        authStatusSignedIn: 'מחובר בתור',
         labelRole: 'תפקיד בפלטפורמה',
         saveProfileBtn: 'שמור פרופיל חבר',
-        signOutBtn: 'איפוס / התנתקות',
+        signOutBtn: 'התנתקות',
         listModalTitle: 'פרסום רכב למכירה',
         publishListingBtn: 'פרסם בלוח הרכבים ↗',
         partnerModalTitle: 'בקשת שיתוף פעולה',
@@ -1416,13 +1448,18 @@
         saveCarBtn: 'ذخیره خودرو و تنظیم تطابق فعال',
         myListingsSub: 'آگهی‌های خودرو و درخواست‌های همکاری من',
         myOrdersSub: 'سفارش‌های اخیر قطعات',
-        profileSyncNote: 'پروفایل رایگان خود را در ISRAEL-MOTORS بسازید تا خودروهای خود را مدیریت کنید، آگهی ثبت کنید و درخواست همکاری بدهید.',
+        profileSyncNote: 'برای همگام‌سازی گاراژ، آگهی‌های خودرو و پروفایل خود در دستگاه‌های مختلف، حساب بسازید یا وارد شوید.',
         labelName: 'نام نمایشی / نام کامل *',
         labelPhone: 'تلفن / واتساپ',
         labelEmail: 'ایمیل',
+        authPasswordLabel: 'رمز عبور (حداقل ۶ نویسه)',
+        authCreateAccountBtn: 'ایجاد حساب',
+        authSignInBtn: 'ورود',
+        authStatusGuest: 'برای همگام‌سازی گاراژ در دستگاه‌های مختلف، حساب بسازید یا وارد شوید.',
+        authStatusSignedIn: 'واردشده با',
         labelRole: 'نقش کاربری',
         saveProfileBtn: 'ذخیره پروفایل کاربری',
-        signOutBtn: 'بازنشانی / خروج',
+        signOutBtn: 'خروج از حساب',
         listModalTitle: 'ثبت آگهی فروش خودرو',
         publishListingBtn: 'انتشار در بازار خودرو ↗',
         partnerModalTitle: 'فرم درخواست همکاری',
@@ -1604,6 +1641,10 @@
     let currentView = 'home';
     let currentDept = 'ALL';
     let currentMediaChannel = 'ALL';
+    let firebaseAuth = null;
+    let firebaseFirestore = null;
+    let authenticatedUser = null;
+    let cloudWriteQueue = Promise.resolve();
 
     let appState = {
       profile: { name: '', phone: '', email: '', role: 'Driver / Enthusiast' },
@@ -1626,6 +1667,98 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
+
+      if (!authenticatedUser || !firebaseFirestore) return Promise.resolve(true);
+
+      const stateToSave = JSON.parse(JSON.stringify(appState));
+      const profileRef = firebaseFirestore.doc(`users/${authenticatedUser.uid}/profile/data`);
+      cloudWriteQueue = cloudWriteQueue
+        .catch(() => {})
+        .then(() => profileRef.set(stateToSave));
+      return cloudWriteQueue.then(() => {
+        setAuthStatus(`${I18N[currentLang].authStatusSignedIn} ${authenticatedUser.email}`);
+        return true;
+      }).catch(error => {
+        console.error('Unable to sync member data to Firestore.', error);
+        setAuthStatus(`Cloud sync failed: ${error.message}`, true);
+        return false;
+      });
+    }
+
+    function setAuthStatus(message, isError = false) {
+      const status = document.getElementById('authStatus');
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('border-rose-500/40', isError);
+      status.classList.toggle('text-rose-300', isError);
+      status.classList.toggle('border-sky-400/15', !isError);
+      status.classList.toggle('text-slate-300', !isError);
+    }
+
+    function syncAuthControls() {
+      const isSignedIn = Boolean(authenticatedUser);
+      document.getElementById('authPasswordWrap').classList.toggle('hidden', isSignedIn);
+      document.getElementById('profPassword').required = !isSignedIn;
+      document.getElementById('profPassword').value = '';
+      document.getElementById('authActions').classList.toggle('hidden', isSignedIn);
+      document.getElementById('profileActions').classList.toggle('hidden', !isSignedIn);
+      document.getElementById('profileActions').classList.toggle('flex', isSignedIn);
+      document.getElementById('profEmail').readOnly = isSignedIn;
+      if (!isSignedIn) setAuthStatus(I18N[currentLang].authStatusGuest);
+    }
+
+    function initializeFirebase() {
+      if (BACKEND_CONFIG.provider !== 'firebase') return;
+      if (!window.firebase) {
+        setAuthStatus('Firebase could not load. Check your connection and refresh.', true);
+        console.error('Firebase SDK failed to load; authentication and cloud sync are unavailable.');
+        return;
+      }
+
+      try {
+        const app = firebase.initializeApp(BACKEND_CONFIG.firebase);
+        firebaseAuth = app.auth();
+        firebaseFirestore = app.firestore();
+        firebaseAuth.onAuthStateChanged(async user => {
+          authenticatedUser = user;
+          if (!user) {
+            syncMemberUI();
+            syncAuthControls();
+            return;
+          }
+
+          setAuthStatus(`Signed in as ${user.email}. Loading your garage…`);
+          try {
+            const profileRef = firebaseFirestore.doc(`users/${user.uid}/profile/data`);
+            const profileSnapshot = await profileRef.get();
+            if (profileSnapshot.exists) {
+              const cloudState = profileSnapshot.data();
+              appState = {
+                ...appState,
+                ...cloudState,
+                profile: {
+                  ...appState.profile,
+                  ...(cloudState.profile || {}),
+                  email: user.email || cloudState.profile?.email || ''
+                }
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              setAuthStatus(`${I18N[currentLang].authStatusSignedIn} ${user.email}`);
+            } else {
+              appState.profile.email = user.email || '';
+              const saved = await persistState();
+              if (!saved) return;
+            }
+            syncMemberUI();
+          } catch (error) {
+            console.error('Unable to load member data from Firestore.', error);
+            setAuthStatus(`Unable to load cloud data: ${error.message}`, true);
+          }
+        });
+      } catch (error) {
+        console.error('Unable to initialize Firebase.', error);
+        setAuthStatus(`Firebase initialization failed: ${error.message}`, true);
+      }
     }
 
     /**
@@ -1748,6 +1881,7 @@
 
       renderGarageList();
       renderMemberActivity();
+      syncAuthControls();
     }
 
     function addCarToGarage(model, year, plate) {
@@ -1826,24 +1960,80 @@
       `).join('');
     }
 
-    function handleSaveProfile(e) {
+    async function authenticateMember(action) {
+      if (!firebaseAuth) {
+        setAuthStatus('Firebase authentication is unavailable. Please refresh and try again.', true);
+        return;
+      }
+
+      const emailInput = document.getElementById('profEmail');
+      const passwordInput = document.getElementById('profPassword');
+      if (!emailInput.reportValidity() || !passwordInput.reportValidity()) return;
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const initialProfile = {
+        name: document.getElementById('profName').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        email,
+        role: document.getElementById('profRole').value
+      };
+
+      try {
+        setAuthStatus(action === 'create' ? 'Creating your account…' : 'Signing in…');
+        if (action === 'create') {
+          await firebaseAuth.createUserWithEmailAndPassword(email, password);
+          appState.profile = initialProfile;
+          const saved = await persistState();
+          if (!saved) return;
+          syncMemberUI();
+          showToast('Account created and profile synced.');
+        } else {
+          await firebaseAuth.signInWithEmailAndPassword(email, password);
+        }
+      } catch (error) {
+        console.error('Firebase email/password authentication failed.', error);
+        setAuthStatus(error.message, true);
+      }
+    }
+
+    async function handleSaveProfile(e) {
       e.preventDefault();
+      if (!authenticatedUser) {
+        setAuthStatus('Sign in before saving your member profile.', true);
+        return;
+      }
       appState.profile = {
         name: document.getElementById('profName').value.trim(),
         phone: document.getElementById('profPhone').value.trim(),
-        email: document.getElementById('profEmail').value.trim(),
+        email: authenticatedUser.email || document.getElementById('profEmail').value.trim(),
         role: document.getElementById('profRole').value
       };
-      persistState();
+      const saved = await persistState();
+      if (!saved) return;
       syncMemberUI();
-      showToast('Member Profile Saved!');
+      showToast('Member profile saved and synced.');
     }
 
-    function signOutMember() {
-      appState.profile = { name: '', phone: '', email: '', role: 'Driver / Enthusiast' };
-      persistState();
-      syncMemberUI();
-      showToast('Profile reset to Guest');
+    async function signOutMember() {
+      if (!firebaseAuth) return;
+      try {
+        await firebaseAuth.signOut();
+        appState = {
+          profile: { name: '', phone: '', email: '', role: 'Driver / Enthusiast' },
+          garage: [],
+          cart: [],
+          customVehicles: [],
+          partnerApplications: [],
+          orders: []
+        };
+        persistState();
+        syncMemberUI();
+        showToast('Signed out.');
+      } catch (error) {
+        console.error('Firebase sign-out failed.', error);
+        setAuthStatus(`Unable to sign out: ${error.message}`, true);
+      }
     }
 
     function renderMemberActivity() {
@@ -2402,6 +2592,7 @@ Payment: Bit / PayBox / Transfer after fitment check`;
     window.addEventListener('DOMContentLoaded', () => {
       setLanguage('en');
       navigateTo('home');
+      initializeFirebase();
     });
   </script>
 </body>
