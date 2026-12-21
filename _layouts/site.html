@@ -702,7 +702,7 @@
       <div class="max-w-3xl mb-10">
         <div class="flex items-center gap-2.5 mb-2">
           <span class="w-6 h-0.5 bg-brandCyan inline-block"></span>
-          <span class="font-mono text-xs tracking-[0.18em] text-brandCyan uppercase font-bold">MEMBER GARAGE</span>
+          <span data-i18n="garageEyebrow" class="font-mono text-xs tracking-[0.18em] text-brandCyan uppercase font-bold">MEMBER GARAGE</span>
         </div>
         <h1 data-i18n="garagePageHeading" class="font-display font-bold text-3xl sm:text-5xl text-white uppercase">Your Garage. Your League.</h1>
         <p data-i18n="garagePageDescription" class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
@@ -1235,6 +1235,7 @@
         specsBtn: 'Specs',
         enquireVehicleBtn: 'Enquire / Inspect ↗',
         garagePageHeading: 'Your Garage. Your League.',
+        garageEyebrow: 'MEMBER GARAGE',
         garagePageDescription: 'Save vehicles, check compatible parts, and manage your member profile, marketplace drafts, applications, and order history.',
         garageVehiclesHeading: 'Saved vehicles',
         garageVehiclesDescription: 'Manage garage vehicles and use your active vehicle to filter compatible parts.',
@@ -1247,7 +1248,9 @@
         garageAccountButton: 'Sign in or manage profile',
         garageStorageNote: 'Vehicle listings and partnership applications are saved as private drafts; this static site does not publish listings or deliver applications to a review team. Firebase profile and garage sync requires a working Firebase configuration.',
         listingDraftSaved: 'Saved as a private draft; it is not publicly listed.',
-        partnerDraftSaved: 'Saved to your device/member profile; it was not sent to the partnership team.'
+        partnerDraftSaved: 'Saved to your device/member profile; it was not sent to the partnership team.',
+        engineStartAlt: 'Engine Start',
+        engineStopAlt: 'Engine Stop'
       },
       he: {
         brandMotto: 'ליגת הכוח העליון לנהיגה',
@@ -1396,6 +1399,7 @@
         specsBtn: 'מפרט',
         enquireVehicleBtn: 'פרטים ובדיקה ↗',
         garagePageHeading: 'המוסך שלך. הליגה שלך.',
+        garageEyebrow: 'המוסך האישי',
         garagePageDescription: 'שמרו רכבים, בדקו התאמת חלפים ונהלו את פרופיל החבר, טיוטות המודעות, הבקשות וההזמנות.',
         garageVehiclesHeading: 'רכבים שמורים',
         garageVehiclesDescription: 'נהלו את רכבי המוסך והשתמשו ברכב הפעיל לסינון חלפים תואמים.',
@@ -1408,7 +1412,9 @@
         garageAccountButton: 'התחברות או ניהול פרופיל',
         garageStorageNote: 'מודעות רכב ובקשות שיתוף פעולה נשמרות כטיוטות פרטיות; האתר הסטטי אינו מפרסם מודעות או מעביר בקשות לצוות בדיקה. סנכרון פרופיל ומוסך דורש תצורת Firebase פעילה.',
         listingDraftSaved: 'נשמרה טיוטה פרטית; המודעה לא פורסמה לציבור.',
-        partnerDraftSaved: 'נשמר במכשיר או בפרופיל החבר; הבקשה לא נשלחה לצוות שיתופי הפעולה.'
+        partnerDraftSaved: 'נשמר במכשיר או בפרופיל החבר; הבקשה לא נשלחה לצוות שיתופי הפעולה.',
+        engineStartAlt: 'התנעת המנוע',
+        engineStopAlt: 'כיבוי המנוע'
       },
       fa: {
         brandMotto: 'لیگ برترین نیروی رانندگی',
@@ -1557,6 +1563,7 @@
         specsBtn: 'مشخصات',
         enquireVehicleBtn: 'استعلام و بازدید ↗',
         garagePageHeading: 'گاراژ شما، لیگ شما.',
+        garageEyebrow: 'گاراژ اعضا',
         garagePageDescription: 'خودروها را ذخیره کنید، قطعات سازگار را بیابید و پروفایل، پیش‌نویس آگهی‌ها، درخواست‌ها و سفارش‌ها را مدیریت کنید.',
         garageVehiclesHeading: 'خودروهای ذخیره‌شده',
         garageVehiclesDescription: 'خودروهای گاراژ را مدیریت کنید و قطعات سازگار را بر اساس خودروی فعال فیلتر کنید.',
@@ -1569,7 +1576,9 @@
         garageAccountButton: 'ورود یا مدیریت پروفایل',
         garageStorageNote: 'آگهی خودرو و درخواست همکاری به‌صورت پیش‌نویس خصوصی ذخیره می‌شوند؛ این وب‌سایت ایستا آگهی را منتشر یا درخواست را برای بررسی ارسال نمی‌کند. همگام‌سازی پروفایل و گاراژ به پیکربندی فعال Firebase نیاز دارد.',
         listingDraftSaved: 'به‌صورت پیش‌نویس خصوصی ذخیره شد؛ آگهی عمومی نشده است.',
-        partnerDraftSaved: 'در دستگاه یا پروفایل عضو ذخیره شد؛ برای تیم همکاری ارسال نشد.'
+        partnerDraftSaved: 'در دستگاه یا پروفایل عضو ذخیره شد؛ برای تیم همکاری ارسال نشد.',
+        engineStartAlt: 'روشن کردن موتور',
+        engineStopAlt: 'خاموش کردن موتور'
       }
     };
 
@@ -1863,6 +1872,14 @@
       partnerships: '/partnerships/',
       garage: '/garage/'
     };
+    const PAGE_TITLES = {
+      home: 'ISRAEL-MOTORS | Supreme Driving Force League',
+      shop: 'Shop & Supply | ISRAEL-MOTORS',
+      marketplace: 'Marketplace | ISRAEL-MOTORS',
+      media: 'DeityDriver Media | ISRAEL-MOTORS',
+      partnerships: 'Partnerships | ISRAEL-MOTORS',
+      garage: 'Member Garage | ISRAEL-MOTORS'
+    };
 
     function getViewFromPath() {
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -1880,6 +1897,7 @@
         window.history.pushState({ viewId }, '', route);
       }
       currentView = viewId;
+      document.title = PAGE_TITLES[viewId];
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-view'));
       const target = document.getElementById(`view-${viewId}`);
       if (target) target.classList.add('active-view');
@@ -1976,7 +1994,9 @@
       engineStateImage.src = isSignedIn
         ? './assets/engine-stop.png'
         : './assets/engine-start.png';
-      engineStateImage.alt = isSignedIn ? 'Engine Stop' : 'Engine Start';
+      engineStateImage.alt = isSignedIn
+        ? I18N[currentLang].engineStopAlt
+        : I18N[currentLang].engineStartAlt;
       document.getElementById('engineStartButton').setAttribute(
         'aria-label',
         isSignedIn ? I18N[currentLang].engineStartProfile : I18N[currentLang].engineStartGuest
